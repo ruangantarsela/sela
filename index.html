@@ -1304,9 +1304,24 @@ footer {
   </div>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 (() => {
   const $ = id => document.getElementById(id);
+
+  // Supabase connection — existing Sela project and existing private bucket.
+  const SUPABASE_URL = 'https://qfwwbcirgykyfvkafjcs.supabase.co';
+  const SUPABASE_ANON_KEY = 'sb_publishable_GiYuYL_UL72EXm2Z_w4nCQ_jCPphcQY';
+  const MEDIA_BUCKET = 'chat-media';
+  const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  let authUser = null;
+  let activeMatch = null;
+  let activePartnerId = null;
+  let messageChannel = null;
+  let matchPollTimer = null;
+  let matchingInProgress = false;
+  let seenMessageIds = new Set();
+  let authReady = null;
 
   const PHONE_SVG = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>`;
 
@@ -1402,6 +1417,7 @@ footer {
       next: 'next ↗',
       end: 'end ×',
       welcome: 'kamu terhubung dengan seseorang. mulailah dengan sapaan sederhana.',
+      connectionError: 'koneksi belum berhasil.',
       newMatch: 'kamu terhubung dengan seseorang yang baru.',
       placeholder: 'tulis sesuatu...',
       ageError: 'konfirmasi usia 18+ terlebih dahulu.',
@@ -1445,7 +1461,7 @@ footer {
       photoError: 'pilih file foto yang valid.',
       videoError: 'pilih file video yang valid.',
       fileLarge: 'ukuran file maksimal 25 MB.',
-      mediaPrivacyWarning: 'sela tidak pernah menyimpan foto atau video yang kamu unggah di server mana pun. media diproses secara lokal di sesi ini dan bisa diburamkan ulang kapan saja, namun tetap bijak saat berbagi informasi pribadi.',
+      mediaPrivacyWarning: 'foto dan video disimpan di penyimpanan privat sela dan hanya dibagikan dalam percakapan ini. tetap bijak saat berbagi informasi pribadi.',
       memoryLine: n => n > 0 ? `kamu sudah menemani ${n} cerita di sela.` : 'belum ada cerita yang tercatat di perangkat ini.'
     },
     en: {
@@ -1464,6 +1480,7 @@ footer {
       next: 'next ↗',
       end: 'end ×',
       welcome: 'you are connected with someone. start with a simple hello.',
+      connectionError: 'connection unsuccessful.',
       newMatch: 'you are connected with someone new.',
       placeholder: 'write something...',
       ageError: 'please confirm 18+ first.',
@@ -1507,12 +1524,232 @@ footer {
       photoError: 'please choose a valid photo.',
       videoError: 'please choose a valid video.',
       fileLarge: 'maximum file size is 25 MB.',
-      mediaPrivacyWarning: 'sela never stores photos or videos you upload on any server. media is handled locally in this session and can be re-blurred anytime, though please stay mindful when sharing personal details.',
+      mediaPrivacyWarning: 'photos and videos are stored in sela’s private storage and shared only in this conversation. please stay mindful when sharing personal details.',
       memoryLine: n => n > 0 ? `you have kept company with ${n} stories on sela.` : 'no local story count recorded on this device yet.'
     }
   };
 
   const t = key => translations[language][key] || key;
+
+  async function startAnonymousSession() {
+    const { data: sessionData, error: sessionError } = await supabaseClient.auth.getSession();
+    if (sessionError) throw sessionError;
+    if (sessionData.session?.user) {
+      authUser = sessionData.session.user;
+      return authUser;
+    }
+    const { data, error } = await supabaseClient.auth.signInAnonymously();
+    if (error) throw error;
+    authUser = data.user;
+    return authUser;
+  }
+
+  function ensureAuth() {
+    if (!authReady) authReady = startAnonymousSession();
+    return authReady;
+  }
+
+  function showConnectionError(error, title = 'connectionError') {
+    console.error('[sela]', error);
+    const message = error?.message || String(error || 'Unknown error');
+    showModal({
+      title,
+      text: language === 'id'
+        ? `koneksi belum berhasil. coba lagi sebentar lagi. (${message})`
+        : `the connection could not be completed. please try again. (${message})`,
+      buttons: [modalButton('close', () => closeModal(), 'solid')]
+    });
+  }
+
+  async function saveOwnProfile() {
+    const { error } = await supabaseClient.from('profiles').upsert({
+      id: authUser.id,
+      gender: userGender,
+      looking_for: vibe
+    }, { onConflict: 'id' });
+    if (error) throw error;
+  }
+
+  function stopRealtime() {
+    if (messageChannel) {
+      supabaseClient.removeChannel(messageChannel);
+      messageChannel = null;
+    }
+    if (matchPollTimer) {
+      clearInterval(matchPollTimer);
+      matchPollTimer = null;
+    }
+  }
+
+  async function findActiveMatch() {
+    const { data, error } = await supabaseClient
+      .from('matches')
+      .select('*')
+      .eq('status', 'active')
+      .or(`user_one.eq.${authUser.id},user_two.eq.${authUser.id}`)
+      .order('created_at', { ascending: false })
+      .limit(1);
+    if (error) throw error;
+    return data?.[0] || null;
+  }
+
+  function waitingMessage() {
+    addSystemDivider(language === 'id'
+      ? 'sedang mencari seseorang untuk menemani ceritamu…'
+      : 'looking for someone to share a conversation with…');
+    $('matchName').textContent = language === 'id' ? 'mencari teman ngobrol' : 'finding someone';
+    $('matchStatus').textContent = language === 'id' ? '● mencari' : '● searching';
+  }
+
+  async function beginMatchmaking() {
+    if (matchingInProgress) return;
+    matchingInProgress = true;
+    stopRealtime();
+    activeMatch = null;
+    activePartnerId = null;
+    seenMessageIds = new Set();
+    try {
+      await ensureAuth();
+      await saveOwnProfile();
+      const { error: rpcError } = await supabaseClient.rpc('find_match');
+      if (rpcError) throw rpcError;
+      const found = await findActiveMatch();
+      if (found) {
+        await connectToMatch(found);
+      } else {
+        waitingMessage();
+        matchPollTimer = setInterval(async () => {
+          if (!matchingInProgress || activeMatch) return;
+          try {
+            const match = await findActiveMatch();
+            if (match) await connectToMatch(match);
+          } catch (error) {
+            console.error('[sela] match polling:', error);
+          }
+        }, 2200);
+      }
+    } catch (error) {
+      matchingInProgress = false;
+      showConnectionError(error);
+    }
+  }
+
+  async function connectToMatch(match) {
+    if (!match || activeMatch?.id === match.id) return;
+    stopRealtime();
+    activeMatch = match;
+    activePartnerId = match.user_one === authUser.id ? match.user_two : match.user_one;
+    matchingInProgress = false;
+    seenMessageIds = new Set();
+    const { data: partner, error: partnerError } = await supabaseClient
+      .from('profiles').select('gender').eq('id', activePartnerId).maybeSingle();
+    if (partnerError) console.warn('[sela] partner profile:', partnerError);
+    matchGender = partner?.gender === 'pria' ? 'pria' : partner?.gender === 'wanita' ? 'wanita' : (Math.random() < .5 ? 'pria' : 'wanita');
+    renderMatchAvatar(true);
+    $('matchName').textContent = 'someone new';
+    $('matchStatus').textContent = t('online');
+    $('matchStatus').classList.remove('is-typing');
+    $('messages').innerHTML = '';
+    addSystemDivider(t('welcome'));
+    await loadMatchMessages(match.id);
+    messageChannel = supabaseClient.channel(`sela-messages-${match.id}-${authUser.id}`)
+      .on('postgres_changes', {
+        event: 'INSERT', schema: 'public', table: 'messages', filter: `match_id=eq.${match.id}`
+      }, payload => {
+        const row = payload.new;
+        if (row.sender_id === authUser.id || seenMessageIds.has(row.id)) return;
+        renderStoredMessage(row, false).catch(error => console.error('[sela] render realtime message:', error));
+      })
+      .subscribe(status => {
+        if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') console.warn('[sela] realtime status:', status);
+      });
+  }
+
+  async function loadMatchMessages(matchId) {
+    const { data, error } = await supabaseClient.from('messages')
+      .select('*').eq('match_id', matchId).order('created_at', { ascending: true });
+    if (error) throw error;
+    for (const row of (data || [])) {
+      await renderStoredMessage(row, row.sender_id === authUser.id);
+    }
+  }
+
+  async function renderStoredMessage(row, mine) {
+    if (!row || seenMessageIds.has(row.id)) return;
+    seenMessageIds.add(row.id);
+    if (row.media_path) {
+      const { data, error } = await supabaseClient.storage.from(MEDIA_BUCKET)
+        .createSignedUrl(row.media_path, 3600);
+      if (error) throw error;
+      const url = data.signedUrl;
+      if (row.media_type === 'photo') {
+        addMessage(createSafePhotoNode(url), mine, true);
+      } else {
+        const video = document.createElement('video');
+        video.src = url;
+        video.controls = true;
+        video.playsInline = true;
+        video.className = 'media-preview';
+        addMessage(video, mine, true);
+      }
+    } else if (row.content) {
+      addMessage(row.content, mine);
+      if (!mine) requestWarning(row.content);
+    }
+    messageCount++;
+    const stamp = $('messages').lastElementChild?.querySelector('.timestamp');
+    if (stamp && row.created_at) stamp.textContent = new Date(row.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  }
+
+  async function persistTextMessage(content) {
+    if (!activeMatch || !authUser) throw new Error(language === 'id' ? 'belum terhubung dengan teman ngobrol.' : 'you are not connected to a chat yet.');
+    const { data, error } = await supabaseClient.from('messages').insert({
+      match_id: activeMatch.id,
+      sender_id: authUser.id,
+      content,
+      media_path: null,
+      media_type: null
+    }).select('*').single();
+    if (error) throw error;
+    await renderStoredMessage(data, true);
+  }
+
+  async function persistMedia(file, type) {
+    if (!activeMatch || !authUser) throw new Error(language === 'id' ? 'belum terhubung dengan teman ngobrol.' : 'you are not connected to a chat yet.');
+    const ext = (file.name.split('.').pop() || (type === 'image' ? 'jpg' : 'mp4')).replace(/[^a-zA-Z0-9]/g, '').slice(0, 8) || (type === 'image' ? 'jpg' : 'mp4');
+    const path = `${activeMatch.id}/${authUser.id}/${Date.now()}-${crypto.randomUUID()}.${ext}`;
+    const { error: uploadError } = await supabaseClient.storage.from(MEDIA_BUCKET).upload(path, file, {
+      cacheControl: '3600', upsert: false, contentType: file.type
+    });
+    if (uploadError) throw uploadError;
+    const { data, error } = await supabaseClient.from('messages').insert({
+      match_id: activeMatch.id,
+      sender_id: authUser.id,
+      content: null,
+      media_path: path,
+      media_type: type === 'image' ? 'photo' : 'video'
+    }).select('*').single();
+    if (error) {
+      await supabaseClient.storage.from(MEDIA_BUCKET).remove([path]);
+      throw error;
+    }
+    await renderStoredMessage(data, true);
+  }
+
+  async function endCurrentMatch() {
+    stopRealtime();
+    matchingInProgress = false;
+    if (!activeMatch || !authUser) return;
+    const matchId = activeMatch.id;
+    let { error } = await supabaseClient.from('matches').update({ status: 'ended' }).eq('id', matchId);
+    if (error) {
+      // Some deployments expose a SECURITY DEFINER RPC instead of client UPDATE permission.
+      const fallback = await supabaseClient.rpc('end_match', { p_match_id: matchId });
+      if (fallback.error) throw error;
+    }
+    activeMatch = null;
+    activePartnerId = null;
+  }
 
   function getStoryCount() {
     try {
@@ -1645,6 +1882,7 @@ footer {
     revokeUrls();
     session++;
     messageCount = 0;
+    seenMessageIds = new Set();
     promptIndex = 0;
     triggerShown = false;
     pendingWarning = false;
@@ -1988,74 +2226,27 @@ footer {
     }, 240);
   }
 
-  function replyDemo(userText = '') {
-    clearTimers();
-    const thisSession = session;
-    const mentionIg = extractIgUsername(userText);
-
-    typingTimer = setTimeout(() => {
-      if (thisSession !== session) return;
-      showTypingIndicator();
-
-      replyTimer = setTimeout(() => {
-        if (thisSession !== session) return;
-        removeTypingIndicator(false);
-
-        let replyText;
-        if (mentionIg && messageCount >= 4) {
-          replyText = language === 'id'
-            ? `oke, aku cek @${mentionIg} ya. senang bisa ngobrol sama kamu.`
-            : `alright, i’ll check out @${mentionIg}. nice talking to you.`;
-        } else {
-          const replies = language === 'id'
-            ? [
-                'hai! senang bisa ngobrol sama kamu.',
-                'menarik juga. ceritain lebih banyak dong.',
-                'aku dengerin, lanjut aja.',
-                'iya, aku paham maksud kamu.'
-              ]
-            : [
-                'hey! nice to meet you.',
-                'that sounds interesting. tell me more.',
-                'i’m listening, go on.',
-                'yeah, i think i get what you mean.'
-              ];
-          replyText = replies[Math.floor(Math.random() * replies.length)];
-        }
-
-        addMessage(replyText, false);
-      }, 1750);
-    }, 420);
-  }
-
-  function sendText() {
+  async function sendText() {
     const input = $('messageInput');
     const value = input.value.trim();
     if (!value) return;
-
-    messageCount++;
     const mentioned = extractIgUsername(value);
-
-    if (mentioned && messageCount <= 3) {
-      addMessage(value, true);
-      input.value = '';
-      input.style.height = '42px';
+    if (mentioned && messageCount < 3) {
       addSystemDivider(t('slowRevealNote'));
-      requestWarning(value);
-      return;
     }
-
-    addMessage(value, true);
     input.value = '';
     input.style.height = '42px';
-
-    if (mentioned) {
-      if (currentModal) pendingIgUsername = mentioned;
-      else setTimeout(() => showIgModal(mentioned), 220);
+    try {
+      await persistTextMessage(value);
+      if (mentioned && messageCount >= 4) {
+        if (currentModal) pendingIgUsername = mentioned;
+        else setTimeout(() => showIgModal(mentioned), 220);
+      }
+      requestWarning(value);
+    } catch (error) {
+      input.value = value;
+      showConnectionError(error, 'connectionError');
     }
-
-    requestWarning(value);
-    replyDemo(value);
   }
 
   $('sendBtn').addEventListener('click', sendText);
@@ -2136,13 +2327,10 @@ footer {
     return wrapper;
   }
 
-  function handleFiles(files, type) {
+  async function handleFiles(files, type) {
     const list = Array.from(files || []);
     if (!list.length) return;
     const maxSize = 25 * 1024 * 1024;
-
-    let sentAnyMedia = false;
-
     for (const file of list) {
       if (file.size > maxSize) {
         showModal({ title: 'fileLarge', text: '', buttons: [modalButton('close', () => closeModal(), 'solid')] });
@@ -2156,26 +2344,12 @@ footer {
         showModal({ title: 'videoError', text: '', buttons: [modalButton('close', () => closeModal(), 'solid')] });
         continue;
       }
-
-      messageCount++;
-      sentAnyMedia = true;
-      const url = URL.createObjectURL(file);
-      objectUrls.push(url);
-
-      if (type === 'image') {
-        addMessage(createSafePhotoNode(url), true, true);
-      } else {
-        const video = document.createElement('video');
-        video.src = url;
-        video.controls = true;
-        video.className = 'media-preview';
-        addMessage(video, true, true);
+      try {
+        await persistMedia(file, type);
+        addSystemDivider(t('mediaPrivacyWarning'));
+      } catch (error) {
+        showConnectionError(error, 'connectionError');
       }
-    }
-
-    if (sentAnyMedia) {
-      addSystemDivider(t('mediaPrivacyWarning'));
-      replyDemo();
     }
   }
 
@@ -2221,9 +2395,17 @@ footer {
       buttons: [
         modalButton('cancel', () => closeModal()),
         modalButton('confirm', () => {
-          closeModal(() => {
+          closeModal(async () => {
             lastSwitchAt = Date.now();
-            newMatch();
+            try {
+              if (messageCount > 0) incrementStoryCount();
+              await endCurrentMatch();
+              resetSession();
+              $('matchName').textContent = language === 'id' ? 'mencari teman ngobrol' : 'finding someone';
+              addSystemDivider(language === 'id' ? 'mencari percakapan baru…' : 'finding a new conversation…');
+              matchingInProgress = false;
+              await beginMatchmaking();
+            } catch (error) { showConnectionError(error); }
           });
         }, mode === 'block' ? 'danger' : 'solid')
       ]
@@ -2250,12 +2432,14 @@ footer {
           const noteEl = $('partingNoteInput');
           const noteVal = noteEl ? noteEl.value.trim() : '';
           closeModal(() => {
-            if (noteVal) {
-              addMessage(noteVal, true);
-              addSystemDivider(t('partingSent'));
-            }
-            if (messageCount > 0) incrementStoryCount();
-            switchToLanding();
+            (async () => {
+              try {
+                if (noteVal && activeMatch) await persistTextMessage(noteVal);
+                if (messageCount > 0) incrementStoryCount();
+                await endCurrentMatch();
+                switchToLanding();
+              } catch (error) { showConnectionError(error); }
+            })();
           });
         }, 'danger')
       ]
@@ -2278,18 +2462,20 @@ footer {
       landing.classList.remove('is-leaving');
 
       resetSession();
-      pickMatchGender();
-      $('matchName').textContent = 'someone new';
+      $('matchName').textContent = language === 'id' ? 'mencari teman ngobrol' : 'finding someone';
       addSystemDivider(t(initialDividerKey));
 
       chat.classList.remove('hidden');
       void chat.offsetWidth;
       chat.classList.add('is-visible');
       $('messageInput').focus();
+      beginMatchmaking();
     }, 280);
   }
 
   function switchToLanding() {
+    stopRealtime();
+    matchingInProgress = false;
     const landing = $('landing');
     const chat = $('chat');
 
@@ -2310,13 +2496,15 @@ footer {
     }, 280);
   }
 
-  function newMatch() {
-    if (messageCount > 0) incrementStoryCount();
-    resetSession();
-    pickMatchGender();
-    $('matchName').textContent = 'someone new';
-    addSystemDivider(t('newMatch'));
-    $('messageInput').focus();
+  async function newMatch() {
+    try {
+      if (messageCount > 0) incrementStoryCount();
+      await endCurrentMatch();
+      resetSession();
+      addSystemDivider(t('newMatch'));
+      await beginMatchmaking();
+      $('messageInput').focus();
+    } catch (error) { showConnectionError(error); }
   }
 
   $('startBtn').addEventListener('click', () => {
@@ -2328,8 +2516,13 @@ footer {
       });
       return;
     }
-    switchToChat('welcome');
+    ensureAuth().then(() => switchToChat('welcome')).catch(error => showConnectionError(error));
   });
+
+  // Restore/create the anonymous Supabase session on page load.
+  ensureAuth().catch(error => console.error('[sela] anonymous auth:', error));
+
+  window.addEventListener('beforeunload', stopRealtime);
 
   // Intro fade-out lifecycle
   renderMatchAvatar(false);
