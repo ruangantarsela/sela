@@ -1,0 +1,2353 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f8f8f6">
+<title>✳ sela — ruang untuk cerita</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f8f8f6;
+  --surface: #ffffff;
+  --text: #242421;
+  --muted: #898982;
+  --line: #eaeae5;
+  --accent: #33332e;
+  --soft: #f1f1ed;
+  --shadow: 0 12px 40px rgba(0, 0, 0, .07);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.36, 0.64, 1);
+}
+
+body.dark {
+  --bg: #171715;
+  --surface: #22221f;
+  --text: #f1f1eb;
+  --muted: #a1a198;
+  --line: #383832;
+  --accent: #eeeeee;
+  --soft: #2c2c27;
+  --shadow: 0 12px 40px rgba(0, 0, 0, .28);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  transition: background-color 0.45s var(--ease-out), color 0.45s var(--ease-out);
+  -webkit-font-smoothing: antialiased;
+}
+
+button, input, textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  transition:
+    transform 0.22s var(--ease-spring),
+    background-color 0.28s var(--ease-out),
+    border-color 0.28s var(--ease-out),
+    color 0.28s var(--ease-out),
+    box-shadow 0.28s var(--ease-out),
+    opacity 0.25s var(--ease-out);
+}
+
+button:active:not(:disabled) {
+  transform: scale(0.965);
+}
+
+button:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Intro Splash + Fade Out */
+#intro {
+  position: fixed;
+  inset: 0;
+  background: var(--bg);
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  padding: 24px;
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  transition:
+    opacity 0.85s var(--ease-out),
+    transform 0.85s var(--ease-out),
+    visibility 0.85s linear;
+}
+
+#intro.fade-out {
+  opacity: 0;
+  transform: translateY(-10px) scale(0.985);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+#intro .logo {
+  font-size: 35px;
+  font-weight: 600;
+  letter-spacing: -1.5px;
+  margin-bottom: 14px;
+  opacity: 0;
+  transform: translateY(10px);
+  animation: introItemIn 0.75s var(--ease-out) 0.12s forwards;
+}
+
+#intro p {
+  font-size: 14px;
+  color: var(--muted);
+  max-width: 290px;
+  line-height: 1.75;
+  margin: 0;
+  opacity: 0;
+  transform: translateY(10px);
+  animation: introItemIn 0.8s var(--ease-out) 0.32s forwards;
+}
+
+@keyframes introItemIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Topbar */
+.topbar {
+  height: 72px;
+  max-width: 1080px;
+  margin: auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity 0.55s var(--ease-out), transform 0.55s var(--ease-out);
+}
+
+body.ready .topbar {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -1px;
+  user-select: none;
+}
+
+.top-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.icon-btn {
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 15px;
+  display: grid;
+  place-items: center;
+}
+
+.icon-btn:hover {
+  border-color: var(--muted);
+  transform: translateY(-1px);
+}
+
+.lang-btn {
+  height: 36px;
+  padding: 0 13px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 12px;
+}
+
+.lang-btn:hover {
+  border-color: var(--muted);
+  transform: translateY(-1px);
+}
+
+/* Main & Page Transitions */
+main {
+  max-width: 1080px;
+  margin: auto;
+  padding: 35px 24px 70px;
+  position: relative;
+}
+
+.view-transition {
+  opacity: 0;
+  transform: translateY(14px) scale(0.992);
+  transition: opacity 0.45s var(--ease-out), transform 0.45s var(--ease-out);
+}
+
+.view-transition.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.view-transition.is-leaving {
+  opacity: 0;
+  transform: translateY(-10px) scale(0.992);
+  pointer-events: none;
+}
+
+/* Landing */
+.landing {
+  max-width: 440px;
+  margin: 35px auto 0;
+  text-align: center;
+}
+
+.eyebrow {
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+h1 {
+  font-size: 36px;
+  letter-spacing: -1.8px;
+  line-height: 1.15;
+  margin: 16px 0 12px;
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.8;
+  margin: 0 auto 30px;
+  max-width: 340px;
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 25px;
+  text-align: left;
+  box-shadow: var(--shadow);
+  transition: background-color 0.4s var(--ease-out), border-color 0.4s var(--ease-out), box-shadow 0.4s var(--ease-out);
+}
+
+.field-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  margin: 0 0 11px;
+}
+
+.choice-row {
+  display: flex;
+  gap: 9px;
+  margin-bottom: 23px;
+}
+
+.choice {
+  flex: 1;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 13px;
+}
+
+.choice:hover {
+  border-color: var(--muted);
+}
+
+.choice.active {
+  border-color: var(--text);
+  background: var(--soft);
+  font-weight: 500;
+}
+
+.vibes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+  margin-bottom: 23px;
+}
+
+.vibe {
+  padding: 13px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 12px;
+  text-align: left;
+  line-height: 1.4;
+}
+
+.vibe:hover {
+  border-color: var(--muted);
+  color: var(--text);
+}
+
+.vibe.active {
+  border-color: var(--text);
+  color: var(--text);
+  background: var(--soft);
+  font-weight: 500;
+}
+
+.age {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.6;
+  margin: 4px 0 19px;
+  cursor: pointer;
+}
+
+.age input {
+  accent-color: var(--text);
+  margin-top: 3px;
+  cursor: pointer;
+}
+
+.primary {
+  width: 100%;
+  padding: 14px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--accent);
+  color: var(--bg);
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.primary:hover:not(:disabled) {
+  opacity: 0.92;
+  transform: translateY(-1px);
+}
+
+.note {
+  text-align: center;
+  font-size: 11px;
+  color: var(--muted);
+  margin: 16px 0 0;
+  line-height: 1.7;
+}
+
+.local-memory {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  text-align: center;
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 1px;
+  margin: 45px 0 0;
+}
+
+/* Chat Wrap */
+.chat-wrap {
+  max-width: 720px;
+  margin: 15px auto 0;
+}
+
+.chat-panel {
+  height: min(690px, calc(100dvh - 125px));
+  min-height: 480px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: background-color 0.4s var(--ease-out), border-color 0.4s var(--ease-out), box-shadow 0.4s var(--ease-out);
+}
+
+.chat-head {
+  height: 67px;
+  flex-shrink: 0;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 17px;
+  transition: border-color 0.4s var(--ease-out);
+}
+
+.match-info {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  color: var(--text);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  transition: transform 0.35s var(--ease-spring), background-color 0.35s var(--ease-out), border-color 0.35s var(--ease-out);
+}
+
+.avatar.swap {
+  transform: scale(0.84);
+  opacity: 0.4;
+}
+
+.avatar svg {
+  width: 22px;
+  height: 22px;
+  display: block;
+}
+
+.match-name {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.online {
+  font-size: 10px;
+  color: #64a17a;
+  margin-top: 3px;
+  transition: color 0.3s var(--ease-out);
+}
+
+.online.is-typing {
+  color: var(--muted);
+}
+
+.chat-actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.small-action {
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 11px;
+}
+
+.small-action:hover {
+  border-color: var(--muted);
+  background: var(--soft);
+}
+
+.small-icon {
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--text);
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+}
+
+.small-icon:hover {
+  border-color: var(--muted);
+  background: var(--soft);
+}
+
+/* Messages & System Divider Pill */
+.messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px 17px;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  scroll-behavior: smooth;
+}
+
+.system-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 4px 0 8px;
+  opacity: 0;
+  transform: translateY(8px) scale(0.97);
+  animation: msgIn 0.42s var(--ease-out) forwards;
+}
+
+.system-divider::before,
+.system-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+  max-width: 64px;
+}
+
+.system-pill {
+  background: var(--soft);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 10.5px;
+  line-height: 1.5;
+  padding: 6px 13px;
+  border-radius: 14px;
+  text-align: center;
+  max-width: 82%;
+}
+
+.message {
+  max-width: 78%;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  opacity: 0;
+  animation: msgIn 0.36s var(--ease-out) forwards;
+}
+
+.message.mine {
+  align-self: flex-end;
+  align-items: flex-end;
+  transform: translateY(10px) translateX(6px);
+}
+
+.message.theirs {
+  align-self: flex-start;
+  align-items: flex-start;
+  transform: translateY(10px) translateX(-6px);
+}
+
+@keyframes msgIn {
+  to {
+    opacity: 1;
+    transform: translateY(0) translateX(0) scale(1);
+  }
+}
+
+.bubble {
+  padding: 11px 14px;
+  border-radius: 16px;
+  background: var(--soft);
+  font-size: 13px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  transition: background-color 0.35s var(--ease-out), color 0.35s var(--ease-out);
+}
+
+.mine .bubble {
+  background: var(--accent);
+  color: var(--bg);
+  border-bottom-right-radius: 5px;
+}
+
+.theirs .bubble {
+  border-bottom-left-radius: 5px;
+}
+
+.ig-handle-btn {
+  display: inline;
+  padding: 1px 6px;
+  margin: 0 1px;
+  border-radius: 7px;
+  border: 1px solid rgba(137, 137, 130, 0.32);
+  background: rgba(127, 127, 127, 0.12);
+  color: inherit;
+  font-weight: 600;
+  font-size: 12.5px;
+  text-decoration: none;
+}
+
+.ig-handle-btn:hover {
+  background: rgba(127, 127, 127, 0.22);
+}
+
+.timestamp {
+  font-size: 9px;
+  color: var(--muted);
+  padding: 0 2px;
+}
+
+/* Safe Media Reveal */
+.media-box {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--soft);
+}
+
+.media-preview {
+  max-width: 220px;
+  max-height: 200px;
+  border-radius: 12px;
+  display: block;
+  object-fit: cover;
+  transition: filter 0.38s var(--ease-out), transform 0.38s var(--ease-out);
+}
+
+.media-box.blurred .media-preview {
+  filter: blur(18px) brightness(0.82);
+  transform: scale(1.06);
+}
+
+.blur-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 12px;
+  background: rgba(23, 23, 21, 0.38);
+  color: #ffffff;
+  text-align: center;
+  cursor: pointer;
+  transition: opacity 0.3s var(--ease-out), background-color 0.3s var(--ease-out);
+}
+
+.blur-overlay:hover {
+  background: rgba(23, 23, 21, 0.5);
+}
+
+.blur-overlay span {
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.reblur-btn {
+  margin-top: 6px;
+  padding: 4px 9px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.reblur-btn:hover {
+  color: var(--text);
+}
+
+/* Typing indicator transition */
+.typing-row {
+  align-self: flex-start;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.28s var(--ease-out), transform 0.28s var(--ease-out);
+}
+
+.typing-row.is-shown {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.typing-row.is-hiding {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+.typing {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 11px 14px;
+  background: var(--soft);
+  border-radius: 15px;
+  border-bottom-left-radius: 5px;
+  width: max-content;
+}
+
+.typing span {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--muted);
+  animation: bounce 0.85s infinite alternate;
+}
+
+.typing span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.typing span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+.typing-label {
+  font-size: 10.5px;
+  color: var(--muted);
+}
+
+@keyframes bounce {
+  to {
+    transform: translateY(-4px);
+    opacity: 0.35;
+  }
+}
+
+/* Prompt chip above composer */
+.prompt-strip {
+  padding: 12px 12px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.3s var(--ease-out), transform 0.3s var(--ease-out);
+}
+
+.prompt-strip.is-fading {
+  opacity: 0;
+  transform: translateY(4px);
+}
+
+.prompt-card-btn {
+  flex: 1;
+  text-align: left;
+  padding: 8px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 11.5px;
+  line-height: 1.45;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.prompt-card-btn:hover {
+  border-color: var(--muted);
+  background: var(--soft);
+}
+
+.prompt-shuffle {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--muted);
+  font-size: 13px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.prompt-shuffle:hover {
+  color: var(--text);
+  border-color: var(--muted);
+}
+
+/* Composer */
+.composer-wrap {
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+  transition: border-color 0.4s var(--ease-out), background-color 0.4s var(--ease-out);
+}
+
+.composer {
+  padding: 12px;
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.composer textarea {
+  flex: 1;
+  resize: none;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  min-height: 42px;
+  max-height: 110px;
+  padding: 11px 13px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: var(--bg);
+  color: var(--text);
+  outline: none;
+  font-size: 13px;
+  line-height: 1.5;
+  transition: border-color 0.25s var(--ease-out), background-color 0.35s var(--ease-out), color 0.35s var(--ease-out);
+}
+
+.composer textarea::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.composer textarea:focus {
+  border-color: var(--muted);
+}
+
+.send-btn {
+  height: 42px;
+  width: 43px;
+  border: 0;
+  border-radius: 13px;
+  background: var(--accent);
+  color: var(--bg);
+  font-size: 17px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.send-btn:hover:not(:disabled) {
+  opacity: 0.92;
+  transform: translateY(-1px);
+}
+
+.attach-btn {
+  height: 42px;
+  width: 42px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 20px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.attach-btn:hover {
+  border-color: var(--muted);
+  background: var(--soft);
+}
+
+/* Modals & Transitions */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.36);
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  backdrop-filter: blur(0px);
+  transition: opacity 0.28s var(--ease-out), backdrop-filter 0.28s var(--ease-out);
+}
+
+.modal-backdrop.is-open {
+  opacity: 1;
+  backdrop-filter: blur(3px);
+}
+
+.modal-backdrop.is-closing {
+  opacity: 0;
+  backdrop-filter: blur(0px);
+}
+
+.modal {
+  width: 100%;
+  max-width: 390px;
+  max-height: 86dvh;
+  overflow-y: auto;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: var(--shadow);
+  opacity: 0;
+  transform: translateY(14px) scale(0.97);
+  transition:
+    opacity 0.3s var(--ease-out),
+    transform 0.34s var(--ease-spring),
+    background-color 0.35s var(--ease-out),
+    border-color 0.35s var(--ease-out);
+}
+
+.modal-backdrop.is-open .modal {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.modal-backdrop.is-closing .modal {
+  opacity: 0;
+  transform: translateY(10px) scale(0.97);
+}
+
+.modal h3 {
+  font-size: 17px;
+  letter-spacing: -0.4px;
+  margin: 0 0 8px;
+}
+
+.modal p {
+  font-size: 12.5px;
+  line-height: 1.78;
+  color: var(--muted);
+  margin: 0 0 16px;
+}
+
+.modal-buttons {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.modal-buttons.stack {
+  flex-direction: column;
+}
+
+.modal-buttons button {
+  flex: 1;
+  padding: 11px 14px;
+  border-radius: 11px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+
+.modal-buttons button:hover {
+  border-color: var(--muted);
+}
+
+.modal-buttons .danger {
+  background: #a64b46;
+  color: #ffffff;
+  border-color: #a64b46;
+}
+
+.modal-buttons .solid {
+  background: var(--accent);
+  color: var(--bg);
+  border-color: var(--accent);
+  font-weight: 500;
+}
+
+.modal-buttons .ghost-close {
+  background: transparent;
+  border-color: transparent;
+  color: var(--muted);
+  padding: 8px 12px;
+  margin-top: 2px;
+}
+
+.modal-buttons .ghost-close:hover {
+  color: var(--text);
+  background: var(--soft);
+}
+
+/* Trigger Warning Specific Styling (Left aligned outside buttons, centered inside buttons) */
+.tw-wrap {
+  text-align: left;
+}
+
+.tw-intro {
+  font-size: 12.5px;
+  line-height: 1.78;
+  color: var(--muted);
+  text-align: left;
+  margin: 0 0 16px;
+}
+
+.tw-actions-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.tw-action-btn {
+  width: 100%;
+  padding: 12px 15px;
+  border-radius: 12px;
+  background: var(--soft);
+  color: var(--text);
+  border: 1px solid var(--line);
+  font-size: 12.5px;
+  font-weight: 500;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+  transition:
+    transform 0.22s var(--ease-spring),
+    opacity 0.25s var(--ease-out),
+    background-color 0.3s var(--ease-out),
+    border-color 0.3s var(--ease-out),
+    color 0.3s var(--ease-out);
+}
+
+.tw-action-btn:hover {
+  border-color: var(--muted);
+  background: var(--surface);
+}
+
+.tw-action-btn:active {
+  transform: scale(0.97);
+}
+
+.tw-divider {
+  height: 1px;
+  background: var(--line);
+  margin: 16px 0;
+}
+
+.tw-calm-text {
+  font-size: 12.5px;
+  line-height: 1.8;
+  color: var(--muted);
+  text-align: left;
+  margin: 0 0 12px;
+}
+
+/* Mini Instagram Card */
+.ig-card {
+  border: 1px solid var(--line);
+  background: var(--soft);
+  border-radius: 15px;
+  padding: 14px;
+  margin-bottom: 14px;
+}
+
+.ig-head {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.ig-badge {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--text);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.ig-user {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.ig-sub {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.ig-actions-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.ig-link-btn {
+  flex: 1;
+  text-align: center;
+  text-decoration: none;
+  background: var(--accent);
+  color: var(--bg);
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.ig-copy-btn {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 12px;
+}
+
+.ig-copy-btn:hover {
+  border-color: var(--muted);
+}
+
+/* Attach & Parting Note */
+.attach-options {
+  display: grid;
+  gap: 9px;
+}
+
+.attach-options button {
+  padding: 13px 14px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 12px;
+  text-align: left;
+  font-size: 13px;
+}
+
+.attach-options button:hover {
+  border-color: var(--muted);
+  background: var(--soft);
+}
+
+.parting-textarea {
+  width: 100%;
+  resize: none;
+  min-height: 78px;
+  padding: 11px 13px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 12.5px;
+  line-height: 1.6;
+  outline: none;
+}
+
+.parting-textarea:focus {
+  border-color: var(--muted);
+}
+
+@media (max-width: 520px) {
+  main {
+    padding: 20px 15px 50px;
+  }
+  .landing {
+    margin-top: 22px;
+  }
+  h1 {
+    font-size: 31px;
+  }
+  .panel {
+    padding: 20px;
+  }
+  .chat-wrap {
+    margin: 0;
+  }
+  .chat-panel {
+    height: calc(100dvh - 95px);
+    min-height: 420px;
+    border-radius: 15px;
+  }
+  .chat-head {
+    padding: 0 10px;
+  }
+  .chat-actions {
+    gap: 4px;
+  }
+  .small-action {
+    padding: 7px 8px;
+    font-size: 10px;
+  }
+  .small-icon {
+    width: 32px;
+    height: 32px;
+  }
+  .messages {
+    padding: 16px 12px;
+  }
+  .message {
+    max-width: 86%;
+  }
+}
+</style>
+</head>
+<body>
+<div id="intro">
+  <div class="logo">✳ sela</div>
+  <p>setiap orang punya cerita. mungkin kamu akan menemukan salah satunya.</p>
+</div>
+
+<header class="topbar">
+  <div class="logo">✳ sela</div>
+  <div class="top-actions">
+    <button class="lang-btn" id="languageBtn" type="button">id / en</button>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="toggle theme">☾</button>
+  </div>
+</header>
+
+<main>
+  <section class="landing view-transition is-visible" id="landing">
+    <div class="eyebrow" data-i18n="eyebrow">ruang untuk cerita</div>
+    <h1 data-i18n="headline">temukan seseorang<br>di sela harimu.</h1>
+    <p class="subtitle" data-i18n="subtitle">percakapan sederhana bisa menjadi awal dari sesuatu yang berarti. mulai dari sini, tanpa perlu memperkenalkan siapa dirimu.</p>
+
+    <div class="panel">
+      <label class="field-label" data-i18n="genderLabel">kamu adalah</label>
+      <div class="choice-row">
+        <button class="choice active" data-gender="pria" type="button" data-i18n="men">pria</button>
+        <button class="choice" data-gender="wanita" type="button" data-i18n="women">wanita</button>
+      </div>
+
+      <label class="field-label" data-i18n="vibeLabel">apa yang sedang kamu cari?</label>
+      <div class="vibes">
+        <button class="vibe active" data-vibe="meet" type="button">meet someone new</button>
+        <button class="vibe" data-vibe="late" type="button">late night talks</button>
+        <button class="vibe" data-vibe="heavy" type="button">when life gets heavy</button>
+        <button class="vibe" data-vibe="intimate" type="button">something intimate</button>
+      </div>
+
+      <label class="age">
+        <input type="checkbox" id="ageCheck">
+        <span data-i18n="ageText">saya berusia 18 tahun atau lebih dan menyetujui aturan penggunaan sela.</span>
+      </label>
+
+      <button class="primary" id="startBtn" type="button" data-i18n="start">mulai percakapan ↗</button>
+      <p class="note" data-i18n="privacy">cukup ceritamu yang hadir di sini, bukan identitasmu.</p>
+      <div class="local-memory" id="localMemory"></div>
+    </div>
+
+    <footer>ruangantara studio © 2026</footer>
+  </section>
+
+  <section class="chat-wrap view-transition hidden" id="chat">
+    <div class="chat-panel">
+      <div class="chat-head">
+        <div class="match-info">
+          <div class="avatar" id="matchAvatar" aria-hidden="true"></div>
+          <div>
+            <div class="match-name" id="matchName">someone new</div>
+            <div class="online" id="matchStatus" data-i18n="online">● online</div>
+          </div>
+        </div>
+        <div class="chat-actions">
+          <button class="small-icon" id="reportBtn" type="button" title="report">⚑</button>
+          <button class="small-icon" id="blockBtn" type="button" title="block">⊘</button>
+          <button class="small-action" id="nextBtn" type="button" data-i18n="next">next ↗</button>
+          <button class="small-action" id="endBtn" type="button" data-i18n="end">end ×</button>
+        </div>
+      </div>
+
+      <div class="messages" id="messages" aria-live="polite"></div>
+
+      <div class="composer-wrap">
+        <div class="prompt-strip" id="promptStrip">
+          <button class="prompt-card-btn" id="promptUseBtn" type="button">
+            <span id="promptText"></span>
+            <span>↗</span>
+          </button>
+          <button class="prompt-shuffle" id="promptShuffleBtn" type="button" title="ganti">↻</button>
+        </div>
+        <div class="composer">
+          <button class="attach-btn" id="attachBtn" type="button" aria-label="attach">＋</button>
+          <textarea id="messageInput" rows="1" placeholder="tulis sesuatu..." data-placeholder="placeholder"></textarea>
+          <button class="send-btn" id="sendBtn" type="button" aria-label="send">↑</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<input class="hidden" type="file" id="photoInput" accept="image/*" multiple>
+<input class="hidden" type="file" id="videoInput" accept="video/*" multiple>
+
+<div class="modal-backdrop hidden" id="modalBackdrop">
+  <div class="modal" id="modal" role="dialog" aria-modal="true">
+    <h3 id="modalTitle"></h3>
+    <p id="modalText"></p>
+    <div id="modalExtra"></div>
+    <div class="modal-buttons" id="modalButtons"></div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+
+  const PHONE_SVG = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>`;
+
+  const THREADS_SVG = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12a7 7 0 1 0-7 7c2.3 0 4.3-1.1 5.5-2.8"/><path d="M15.5 11.5c0-2-1.4-3.5-3.5-3.5s-3.5 1.5-3.5 3.5 1.4 3.5 3.5 3.5c1.8 0 3.2-1.1 3.5-2.7l.5 2.2c.2.8.9 1.2 1.7 1.2 1.1 0 1.8-.9 1.8-2.2 0-3.9-2.8-6.8-6.8-6.8-4.1 0-7 3-7 7 0 4 2.9 7 7 7"/></svg>`;
+
+  const IG_SVG = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>`;
+
+  const MALE_AVATAR_SVG = `<svg viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M6.5 24.5C6.5 20.4 9.8 17.5 14 17.5C18.2 17.5 21.5 20.4 21.5 24.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="14" cy="11.2" r="4.6" stroke="currentColor" stroke-width="1.8"/><path d="M9.6 10.2C9.8 7.4 11.6 5.8 14 5.8C16.5 5.8 18.3 7.5 18.4 10.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>`;
+
+  const FEMALE_AVATAR_SVG = `<svg viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M6.5 24.5C6.8 20.5 9.9 17.8 14 17.8C18.1 17.8 21.2 20.5 21.5 24.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M9.3 11.5C9.3 8.4 11.4 6.2 14 6.2C16.6 6.2 18.7 8.4 18.7 11.5C18.7 13.7 19.5 15.1 20.2 15.9H7.8C8.5 15.1 9.3 13.7 9.3 11.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="14" cy="11.4" r="3.6" fill="var(--soft)" stroke="currentColor" stroke-width="1.6"/></svg>`;
+
+  let language = 'id';
+  let userGender = 'pria';
+  let matchGender = 'wanita';
+  let vibe = 'meet';
+  let triggerShown = false;
+  let session = 0;
+  let messageCount = 0;
+  let typingTimer = null;
+  let replyTimer = null;
+  let hideTypingTimer = null;
+  let pendingWarning = false;
+  let pendingIgUsername = null;
+  let currentModal = null;
+  let modalCloseTimer = null;
+  let objectUrls = [];
+  let lastSwitchAt = 0;
+  let promptIndex = 0;
+
+  const STORAGE_KEY = 'sela_stories_count_v1';
+
+  const promptsByVibe = {
+    id: {
+      meet: [
+        'kalau hari ini bisa dimulai ulang dari pagi, apa yang mau kamu ubah?',
+        'bagian mana dari hari ini yang paling bikin kamu merasa lega?',
+        'hal kecil apa yang belakangan ini sering bikin kamu senyum sendiri?'
+      ],
+      late: [
+        'belum tidur juga? ada pikiran yang sedang singgah malam ini?',
+        'kalau malam ini punya judul sendiri, kira-kira judulnya apa?',
+        'hal apa yang baru terasa jelas ketika suasana sudah benar-benar sepi?'
+      ],
+      heavy: [
+        'kalau boleh jujur, bagian mana yang paling terasa berat belakangan ini?',
+        'kamu lagi butuh didengarkan saja, atau lagi cari jalan keluar?',
+        'sudah sempat tarik napas panjang hari ini?'
+      ],
+      intimate: [
+        'ada perasaan yang belum sempat kamu ucapkan ke siapa pun minggu ini?',
+        'apa satu hal tentang dirimu yang jarang orang lain tahu?',
+        'kapan terakhir kali kamu merasa benar-benar dimengerti?'
+      ]
+    },
+    en: {
+      meet: [
+        'if today could start over this morning, what would you change?',
+        'what part of today felt easiest to carry?',
+        'what small thing has been quietly making you smile lately?'
+      ],
+      late: [
+        'still awake too? what thoughts are keeping you company tonight?',
+        'if tonight had a title, what would it be?',
+        'what feels clearer once the room gets quiet?'
+      ],
+      heavy: [
+        'if you can be honest, what has felt heaviest lately?',
+        'do you just want someone to listen, or talk things through?',
+        'have you taken a slow breath for yourself today?'
+      ],
+      intimate: [
+        'is there something you haven’t told anyone this week?',
+        'what’s one quiet truth about you most people miss?',
+        'when did you last feel truly heard?'
+      ]
+    }
+  };
+
+  const translations = {
+    id: {
+      eyebrow: 'ruang untuk cerita',
+      headline: 'temukan seseorang<br>di sela harimu.',
+      subtitle: 'percakapan sederhana bisa menjadi awal dari sesuatu yang berarti. mulai dari sini, tanpa perlu memperkenalkan siapa dirimu.',
+      genderLabel: 'kamu adalah',
+      men: 'pria',
+      women: 'wanita',
+      vibeLabel: 'apa yang sedang kamu cari?',
+      ageText: 'saya berusia 18 tahun atau lebih dan menyetujui aturan penggunaan sela.',
+      start: 'mulai percakapan ↗',
+      privacy: 'cukup ceritamu yang hadir di sini, bukan identitasmu.',
+      online: '● online',
+      typing: 'sedang mengetik...',
+      next: 'next ↗',
+      end: 'end ×',
+      welcome: 'kamu terhubung dengan seseorang. mulailah dengan sapaan sederhana.',
+      newMatch: 'kamu terhubung dengan seseorang yang baru.',
+      placeholder: 'tulis sesuatu...',
+      ageError: 'konfirmasi usia 18+ terlebih dahulu.',
+      ageErrorText: 'centang pernyataan usia 18 tahun atau lebih sebelum memulai percakapan.',
+      cooldownTitle: 'pelan-pelan dulu.',
+      cooldownText: 'beri jeda sebentar sebelum berpindah cerita lagi. tunggu beberapa detik ya.',
+      slowRevealNote: 'kenalan dulu pelan-pelan — berbagi username instagram terbuka setelah beberapa pesan.',
+      igModalTitle: 'profil instagram',
+      igModalText: 'kamu mengetuk username instagram dari percakapan ini.',
+      igOpen: 'buka instagram ↗',
+      igCopy: 'salin username',
+      igCopied: 'tersalin ✓',
+      igOpenSub: 'buka tautan profil di tab baru',
+      reportTitle: 'laporkan percakapan?',
+      reportText: 'laporan ini dikirim untuk membantu menjaga ruang obrolan tetap aman.',
+      reportDone: 'laporan telah dikirim.',
+      blockTitle: 'blokir orang ini?',
+      blockText: 'kamu tidak akan melanjutkan percakapan dengan orang ini dan akan terhubung ke sesi baru.',
+      nextTitle: 'ganti percakapan?',
+      nextText: 'cerita ini akan ditutup dan kamu akan terhubung dengan seseorang yang baru.',
+      endTitle: 'akhiri percakapan?',
+      endText: 'kamu bisa meninggalkan satu kalimat penutup sebelum kembali ke halaman awal.',
+      partingPlaceholder: 'tulis pesan penutup singkat (opsional)...',
+      partingSent: 'pesan penutup terkirim.',
+      cancel: 'batal',
+      confirm: 'lanjutkan',
+      close: 'tutup',
+      attachTitle: 'kirim lampiran',
+      photo: '▧  pilih foto',
+      video: '▣  pilih video',
+      blurLabel: 'foto diterima · ketuk untuk melihat',
+      reblurLabel: 'buramkan lagi',
+      triggerTitle: 'kamu tidak sendirian.',
+      triggerText: 'pesan yang kamu kirim mungkin menunjukkan bahwa kamu sedang melalui masa yang berat. kamu layak didengar dan mendapatkan dukungan. jika kamu merasa tidak aman, hubungi bantuan sekarang.',
+      emergencyLabel: 'layanan darurat · 24 jam',
+      healing: 'hubungi healing119.id',
+      emergencySub: 'atau hubungi 119 ext. 8',
+      supportFoot: 'kalau semuanya terasa terlalu berat, tolong jangan akhiri ceritamu di sini, ya. masih ada banyak hal baik yang mungkin belum sempat kamu temui. bertahan sedikit lebih lama, satu hari demi satu hari. janji, kamu akan mencoba tetap di sini ya? 🤍',
+      supportText: 'mungkin kami nggak punya semua jawabannya, tapi kami ingin menjadi salah satu tempat di mana ceritamu bisa didengar tanpa dihakimi. pintu kami selalu terbuka untukmu, kirim pesan langsung ya! jangan sungkan',
+      threads: 'kirim pesan ke @ruangantarsela',
+      photoError: 'pilih file foto yang valid.',
+      videoError: 'pilih file video yang valid.',
+      fileLarge: 'ukuran file maksimal 25 MB.',
+      mediaPrivacyWarning: 'sela tidak pernah menyimpan foto atau video yang kamu unggah di server mana pun. media diproses secara lokal di sesi ini dan bisa diburamkan ulang kapan saja, namun tetap bijak saat berbagi informasi pribadi.',
+      memoryLine: n => n > 0 ? `kamu sudah menemani ${n} cerita di sela.` : 'belum ada cerita yang tercatat di perangkat ini.'
+    },
+    en: {
+      eyebrow: 'a space for stories',
+      headline: 'meet someone<br>in between your days.',
+      subtitle: 'a simple conversation can become the beginning of something meaningful. start here, without having to introduce yourself.',
+      genderLabel: 'you are',
+      men: 'men',
+      women: 'women',
+      vibeLabel: 'what are you looking for?',
+      ageText: 'i am 18 or older and agree to sela’s terms of use.',
+      start: 'start a conversation ↗',
+      privacy: 'only your story needs to be here, not your identity.',
+      online: '● online',
+      typing: 'typing...',
+      next: 'next ↗',
+      end: 'end ×',
+      welcome: 'you are connected with someone. start with a simple hello.',
+      newMatch: 'you are connected with someone new.',
+      placeholder: 'write something...',
+      ageError: 'please confirm 18+ first.',
+      ageErrorText: 'check the 18+ confirmation box before starting a conversation.',
+      cooldownTitle: 'take a slow breath.',
+      cooldownText: 'pause for a moment before jumping to another story. wait just a few seconds.',
+      slowRevealNote: 'take it slow at first — sharing instagram handles unlocks after a few messages.',
+      igModalTitle: 'instagram profile',
+      igModalText: 'you tapped an instagram username from this conversation.',
+      igOpen: 'open instagram ↗',
+      igCopy: 'copy handle',
+      igCopied: 'copied ✓',
+      igOpenSub: 'opens the profile link in a new tab',
+      reportTitle: 'report this conversation?',
+      reportText: 'this report helps keep conversations safe and respectful.',
+      reportDone: 'report submitted.',
+      blockTitle: 'block this person?',
+      blockText: 'you will leave this conversation and connect with someone new.',
+      nextTitle: 'next conversation?',
+      nextText: 'this chat will close and connect you with someone new.',
+      endTitle: 'end this conversation?',
+      endText: 'you can leave a brief parting note before returning to the home screen.',
+      partingPlaceholder: 'write a short closing note (optional)...',
+      partingSent: 'closing note sent.',
+      cancel: 'cancel',
+      confirm: 'continue',
+      close: 'close',
+      attachTitle: 'send an attachment',
+      photo: '▧  choose photo',
+      video: '▣  choose video',
+      blurLabel: 'photo received · tap to view',
+      reblurLabel: 'blur again',
+      triggerTitle: "you're not alone.",
+      triggerText: 'the message you sent may suggest that you are going through a difficult time. you deserve to be heard and supported. if you feel unsafe, please reach out for help now.',
+      emergencyLabel: 'crisis support · 24/7',
+      healing: 'contact healing119.id',
+      emergencySub: 'or call 119 ext. 8',
+      supportFoot: 'if everything feels too heavy, please do not let your story end here. there are still many good things you may not have had the chance to experience. stay a little longer, one day at a time. promise yourself you will try to stay here. 🤍',
+      supportText: 'we may not have all the answers, but we want to be a place where your story can be heard without judgment. our door is always open. feel free to send us a direct message.',
+      threads: 'message @ruangantarsela',
+      photoError: 'please choose a valid photo.',
+      videoError: 'please choose a valid video.',
+      fileLarge: 'maximum file size is 25 MB.',
+      mediaPrivacyWarning: 'sela never stores photos or videos you upload on any server. media is handled locally in this session and can be re-blurred anytime, though please stay mindful when sharing personal details.',
+      memoryLine: n => n > 0 ? `you have kept company with ${n} stories on sela.` : 'no local story count recorded on this device yet.'
+    }
+  };
+
+  const t = key => translations[language][key] || key;
+
+  function getStoryCount() {
+    try {
+      return parseInt(localStorage.getItem(STORAGE_KEY) || '0', 10) || 0;
+    } catch (_) {
+      return 0;
+    }
+  }
+
+  function incrementStoryCount() {
+    const nextCount = getStoryCount() + 1;
+    try {
+      localStorage.setItem(STORAGE_KEY, String(nextCount));
+    } catch (_) {}
+    updateLocalMemory();
+  }
+
+  function updateLocalMemory() {
+    $('localMemory').textContent = t('memoryLine')(getStoryCount());
+  }
+
+  function renderMatchAvatar(animate = true) {
+    const el = $('matchAvatar');
+    const svg = matchGender === 'wanita' ? FEMALE_AVATAR_SVG : MALE_AVATAR_SVG;
+    if (animate) {
+      el.classList.add('swap');
+      setTimeout(() => {
+        el.innerHTML = svg;
+        el.classList.remove('swap');
+      }, 150);
+    } else {
+      el.innerHTML = svg;
+    }
+  }
+
+  function pickMatchGender() {
+    matchGender = Math.random() < 0.5 ? 'pria' : 'wanita';
+    renderMatchAvatar(true);
+  }
+
+  function renderPrompt() {
+    const strip = $('promptStrip');
+    const list = promptsByVibe[language][vibe] || promptsByVibe[language].meet;
+    const text = list[promptIndex % list.length];
+    strip.classList.add('is-fading');
+    setTimeout(() => {
+      $('promptText').textContent = text;
+      strip.classList.remove('is-fading');
+    }, 140);
+  }
+
+  function updateLanguage() {
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.dataset.i18n;
+      if (typeof translations[language][key] === 'string') {
+        el.innerHTML = t(key);
+      }
+    });
+    $('messageInput').placeholder = t('placeholder');
+    $('languageBtn').textContent = language === 'id' ? 'id / en' : 'en / id';
+    if (!$('typingIndicator')) {
+      $('matchStatus').textContent = t('online');
+      $('matchStatus').classList.remove('is-typing');
+    } else {
+      $('matchStatus').textContent = `● ${t('typing')}`;
+    }
+    updateLocalMemory();
+    renderPrompt();
+    if (currentModal) renderModal(currentModal);
+  }
+
+  $('languageBtn').addEventListener('click', () => {
+    language = language === 'id' ? 'en' : 'id';
+    updateLanguage();
+  });
+
+  $('themeBtn').addEventListener('click', () => {
+    document.body.classList.toggle('dark');
+    const isDark = document.body.classList.contains('dark');
+    $('themeBtn').textContent = isDark ? '☀' : '☾';
+    document.querySelector('meta[name="theme-color"]').setAttribute('content', isDark ? '#171715' : '#f8f8f6');
+  });
+
+  document.querySelectorAll('[data-gender]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      userGender = btn.dataset.gender;
+      document.querySelectorAll('[data-gender]').forEach(b => b.classList.toggle('active', b === btn));
+    });
+  });
+
+  document.querySelectorAll('[data-vibe]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      vibe = btn.dataset.vibe;
+      promptIndex = 0;
+      document.querySelectorAll('[data-vibe]').forEach(b => b.classList.toggle('active', b === btn));
+      renderPrompt();
+    });
+  });
+
+  $('promptUseBtn').addEventListener('click', () => {
+    const list = promptsByVibe[language][vibe] || promptsByVibe[language].meet;
+    const topic = list[promptIndex % list.length];
+    const input = $('messageInput');
+    input.value = topic;
+    input.style.height = '42px';
+    input.style.height = Math.min(input.scrollHeight, 110) + 'px';
+    input.style.overflowY = input.scrollHeight > 110 ? 'auto' : 'hidden';
+    input.focus();
+  });
+
+  $('promptShuffleBtn').addEventListener('click', () => {
+    promptIndex++;
+    renderPrompt();
+  });
+
+  function clearTimers() {
+    clearTimeout(typingTimer);
+    clearTimeout(replyTimer);
+    clearTimeout(hideTypingTimer);
+    typingTimer = replyTimer = hideTypingTimer = null;
+  }
+
+  function revokeUrls() {
+    objectUrls.forEach(url => URL.revokeObjectURL(url));
+    objectUrls = [];
+  }
+
+  function resetSession() {
+    clearTimers();
+    revokeUrls();
+    session++;
+    messageCount = 0;
+    promptIndex = 0;
+    triggerShown = false;
+    pendingWarning = false;
+    pendingIgUsername = null;
+    $('messages').innerHTML = '';
+    $('messageInput').value = '';
+    $('messageInput').style.height = '42px';
+    $('matchStatus').textContent = t('online');
+    $('matchStatus').classList.remove('is-typing');
+    renderPrompt();
+  }
+
+  function addSystemDivider(text) {
+    const row = document.createElement('div');
+    row.className = 'system-divider';
+    const pill = document.createElement('div');
+    pill.className = 'system-pill';
+    pill.textContent = text;
+    row.appendChild(pill);
+    $('messages').appendChild(row);
+    scrollBottom();
+  }
+
+  function scrollBottom() {
+    $('messages').scrollTop = $('messages').scrollHeight;
+  }
+
+  function timeNow() {
+    return new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  }
+
+  function extractIgUsername(text) {
+    const match = text.match(/(?:^|\s)@([a-zA-Z0-9._]{1,30})\b/);
+    return match ? match[1].toLowerCase() : null;
+  }
+
+  function appendFormattedText(container, text) {
+    const regex = /(@[a-zA-Z0-9._]{1,30})/g;
+    const parts = text.split(regex);
+    parts.forEach(part => {
+      if (/^@[a-zA-Z0-9._]{1,30}$/.test(part)) {
+        const cleanUser = part.slice(1).toLowerCase();
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'ig-handle-btn';
+        btn.textContent = part;
+        btn.addEventListener('click', () => showIgModal(cleanUser));
+        container.appendChild(btn);
+      } else if (part) {
+        container.appendChild(document.createTextNode(part));
+      }
+    });
+  }
+
+  function addMessage(content, mine = true, isNode = false) {
+    const wrap = document.createElement('div');
+    wrap.className = `message ${mine ? 'mine' : 'theirs'}`;
+    const bubble = document.createElement('div');
+    bubble.className = 'bubble';
+
+    if (isNode) {
+      bubble.appendChild(content);
+    } else {
+      appendFormattedText(bubble, content);
+    }
+
+    const stamp = document.createElement('span');
+    stamp.className = 'timestamp';
+    stamp.textContent = timeNow();
+
+    wrap.append(bubble, stamp);
+    $('messages').appendChild(wrap);
+    scrollBottom();
+  }
+
+  function normalized(text) {
+    return text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .replace(/[’']/g, '').replace(/[^\p{L}\p{N}\s]/gu, ' ')
+      .replace(/\s+/g, ' ').trim();
+  }
+
+  function containsTrigger(text) {
+    const s = ` ${normalized(text)} `;
+    const patterns = [
+      /\b(bunuh diri|bunuhdir|bundir|mau bundir|pengen bundir|pgn bundir|pingin bundir|ingin bundir|suicide|suicidal|kms|kill myself|kill my self|end my life|take my life)\b/,
+      /\b(self harm|selfharm|hurt myself|harm myself|cut myself|nyakitin diri|sakitin diri)\b/,
+      /\b(mengakhiri hidup|akhiri hidup|mengakhiri kehidupanku|akhiri kehidupanku|meninggal|mau meninggal|pgn meninggal|pengen meninggal|pingin meninggal|ingin meninggal)\b/,
+      /\b(pengen|pgn|pingin|ingin|mau|rasanya ingin|rasanya mau|rasanya pengen|rasanya pgn) mati\b/,
+      /\b(capek|cape|lelah|bosan|bosen|muak) (hidup|mati)\b/,
+      /\b(gak|ga|nggak|enggak|tidak|gaada|ga ada|gak ada|nggak ada) (mau|pengen|pgn|ingin|pingin) (hidup|mati)\b/,
+      /\b(pengen|pgn|pingin|ingin|mau) (nyerah|menyerah|ilang|menghilang)\b/,
+      /\b(want to die|wanna die|wish i was dead|wish i were dead|dont want to live|do not want to live|no reason to live|give up on life)\b/
+    ];
+    return patterns.some(p => p.test(s));
+  }
+
+  function showModal(config) {
+    if (modalCloseTimer) {
+      clearTimeout(modalCloseTimer);
+      modalCloseTimer = null;
+    }
+    currentModal = config;
+    renderModal(config);
+    const backdrop = $('modalBackdrop');
+    backdrop.classList.remove('hidden', 'is-closing');
+    void backdrop.offsetWidth;
+    backdrop.classList.add('is-open');
+  }
+
+  function renderModal(config) {
+    const titleEl = $('modalTitle');
+    const textEl = $('modalText');
+    const extraEl = $('modalExtra');
+    const btnsEl = $('modalButtons');
+
+    extraEl.innerHTML = '';
+    btnsEl.innerHTML = '';
+    btnsEl.className = 'modal-buttons' + (config.stackButtons ? ' stack' : '');
+
+    if (config.customRender) {
+      titleEl.classList.add('hidden');
+      textEl.classList.add('hidden');
+      config.customRender(extraEl);
+    } else {
+      titleEl.classList.remove('hidden');
+      textEl.classList.remove('hidden');
+      titleEl.textContent = config.title ? t(config.title) : '';
+      textEl.textContent = config.text ? t(config.text) : '';
+      textEl.classList.toggle('hidden', !config.text);
+      if (config.extra) config.extra(extraEl);
+    }
+
+    (config.buttons || []).forEach(item => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.innerHTML = item.htmlLabel || t(item.label);
+      if (item.className) b.className = item.className;
+      b.addEventListener('click', item.action);
+      btnsEl.appendChild(b);
+    });
+  }
+
+  function closeModal(afterClose) {
+    const backdrop = $('modalBackdrop');
+    if (backdrop.classList.contains('hidden')) {
+      if (typeof afterClose === 'function') afterClose();
+      return;
+    }
+    backdrop.classList.remove('is-open');
+    backdrop.classList.add('is-closing');
+    currentModal = null;
+
+    modalCloseTimer = setTimeout(() => {
+      backdrop.classList.add('hidden');
+      backdrop.classList.remove('is-closing');
+      modalCloseTimer = null;
+
+      if (typeof afterClose === 'function') {
+        afterClose();
+      } else if (pendingWarning) {
+        pendingWarning = false;
+        showTriggerWarning();
+      } else if (pendingIgUsername) {
+        const u = pendingIgUsername;
+        pendingIgUsername = null;
+        showIgModal(u);
+      }
+    }, 260);
+  }
+
+  function modalButton(label, action, className = '', htmlLabel = '') {
+    return { label, action, className, htmlLabel };
+  }
+
+  function showIgModal(username) {
+    const clean = username.replace(/^@/, '').toLowerCase();
+    showModal({
+      title: 'igModalTitle',
+      text: 'igModalText',
+      extra: container => {
+        const card = document.createElement('div');
+        card.className = 'ig-card';
+
+        const head = document.createElement('div');
+        head.className = 'ig-head';
+
+        const badge = document.createElement('div');
+        badge.className = 'ig-badge';
+        badge.innerHTML = IG_SVG;
+
+        const info = document.createElement('div');
+        const userEl = document.createElement('div');
+        userEl.className = 'ig-user';
+        userEl.textContent = `@${clean}`;
+
+        const subEl = document.createElement('div');
+        subEl.className = 'ig-sub';
+        subEl.textContent = `instagram.com/${clean}`;
+
+        info.append(userEl, subEl);
+        head.append(badge, info);
+
+        const actions = document.createElement('div');
+        actions.className = 'ig-actions-row';
+
+        const openLink = document.createElement('a');
+        openLink.className = 'ig-link-btn';
+        openLink.href = `https://www.instagram.com/${encodeURIComponent(clean)}/`;
+        openLink.target = '_blank';
+        openLink.rel = 'noopener noreferrer';
+        openLink.textContent = t('igOpen');
+
+        const copyBtn = document.createElement('button');
+        copyBtn.type = 'button';
+        copyBtn.className = 'ig-copy-btn';
+        copyBtn.textContent = t('igCopy');
+        copyBtn.addEventListener('click', () => {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(`@${clean}`).catch(() => {});
+          }
+          copyBtn.textContent = t('igCopied');
+          setTimeout(() => {
+            copyBtn.textContent = t('igCopy');
+          }, 1500);
+        });
+
+        actions.append(openLink, copyBtn);
+        card.append(head, actions);
+        container.appendChild(card);
+      },
+      buttons: [modalButton('close', () => closeModal(), 'solid')]
+    });
+  }
+
+  function showTriggerWarning() {
+    if (triggerShown) return;
+    triggerShown = true;
+
+    showModal({
+      customRender: container => {
+        const wrap = document.createElement('div');
+        wrap.className = 'tw-wrap';
+
+        const heading = document.createElement('h3');
+        heading.style.textAlign = 'left';
+        heading.textContent = t('triggerTitle');
+
+        const intro = document.createElement('p');
+        intro.className = 'tw-intro';
+        intro.textContent = t('triggerText');
+
+        const actionsStack = document.createElement('div');
+        actionsStack.className = 'tw-actions-stack';
+
+        const healingBtn = document.createElement('a');
+        healingBtn.className = 'tw-action-btn';
+        healingBtn.href = 'https://healing119.id/';
+        healingBtn.target = '_blank';
+        healingBtn.rel = 'noopener noreferrer';
+        healingBtn.innerHTML = `${PHONE_SVG}<span>${t('healing')}</span>`;
+
+        const threadsBtn = document.createElement('a');
+        threadsBtn.className = 'tw-action-btn';
+        threadsBtn.href = 'https://www.threads.net/@ruangantarsela';
+        threadsBtn.target = '_blank';
+        threadsBtn.rel = 'noopener noreferrer';
+        threadsBtn.innerHTML = `${THREADS_SVG}<span>${t('threads')}</span>`;
+
+        actionsStack.append(healingBtn, threadsBtn);
+
+        const div1 = document.createElement('div');
+        div1.className = 'tw-divider';
+
+        const calm1 = document.createElement('p');
+        calm1.className = 'tw-calm-text';
+        calm1.textContent = t('supportFoot');
+
+        const calm2 = document.createElement('p');
+        calm2.className = 'tw-calm-text';
+        calm2.textContent = t('supportText');
+
+        wrap.append(heading, intro, actionsStack, div1, calm1, calm2);
+        container.appendChild(wrap);
+      },
+      stackButtons: true,
+      buttons: [
+        modalButton('close', () => closeModal(), 'ghost-close')
+      ]
+    });
+  }
+
+  function requestWarning(text) {
+    if (triggerShown || !containsTrigger(text)) return;
+    if (currentModal) pendingWarning = true;
+    else setTimeout(showTriggerWarning, 180);
+  }
+
+  function showTypingIndicator() {
+    removeTypingIndicator(true);
+    $('matchStatus').textContent = `● ${t('typing')}`;
+    $('matchStatus').classList.add('is-typing');
+
+    const row = document.createElement('div');
+    row.className = 'typing-row';
+    row.id = 'typingIndicator';
+
+    const bubble = document.createElement('div');
+    bubble.className = 'typing';
+    for (let i = 0; i < 3; i++) {
+      bubble.appendChild(document.createElement('span'));
+    }
+
+    const label = document.createElement('span');
+    label.className = 'typing-label';
+    label.textContent = t('typing');
+
+    row.append(bubble, label);
+    $('messages').appendChild(row);
+    scrollBottom();
+
+    requestAnimationFrame(() => {
+      row.classList.add('is-shown');
+    });
+  }
+
+  function removeTypingIndicator(immediate = false) {
+    const row = $('typingIndicator');
+    $('matchStatus').textContent = t('online');
+    $('matchStatus').classList.remove('is-typing');
+    if (!row) return;
+
+    if (immediate) {
+      row.remove();
+      return;
+    }
+
+    row.classList.remove('is-shown');
+    row.classList.add('is-hiding');
+    hideTypingTimer = setTimeout(() => {
+      if (row.parentNode) row.remove();
+    }, 240);
+  }
+
+  function replyDemo(userText = '') {
+    clearTimers();
+    const thisSession = session;
+    const mentionIg = extractIgUsername(userText);
+
+    typingTimer = setTimeout(() => {
+      if (thisSession !== session) return;
+      showTypingIndicator();
+
+      replyTimer = setTimeout(() => {
+        if (thisSession !== session) return;
+        removeTypingIndicator(false);
+
+        let replyText;
+        if (mentionIg && messageCount >= 4) {
+          replyText = language === 'id'
+            ? `oke, aku cek @${mentionIg} ya. senang bisa ngobrol sama kamu.`
+            : `alright, i’ll check out @${mentionIg}. nice talking to you.`;
+        } else {
+          const replies = language === 'id'
+            ? [
+                'hai! senang bisa ngobrol sama kamu.',
+                'menarik juga. ceritain lebih banyak dong.',
+                'aku dengerin, lanjut aja.',
+                'iya, aku paham maksud kamu.'
+              ]
+            : [
+                'hey! nice to meet you.',
+                'that sounds interesting. tell me more.',
+                'i’m listening, go on.',
+                'yeah, i think i get what you mean.'
+              ];
+          replyText = replies[Math.floor(Math.random() * replies.length)];
+        }
+
+        addMessage(replyText, false);
+      }, 1750);
+    }, 420);
+  }
+
+  function sendText() {
+    const input = $('messageInput');
+    const value = input.value.trim();
+    if (!value) return;
+
+    messageCount++;
+    const mentioned = extractIgUsername(value);
+
+    if (mentioned && messageCount <= 3) {
+      addMessage(value, true);
+      input.value = '';
+      input.style.height = '42px';
+      addSystemDivider(t('slowRevealNote'));
+      requestWarning(value);
+      return;
+    }
+
+    addMessage(value, true);
+    input.value = '';
+    input.style.height = '42px';
+
+    if (mentioned) {
+      if (currentModal) pendingIgUsername = mentioned;
+      else setTimeout(() => showIgModal(mentioned), 220);
+    }
+
+    requestWarning(value);
+    replyDemo(value);
+  }
+
+  $('sendBtn').addEventListener('click', sendText);
+  $('messageInput').addEventListener('keydown', e => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      sendText();
+    }
+  });
+  $('messageInput').addEventListener('input', e => {
+    e.target.style.height = '42px';
+    const nextH = Math.min(e.target.scrollHeight, 110);
+    e.target.style.height = nextH + 'px';
+    e.target.style.overflowY = e.target.scrollHeight > 110 ? 'auto' : 'hidden';
+  });
+
+  $('attachBtn').addEventListener('click', () => {
+    showModal({
+      title: 'attachTitle',
+      text: '',
+      extra: container => {
+        const wrap = document.createElement('div');
+        wrap.className = 'attach-options';
+
+        const photo = document.createElement('button');
+        photo.type = 'button';
+        photo.textContent = t('photo');
+        photo.addEventListener('click', () => closeModal(() => $('photoInput').click()));
+
+        const video = document.createElement('button');
+        video.type = 'button';
+        video.textContent = t('video');
+        video.addEventListener('click', () => closeModal(() => $('videoInput').click()));
+
+        wrap.append(photo, video);
+        container.appendChild(wrap);
+      },
+      buttons: [modalButton('close', () => closeModal())]
+    });
+  });
+
+  function createSafePhotoNode(url) {
+    const wrapper = document.createElement('div');
+
+    const box = document.createElement('div');
+    box.className = 'media-box blurred';
+
+    const img = document.createElement('img');
+    img.src = url;
+    img.alt = 'photo';
+    img.className = 'media-preview';
+
+    const overlay = document.createElement('div');
+    overlay.className = 'blur-overlay';
+    const label = document.createElement('span');
+    label.textContent = t('blurLabel');
+    overlay.appendChild(label);
+
+    const reblurBtn = document.createElement('button');
+    reblurBtn.type = 'button';
+    reblurBtn.className = 'reblur-btn hidden';
+    reblurBtn.textContent = t('reblurLabel');
+
+    overlay.addEventListener('click', () => {
+      box.classList.remove('blurred');
+      overlay.classList.add('hidden');
+      reblurBtn.classList.remove('hidden');
+    });
+
+    reblurBtn.addEventListener('click', () => {
+      box.classList.add('blurred');
+      overlay.classList.remove('hidden');
+      reblurBtn.classList.add('hidden');
+    });
+
+    box.append(img, overlay);
+    wrapper.append(box, reblurBtn);
+    return wrapper;
+  }
+
+  function handleFiles(files, type) {
+    const list = Array.from(files || []);
+    if (!list.length) return;
+    const maxSize = 25 * 1024 * 1024;
+
+    let sentAnyMedia = false;
+
+    for (const file of list) {
+      if (file.size > maxSize) {
+        showModal({ title: 'fileLarge', text: '', buttons: [modalButton('close', () => closeModal(), 'solid')] });
+        continue;
+      }
+      if (type === 'image' && !file.type.startsWith('image/')) {
+        showModal({ title: 'photoError', text: '', buttons: [modalButton('close', () => closeModal(), 'solid')] });
+        continue;
+      }
+      if (type === 'video' && !file.type.startsWith('video/')) {
+        showModal({ title: 'videoError', text: '', buttons: [modalButton('close', () => closeModal(), 'solid')] });
+        continue;
+      }
+
+      messageCount++;
+      sentAnyMedia = true;
+      const url = URL.createObjectURL(file);
+      objectUrls.push(url);
+
+      if (type === 'image') {
+        addMessage(createSafePhotoNode(url), true, true);
+      } else {
+        const video = document.createElement('video');
+        video.src = url;
+        video.controls = true;
+        video.className = 'media-preview';
+        addMessage(video, true, true);
+      }
+    }
+
+    if (sentAnyMedia) {
+      addSystemDivider(t('mediaPrivacyWarning'));
+      replyDemo();
+    }
+  }
+
+  $('photoInput').addEventListener('change', e => {
+    handleFiles(e.target.files, 'image');
+    e.target.value = '';
+  });
+
+  $('videoInput').addEventListener('change', e => {
+    handleFiles(e.target.files, 'video');
+    e.target.value = '';
+  });
+
+  $('reportBtn').addEventListener('click', () => {
+    showModal({
+      title: 'reportTitle',
+      text: 'reportText',
+      buttons: [
+        modalButton('cancel', () => closeModal()),
+        modalButton('confirm', () => {
+          closeModal(() => {
+            showModal({ title: 'reportDone', text: '', buttons: [modalButton('close', () => closeModal(), 'solid')] });
+          });
+        }, 'danger')
+      ]
+    });
+  });
+
+  function trySwitchMatch(mode) {
+    const now = Date.now();
+    if (now - lastSwitchAt < 4500) {
+      showModal({
+        title: 'cooldownTitle',
+        text: 'cooldownText',
+        buttons: [modalButton('close', () => closeModal(), 'solid')]
+      });
+      return;
+    }
+
+    showModal({
+      title: mode === 'block' ? 'blockTitle' : 'nextTitle',
+      text: mode === 'block' ? 'blockText' : 'nextText',
+      buttons: [
+        modalButton('cancel', () => closeModal()),
+        modalButton('confirm', () => {
+          closeModal(() => {
+            lastSwitchAt = Date.now();
+            newMatch();
+          });
+        }, mode === 'block' ? 'danger' : 'solid')
+      ]
+    });
+  }
+
+  $('blockBtn').addEventListener('click', () => trySwitchMatch('block'));
+  $('nextBtn').addEventListener('click', () => trySwitchMatch('next'));
+
+  $('endBtn').addEventListener('click', () => {
+    showModal({
+      title: 'endTitle',
+      text: 'endText',
+      extra: container => {
+        const ta = document.createElement('textarea');
+        ta.className = 'parting-textarea';
+        ta.id = 'partingNoteInput';
+        ta.placeholder = t('partingPlaceholder');
+        container.appendChild(ta);
+      },
+      buttons: [
+        modalButton('cancel', () => closeModal()),
+        modalButton('confirm', () => {
+          const noteEl = $('partingNoteInput');
+          const noteVal = noteEl ? noteEl.value.trim() : '';
+          closeModal(() => {
+            if (noteVal) {
+              addMessage(noteVal, true);
+              addSystemDivider(t('partingSent'));
+            }
+            if (messageCount > 0) incrementStoryCount();
+            switchToLanding();
+          });
+        }, 'danger')
+      ]
+    });
+  });
+
+  $('modalBackdrop').addEventListener('click', e => {
+    if (e.target === $('modalBackdrop')) closeModal();
+  });
+
+  function switchToChat(initialDividerKey = 'newMatch') {
+    const landing = $('landing');
+    const chat = $('chat');
+
+    landing.classList.remove('is-visible');
+    landing.classList.add('is-leaving');
+
+    setTimeout(() => {
+      landing.classList.add('hidden');
+      landing.classList.remove('is-leaving');
+
+      resetSession();
+      pickMatchGender();
+      $('matchName').textContent = 'someone new';
+      addSystemDivider(t(initialDividerKey));
+
+      chat.classList.remove('hidden');
+      void chat.offsetWidth;
+      chat.classList.add('is-visible');
+      $('messageInput').focus();
+    }, 280);
+  }
+
+  function switchToLanding() {
+    const landing = $('landing');
+    const chat = $('chat');
+
+    clearTimers();
+    revokeUrls();
+
+    chat.classList.remove('is-visible');
+    chat.classList.add('is-leaving');
+
+    setTimeout(() => {
+      chat.classList.add('hidden');
+      chat.classList.remove('is-leaving');
+      updateLocalMemory();
+
+      landing.classList.remove('hidden');
+      void landing.offsetWidth;
+      landing.classList.add('is-visible');
+    }, 280);
+  }
+
+  function newMatch() {
+    if (messageCount > 0) incrementStoryCount();
+    resetSession();
+    pickMatchGender();
+    $('matchName').textContent = 'someone new';
+    addSystemDivider(t('newMatch'));
+    $('messageInput').focus();
+  }
+
+  $('startBtn').addEventListener('click', () => {
+    if (!$('ageCheck').checked) {
+      showModal({
+        title: 'ageError',
+        text: 'ageErrorText',
+        buttons: [modalButton('close', () => closeModal(), 'solid')]
+      });
+      return;
+    }
+    switchToChat('welcome');
+  });
+
+  // Intro fade-out lifecycle
+  renderMatchAvatar(false);
+  updateLanguage();
+
+  setTimeout(() => {
+    const intro = $('intro');
+    if (intro) {
+      intro.classList.add('fade-out');
+      document.body.classList.add('ready');
+      setTimeout(() => {
+        intro.remove();
+      }, 900);
+    } else {
+      document.body.classList.add('ready');
+    }
+  }, 1950);
+})();
+</script>
+</body>
+</html>
