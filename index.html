@@ -143,7 +143,7 @@ button:disabled {
   to { opacity: 1; transform: scale(1) rotate(0); }
 }
 #studio-credit {
-  z-index: 61;
+  z-index: 63;
   opacity: 0;
   visibility: hidden;
 }
@@ -164,13 +164,28 @@ button:disabled {
   to { opacity: 1; transform: translateY(0); }
 }
 
+/* Keep the actual app completely covered until the intro has finished. */
+body:not(.ready) .topbar,
+body:not(.ready) main,
+body:not(.ready) footer {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+body.ready .topbar,
+body.ready main,
+body.ready footer {
+  visibility: visible;
+  transition: opacity .55s var(--ease-out), visibility .55s linear;
+}
+
 /* Intro Splash + Fade Out */
 #intro {
   position: fixed;
   inset: 0;
   background: #f8f8f6;
   color: #242421;
-  z-index: 60;
+  z-index: 64;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -3515,29 +3530,39 @@ body.keyboard-open .composer { padding-bottom: max(6px, env(safe-area-inset-bott
   $('vnPreviewBtn').textContent=t('vnPreview');$('vnDeleteBtn').textContent=t('vnDelete');$('vnSendBtn').textContent=t('vnSend');
   updateLanguage();
 
-  // Original sequential launch: splash, studio credit, then the intro.
+  // Crossfade every launch layer. The app stays hidden until the intro is fully gone.
   const brandSplash = $('brand-splash');
   const studioCredit = $('studio-credit');
   const intro = $('intro');
+
+  const fadeMs = 720;
+  const splashHoldMs = 1050;
+  const creditHoldMs = 1050;
+  const introHoldMs = 2350;
+
   setTimeout(() => {
+    // Bring the credit in before fading the splash out: no frame can reveal the page.
+    studioCredit?.classList.add('is-visible');
     brandSplash?.classList.add('is-leaving');
+
     setTimeout(() => {
       brandSplash?.remove();
-      studioCredit?.classList.add('is-visible');
+      // Bring the intro in before fading the credit out.
+      intro?.classList.add('is-visible');
+      studioCredit?.classList.add('is-leaving');
+
       setTimeout(() => {
-        studioCredit?.classList.add('is-leaving');
+        studioCredit?.remove();
         setTimeout(() => {
-          studioCredit?.remove();
-          intro?.classList.add('is-visible');
+          intro?.classList.add('fade-out');
           setTimeout(() => {
-            intro?.classList.add('fade-out');
+            intro?.remove();
             document.body.classList.add('ready');
-            setTimeout(() => intro?.remove(), 950);
-          }, 2350);
-        }, 720);
-      }, 1050);
-    }, 740);
-  }, 1050);
+          }, 950);
+        }, introHoldMs);
+      }, fadeMs);
+    }, creditHoldMs + fadeMs);
+  }, splashHoldMs);
 })();
 </script>
 </body>
