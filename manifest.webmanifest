@@ -1,0 +1,12 @@
+{
+  "id": "/",
+  "name": "Sela | Ruang untuk Cerita",
+  "short_name": "Sela",
+  "description": "ruang untuk cerita, tanpa perlu memperkenalkan siapa dirimu.",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f8f8f6",
+  "theme_color": "#f8f8f6",
+  "lang": "id"
+}
