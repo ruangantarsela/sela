@@ -2085,7 +2085,7 @@ footer {
   }
 
   function extractIgUsername(text) {
-    const match = text.match(/(?:^|\\s)@([a-zA-Z0-9._]{1,30})\\b/);
+    const match = text.match(/(?:^|\s)@([a-zA-Z0-9._]{1,30})\b/);
     return match ? match[1].toLowerCase() : null;
   }
   const SOCIAL_PLATFORMS = {
@@ -2097,10 +2097,10 @@ footer {
   };
   function parseSocialProfile(raw) {
     const clean=raw.replace(/[),.!?;:]+$/g,'');
-    let url; try { url=new URL(/^https?:\\/\\//i.test(clean)?clean:'https://'+clean); } catch(_) { return null; }
-    const host=url.hostname.toLowerCase().replace(/^www\\./,'');
+    let url; try { url=new URL(/^https?:\/\//i.test(clean)?clean:'https://'+clean); } catch(_) { return null; }
+    const host=url.hostname.toLowerCase().replace(/^www\./,'');
     const platform=Object.keys(SOCIAL_PLATFORMS).find(k=>SOCIAL_PLATFORMS[k].hosts.includes(host));
-    const path=url.pathname.replace(/\\/+$/,'');
+    const path=url.pathname.replace(/\/+$/,'');
     if(!platform||!path) return null;
     return {platform,label:SOCIAL_PLATFORMS[platform].label,icon:SOCIAL_PLATFORMS[platform].icon,url:'https://'+host+path+url.search,display:host+path,username:path.split('/').filter(Boolean).pop()||host};
   }
@@ -2109,7 +2109,7 @@ footer {
     return {platform:'instagram',label:'instagram',icon:IG_SVG,url:'https://www.instagram.com/'+encodeURIComponent(clean)+'/',display:'instagram.com/'+clean,username:clean};
   }
   function appendFormattedText(container,text) {
-    const re=/(?:https?:\\/\\/)?(?:www\\.)?(?:instagram\\.com|threads\\.net|threads\\.com|facebook\\.com|fb\\.com|x\\.com|twitter\\.com|youtube\\.com|youtu\\.be)\\/[a-zA-Z0-9._@/?=&%-]+/gi;
+    const re=/(?:https?:\/\/)?(?:www\.)?(?:instagram\.com|threads\.net|threads\.com|facebook\.com|fb\.com|x\.com|twitter\.com|youtube\.com|youtu\.be)\/[a-zA-Z0-9._@/?=&%-]+/gi;
     const parts=text.split(re), matches=text.match(re)||[];
     parts.forEach((part,i)=>{
       if(part) {
@@ -2122,7 +2122,7 @@ footer {
       }
       if(i<matches.length) {
         const profile=parseSocialProfile(matches[i]);
-        if(profile) { const btn=document.createElement('button'); btn.type='button'; btn.className='ig-handle-btn'; btn.textContent=matches[i].replace(/^https?:\\/\\//i,'').replace(/^www\\./i,''); btn.addEventListener('click',()=>showSocialModal(profile)); container.appendChild(btn); }
+        if(profile) { const btn=document.createElement('button'); btn.type='button'; btn.className='ig-handle-btn'; btn.textContent=matches[i].replace(/^https?:\/\//i,'').replace(/^www\./i,''); btn.addEventListener('click',()=>showSocialModal(profile)); container.appendChild(btn); }
         else container.appendChild(document.createTextNode(matches[i]));
       }
     });
@@ -2383,7 +2383,7 @@ footer {
     const value = input.value.trim();
     if (!value) return;
     const mentioned = extractIgUsername(value);
-    const socialRaw = (value.match(/(?:https?:\\/\\/)?(?:www\\.)?(?:instagram\\.com|threads\\.net|threads\\.com|facebook\\.com|fb\\.com|x\\.com|twitter\\.com|youtube\\.com|youtu\\.be)\\/[a-zA-Z0-9._@/?=&%-]+/i)||[])[0];
+    const socialRaw = (value.match(/(?:https?:\/\/)?(?:www\.)?(?:instagram\.com|threads\.net|threads\.com|facebook\.com|fb\.com|x\.com|twitter\.com|youtube\.com|youtu\.be)\/[a-zA-Z0-9._@/?=&%-]+/i)||[])[0];
     const socialProfile = socialRaw ? parseSocialProfile(socialRaw) : (mentioned ? profileFromInstagramHandle(mentioned) : null);
     if(socialProfile && messageCount<3) addSystemDivider(t('slowRevealNote'));
     input.value=''; input.style.height='42px';
