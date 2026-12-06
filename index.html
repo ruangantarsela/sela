@@ -2461,7 +2461,27 @@ footer {
     backdrop.setAttribute('aria-live', 'polite');
     const card = document.createElement('div');
     card.className = 'spice-unlock-card';
-    card.innerHTML = '<div class="spice-unlock-kicker">SECRET UNLOCKED</div><h2 class="spice-unlock-title">spice mode</h2><p class="spice-unlock-line">congrats, you unlocked the spice mode.</p><p class="spice-unlock-sub">a little less vanilla, a little more heat.</p><div class="spice-unlock-divider"></div><p class="spice-unlock-line">cie, obrolannya mulai panas nih.</p><p class="spice-unlock-sub">spice mode berhasil dibuka. sekarang suasananya sedikit berbeda.</p><button class="spice-unlock-action" type="button">let\'s spice things up</button>';
+    const unlockCopy = language === 'id'
+      ? {
+          kicker: 'RAHASIA TERBUKA',
+          title: 'spice mode',
+          line: 'cie, obrolannya mulai panas nih.',
+          sub: 'spice mode berhasil dibuka. sekarang suasananya sedikit berbeda.',
+          action: 'ayo mulai'
+        }
+      : {
+          kicker: 'SECRET UNLOCKED',
+          title: 'spice mode',
+          line: 'congrats, you unlocked the spice mode.',
+          sub: 'a little less vanilla, a little more heat.',
+          action: "let's spice things up"
+        };
+    card.innerHTML = '<div class="spice-unlock-kicker"></div><h2 class="spice-unlock-title"></h2><p class="spice-unlock-line"></p><p class="spice-unlock-sub"></p><button class="spice-unlock-action" type="button"></button>';
+    card.querySelector('.spice-unlock-kicker').textContent = unlockCopy.kicker;
+    card.querySelector('.spice-unlock-title').textContent = unlockCopy.title;
+    card.querySelector('.spice-unlock-line').textContent = unlockCopy.line;
+    card.querySelector('.spice-unlock-sub').textContent = unlockCopy.sub;
+    card.querySelector('.spice-unlock-action').textContent = unlockCopy.action;
     backdrop.appendChild(card);
     document.body.appendChild(backdrop);
     requestAnimationFrame(() => backdrop.classList.add('is-visible'));
