@@ -1545,7 +1545,7 @@ footer {
       ageErrorText: 'centang pernyataan usia 18 tahun atau lebih sebelum memulai percakapan.',
       cooldownTitle: 'pelan-pelan dulu.',
       cooldownText: 'beri jeda sebentar sebelum berpindah cerita lagi. tunggu beberapa detik ya.',
-      slowRevealNote: 'kenalan dulu pelan-pelan — berbagi username instagram terbuka setelah beberapa pesan.',
+      slowRevealNote: 'kenalan dulu pelan-pelan — tautan profil media sosial akan tampil lewat pop-up.',
       igModalTitle: 'profil instagram',
       igModalText: 'kamu mengetuk username instagram dari percakapan ini.',
       igOpen: 'buka instagram ↗',
@@ -1614,7 +1614,7 @@ footer {
       ageErrorText: 'check the 18+ confirmation box before starting a conversation.',
       cooldownTitle: 'take a slow breath.',
       cooldownText: 'pause for a moment before jumping to another story. wait just a few seconds.',
-      slowRevealNote: 'take it slow at first — sharing instagram handles unlocks after a few messages.',
+      slowRevealNote: 'take it slow at first — social profile links open in a small pop-up.',
       igModalTitle: 'instagram profile',
       igModalText: 'you tapped an instagram username from this conversation.',
       igOpen: 'open instagram ↗',
@@ -2102,7 +2102,9 @@ footer {
     const platform=Object.keys(SOCIAL_PLATFORMS).find(k=>SOCIAL_PLATFORMS[k].hosts.includes(host));
     const path=url.pathname.replace(/\/+$/,'');
     if(!platform||!path) return null;
-    return {platform,label:SOCIAL_PLATFORMS[platform].label,icon:SOCIAL_PLATFORMS[platform].icon,url:'https://'+host+path+url.search,display:host+path,username:path.split('/').filter(Boolean).pop()||host};
+    const lastPart=path.split('/').filter(Boolean).pop()||host;
+    const username=platform==='youtube'?(path.startsWith('/@')?lastPart:'youtube'):lastPart;
+    return {platform,label:SOCIAL_PLATFORMS[platform].label,icon:SOCIAL_PLATFORMS[platform].icon,url:'https://'+host+path+url.search,display:host+path,username};
   }
   function profileFromInstagramHandle(username) {
     const clean=username.replace(/^@/,'').toLowerCase();
