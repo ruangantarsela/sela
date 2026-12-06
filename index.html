@@ -161,17 +161,19 @@ button:disabled {
   flex-direction: column;
   text-align: center;
   padding: 24px;
-  opacity: 1;
-  transform: translateY(0) scale(1);
-  transition:
-    opacity 1.1s var(--ease-out),
-    transform 1.1s var(--ease-out),
-    visibility 1.1s linear;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px) scale(.99);
+  transition: opacity .9s var(--ease-out), transform .9s var(--ease-out), visibility .9s linear;
 }
-
+#intro.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+}
 #intro.fade-out {
   opacity: 0;
-  transform: translateY(-6px) scale(0.99);
+  transform: translateY(-6px) scale(.99);
   visibility: hidden;
   pointer-events: none;
 }
@@ -183,7 +185,7 @@ button:disabled {
   margin-bottom: 14px;
   opacity: 0;
   transform: translateY(10px);
-  animation: introItemIn 1s var(--ease-out) 0.18s forwards;
+  animation: none;
   text-shadow: 0 2px 9px rgba(36, 36, 33, .10);
 }
 
@@ -195,8 +197,10 @@ button:disabled {
   margin: 0;
   opacity: 0;
   transform: translateY(10px);
-  animation: introItemIn 1.05s var(--ease-out) 0.42s forwards;
+  animation: none;
 }
+#intro.is-visible .logo { animation: introItemIn 1s var(--ease-out) .12s both; }
+#intro.is-visible p { animation: introItemIn 1.05s var(--ease-out) .28s both; }
 
 @keyframes introItemIn {
   to {
@@ -1429,12 +1433,13 @@ body.spice-mode .attach-btn:hover {
 /* Installed app and Android keyboard adjustments */
 body.pwa-mode { padding-bottom: env(safe-area-inset-bottom); }
 body.pwa-mode .topbar { padding-top: env(safe-area-inset-top); }
-body.keyboard-open main { padding-bottom: 8px; }
+body.keyboard-open { min-height: var(--visual-height, 100dvh); overflow: hidden; }
+body.keyboard-open main { padding-bottom: 0; }
 body.keyboard-open .chat-wrap { margin-top: 0; }
-body.keyboard-open .chat-panel { height: calc(var(--visual-height, 100dvh) - 82px); min-height: 0; border-radius: 14px; }
+body.keyboard-open .chat-panel { height: max(220px, calc(var(--visual-height, 100dvh) - 100px)); min-height: 0; border-radius: 14px; }
 body.keyboard-open .chat-head { min-height: 54px; height: 54px; }
 body.keyboard-open .messages { min-height: 0; overscroll-behavior: contain; }
-body.keyboard-open .composer { padding-bottom: max(8px, env(safe-area-inset-bottom)); }
+body.keyboard-open .composer { padding-bottom: max(6px, env(safe-area-inset-bottom)); }
 @media (prefers-reduced-motion: reduce) {
   #brand-splash, #studio-credit, #intro, button { transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
@@ -1442,11 +1447,7 @@ body.keyboard-open .composer { padding-bottom: max(8px, env(safe-area-inset-bott
 </head>
 <body>
 <div id="brand-splash" aria-hidden="true">
-  <svg class="brand-splash-mark" viewBox="0 0 512 512" role="img" aria-label="sela">
-    <g fill="none" stroke="#111111" stroke-width="44" stroke-linecap="round">
-      <path d="M256 82V430M82 256H430M133 133L379 379M379 133L133 379"/>
-    </g>
-  </svg>
+  <img class="brand-splash-mark" src="/icons/sela-512.svg" alt="sela">
 </div>
 <div id="studio-credit" aria-hidden="true"><span>made by ruangantara studio</span></div>
 <div id="intro">
@@ -2198,6 +2199,7 @@ body.keyboard-open .composer { padding-bottom: max(8px, env(safe-area-inset-bott
     addSystemDivider(t('welcome'));
     await loadMatchMessages(match.id, viewToken);
     if (viewToken !== matchViewToken || activeMatch?.id !== match.id) return;
+    requestAnimationFrame(() => scrollBottom());
     await markConversationSeen(match.id);
     spiceChannel = supabaseClient.channel(`sela-spice-${match.id}-${authUser.id}`)
       .on('postgres_changes', {
@@ -3375,7 +3377,7 @@ body.keyboard-open .composer { padding-bottom: max(8px, env(safe-area-inset-bott
       chat.classList.remove('hidden');
       void chat.offsetWidth;
       chat.classList.add('is-visible');
-      $('messageInput').focus();
+      scrollBottom();
       beginMatchmaking();
     }, 280);
   }
@@ -3412,7 +3414,7 @@ body.keyboard-open .composer { padding-bottom: max(8px, env(safe-area-inset-bott
       $('matchName').textContent = language === 'id' ? 'mencari teman ngobrol' : 'finding someone';
       $('matchStatus').textContent = language === 'id' ? '● mencari' : '● searching';
       await beginMatchmaking();
-      $('messageInput').focus();
+      scrollBottom();
     } catch (error) { showConnectionError(error); }
   }
 
@@ -3434,12 +3436,18 @@ body.keyboard-open .composer { padding-bottom: max(8px, env(safe-area-inset-bott
   const standaloneMode = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true || new URLSearchParams(location.search).get('source') === 'pwa';
   if (standaloneMode) document.body.classList.add('pwa-mode');
   const syncVisualViewport = () => {
+    const messages = $('messages');
+    const wasNearBottom = messages
+      ? messages.scrollHeight - messages.scrollTop - messages.clientHeight < 90
+      : true;
     const viewportHeight = window.visualViewport?.height || window.innerHeight;
     document.documentElement.style.setProperty('--visual-height', viewportHeight + 'px');
     const keyboardVisible = window.innerHeight - viewportHeight > 120;
     document.body.classList.toggle('keyboard-open', keyboardVisible);
-    if (keyboardVisible && document.activeElement?.matches('input, textarea')) {
-      requestAnimationFrame(() => document.activeElement?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }));
+    if (keyboardVisible && wasNearBottom) {
+      requestAnimationFrame(() => {
+        if (messages) messages.scrollTop = messages.scrollHeight;
+      });
     }
   };
   syncVisualViewport();
@@ -3459,9 +3467,10 @@ body.keyboard-open .composer { padding-bottom: max(8px, env(safe-area-inset-bott
   $('vnPreviewBtn').textContent=t('vnPreview');$('vnDeleteBtn').textContent=t('vnDelete');$('vnSendBtn').textContent=t('vnSend');
   updateLanguage();
 
-  // Three-stage light launch: symbol, studio credit, then the existing intro.
+  // Single light launch sequence: symbol, studio credit, then one intro.
   const brandSplash = $('brand-splash');
   const studioCredit = $('studio-credit');
+  const intro = $('intro');
   setTimeout(() => {
     brandSplash?.classList.add('is-leaving');
     setTimeout(() => {
@@ -3471,18 +3480,16 @@ body.keyboard-open .composer { padding-bottom: max(8px, env(safe-area-inset-bott
         studioCredit?.classList.add('is-leaving');
         setTimeout(() => {
           studioCredit?.remove();
-          const intro = $('intro');
-          if (intro) {
-            intro.classList.add('fade-out');
+          intro?.classList.add('is-visible');
+          setTimeout(() => {
+            intro?.classList.add('fade-out');
             document.body.classList.add('ready');
-            setTimeout(() => intro.remove(), 900);
-          } else {
-            document.body.classList.add('ready');
-          }
+            setTimeout(() => intro?.remove(), 950);
+          }, 2350);
         }, 720);
-      }, 1050);
-    }, 740);
-  }, 1050);
+      }, 1320);
+    }, 780);
+  }, 1280);
 })();
 </script>
 </body>
