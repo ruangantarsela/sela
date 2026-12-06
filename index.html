@@ -2273,23 +2273,24 @@ footer {
   }
 
   function containsTrigger(text) {
-    const s = ` \${normalized(text)} `;
+    const s = ' ' + normalized(text) + ' ';
     const patterns = [
-      /\b(bunuh diri|bunuhdir|bundir|bun dir|suicide|suicidal|kms|kys|kill myself|kill my self|kill me|end my life|take my life|unalive myself)\b/,
-      /\b(self harm|selfharm|hurt myself|harm myself|cut myself|nyakitin diri|sakitin diri|menyakiti diri)\b/,
-      /\b(mengakhiri hidup|akhiri hidup|mengakhiri kehidupanku|akhiri kehidupanku|ngakhirin hidup|ngakhiri hidup|mengakhiri hidupku)\b/,
-      /\b(pengen|pgn|pingin|ingin|mau|rasanya ingin|rasanya mau|rasanya pengen|rasanya pgn) (mati|meninggal|nggak hidup|gak hidup)\b/,
-      /\b(cape|capek|lelah|bosan|bosen|muak|udah gak kuat|udah ga kuat|nggak kuat|gak kuat) (hidup|menjalani hidup|bertahan hidup)\b/,
-      /\b(cape|capek|lelah|udah|aku|gue|gw|saya) (pengen|pgn|pingin|ingin|mau) (mati|meninggal|bundir|bunuh diri)\b/,
-      /\b(gak|ga|nggak|enggak|tidak) (mau|pengen|pgn|ingin|pingin) (hidup|lanjut hidup|hidup lagi)\b/,
-      /\b(lebih baik|mending|better off) (mati|meninggal|dead)\b/,
-      /\b(want to die|wanna die|wish i was dead|wish i were dead|wish i could die|i want to die|i wanna die|dont want to live|do not want to live|no reason to live|give up on life|rather be dead)\b/,
-      /\b(mati|meninggal)\b/
+      /\b(bunuh diri|bunuhdir|bunuhdiri|bun dir|bundir|bundirr|bundirrr|suicide|suicidal|suicid|kms|kys|kill myself|kill my self|kill me|end my life|take my life|unalive myself|unalive|end it all)\b/,
+      /\b(self harm|selfharm|self-harm|hurt myself|harm myself|cut myself|hurting myself|nyakitin diri|sakitin diri|menyakiti diri|melukai diri|nyiksa diri)\b/,
+      /\b(mengakhiri hidup|akhiri hidup|mengakhiri kehidupanku|akhiri kehidupanku|ngakhirin hidup|ngakhiri hidup|mengakhiri hidupku|akhiri hidupku|mengakhiri semuanya|akhiri semuanya)\b/,
+      /\b(pengen|pgn|pngn|pingin|ingin|mau|rasanya ingin|rasanya mau|rasanya pengen|rasanya pgn|rasanya pingin) (mati|meninggal|tewas|gak hidup|ga hidup|nggak hidup|enggak hidup)\b/,
+      /\b(cape|capek|lelah|bosan|bosen|muak|udah gak kuat|udah ga kuat|udah nggak kuat|nggak kuat|gak kuat|ga kuat) (hidup|menjalani hidup|bertahan hidup|lanjut hidup)\b/,
+      /\b(cape|capek|lelah|udah|aku|gue|gw|saya|sy) (pengen|pgn|pngn|pingin|ingin|mau) (mati|meninggal|bundir|bunuh diri)\b/,
+      /\b(gak|ga|nggak|enggak|tidak|tak) (mau|pengen|pgn|pngn|ingin|pingin) (hidup|lanjut hidup|hidup lagi)\b/,
+      /\b(lebih baik|mending|better off|i would rather) (mati|meninggal|dead)\b/,
+      /\b(want to die|wanna die|wanna be dead|wish i was dead|wish i were dead|wish i could die|i want to die|i wanna die|i dont want to live|dont want to live|do not want to live|no reason to live|give up on life|rather be dead|i should die|i deserve to die|i cant do this anymore|i cannot do this anymore)\b/,
+      /\b(mati|meninggal|bundir|suicide|unalive)\b/
     ];
-    if (/\b(mati lampu|lampu mati|baterai mati|hp mati|ponsel mati|link mati|situs mati)\b/.test(s)) return patterns.slice(0,-1).some(p=>p.test(s));
-    return patterns.some(p=>p.test(s));
+    if (/\b(mati lampu|lampu mati|baterai mati|hp mati|ponsel mati|link mati|situs mati|mesin mati|komputer mati|wifi mati|tv mati)\b/.test(s)) {
+      return patterns.slice(0, -1).some(pattern => pattern.test(s));
+    }
+    return patterns.some(pattern => pattern.test(s));
   }
-
   function showModal(config) {
     if (modalCloseTimer) {
       clearTimeout(modalCloseTimer);
