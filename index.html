@@ -1949,6 +1949,7 @@ footer {
       throw new Error('match lama masih aktif di server. coba ulangi sebentar lagi.');
     }
 
+    discardVoiceNote();
     lastEndedMatchId = matchId;
     activeMatch = null;
     activePartnerId = null;
