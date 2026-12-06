@@ -1739,11 +1739,14 @@ footer {
   function showConnectionError(error, title = 'connectionError') {
     console.error('[sela]', error);
     const message = error?.message || String(error || 'Unknown error');
+    const noMatch = /belum terhubung dengan teman ngobrol|you are not connected to a chat yet/i.test(message);
     showModal({
-      title,
-      text: language === 'id'
-        ? `koneksi belum berhasil. coba lagi sebentar lagi. (${message})`
-        : `the connection could not be completed. please try again. (${message})`,
+      title: noMatch ? '' : title,
+      text: noMatch
+        ? (language === 'id' ? 'kamu belum dapat teman\\ncoba lagi sebentar lagi ya' : 'you haven’t found someone yet\\nplease try again in a little while')
+        : language === 'id'
+          ? `koneksi belum berhasil. coba lagi sebentar lagi. (${message})`
+          : `the connection could not be completed. please try again. (${message})`,
       buttons: [modalButton('close', () => closeModal(), 'solid')]
     });
   }
