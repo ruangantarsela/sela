@@ -194,29 +194,20 @@ button:disabled {
   pointer-events: none;
 }
 
-#intro .logo {
-  font-size: 35px;
-  font-weight: 600;
-  letter-spacing: -1.5px;
-  margin-bottom: 14px;
-  opacity: 0;
-  transform: translateY(10px);
-  animation: none;
-  text-shadow: 0 2px 9px rgba(36, 36, 33, .10);
-}
-
-#intro p {
-  font-size: 14px;
-  color: #898982;
-  max-width: 290px;
-  line-height: 1.75;
+#intro .intro-copy {
+  max-width: 310px;
   margin: 0;
+  color: #111111;
+  font-size: 15px;
+  line-height: 1.75;
+  font-weight: 700;
+  letter-spacing: -.15px;
   opacity: 0;
   transform: translateY(10px);
   animation: none;
+  text-shadow: 0 2px 8px rgba(20,20,18,.07);
 }
-#intro.is-visible .logo { animation: introItemIn 1s var(--ease-out) .12s both; }
-#intro.is-visible p { animation: introItemIn 1.05s var(--ease-out) .28s both; }
+#intro.is-visible .intro-copy { animation: introItemIn 1.05s var(--ease-out) .18s both; }
 
 @keyframes introItemIn {
   to {
@@ -471,9 +462,11 @@ h1 {
   transform: translateY(-1px);
 }
 
-.notification-toggle { display:block; margin:13px auto 0; padding:9px 14px; border:1px solid var(--line); border-radius:999px; background:var(--surface); color:var(--muted); font-size:11px; box-shadow:var(--control-shadow); }
+.notification-toggle { display:block; width:100%; margin:10px 0 0; padding:14px; border:1px solid var(--line); border-radius:12px; background:var(--surface); color:var(--text); font-size:13px; font-weight:600; box-shadow:var(--control-shadow); }
 .notification-toggle:hover { border-color:var(--muted); color:var(--text); box-shadow:var(--control-shadow-hover); }
 .notification-toggle[aria-pressed="true"] { background:var(--soft); color:var(--text); border-color:var(--text); }
+.notification-toggle:hover { transform:translateY(-1px); }
+.notification-toggle:active { transform:scale(.985); }
 .notification-hint { margin:7px 0 0; text-align:center; color:var(--muted); font-size:10px; line-height:1.55; }
 
 .note {
@@ -1463,12 +1456,11 @@ body.keyboard-open .composer { padding-bottom: max(6px, env(safe-area-inset-bott
 </head>
 <body>
 <div id="brand-splash" aria-hidden="true">
-  <img class="brand-splash-mark" src="/icons/sela-512.svg" alt="sela">
+  <img class="brand-splash-mark" src="/icons/sela-app.svg" alt="sela">
 </div>
 <div id="studio-credit" aria-hidden="true"><span>made by ruangantara studio</span></div>
 <div id="intro">
-  <div class="logo">sela</div>
-  <p>setiap orang punya cerita. mungkin kamu akan menemukan salah satunya.</p>
+  <p class="intro-copy">setiap orang punya cerita. mungkin kamu akan menemukan salah satunya.</p>
 </div>
 
 <header class="topbar">
@@ -1507,7 +1499,6 @@ body.keyboard-open .composer { padding-bottom: max(6px, env(safe-area-inset-bott
 
       <button class="primary" id="startBtn" type="button" data-i18n="start">mulai percakapan</button>
       <button class="notification-toggle" id="notificationBtn" type="button" aria-pressed="false" data-i18n="notificationsEnable">aktifkan notifikasi saat mencari</button>
-      <p class="notification-hint" data-i18n="notificationsHint">kamu akan mendapat kabar saat teman ditemukan, meski Sela tidak terbuka.</p>
       <p class="note" data-i18n="privacy">cukup ceritamu yang hadir di sini, bukan identitasmu.</p>
       <div class="local-memory" id="localMemory"></div>
     </div>
@@ -1885,8 +1876,8 @@ body.keyboard-open .composer { padding-bottom: max(6px, env(safe-area-inset-bott
       vibeLabel: 'apa yang sedang kamu cari?',
       ageText: 'saya berusia 18 tahun atau lebih dan menyetujui aturan penggunaan sela.',
       start: 'mulai percakapan',
-      privacy: 'cukup ceritamu yang hadir di sini, bukan identitasmu.',
-      notificationsEnable: 'aktifkan notifikasi saat mencari', notificationsDisable: 'nonaktifkan notifikasi', notificationsHint: 'kamu akan mendapat kabar saat teman ditemukan, meski Sela tidak terbuka.', notificationsUnsupported: 'browser ini belum mendukung notifikasi push.', notificationsDenied: 'izin notifikasi belum diberikan. aktifkan izin Sela melalui pengaturan browser.', notificationsError: 'notifikasi belum berhasil diaktifkan. coba lagi sebentar lagi.',
+      privacy: 'ruang jeda untukmu bercerita',
+      notificationsEnable: 'aktifkan notifikasi saat mencari', notificationsDisable: 'nonaktifkan notifikasi', notificationsUnsupported: 'browser ini belum mendukung notifikasi push.', notificationsDenied: 'izin notifikasi belum diberikan. aktifkan izin Sela melalui pengaturan browser.', notificationsError: 'notifikasi belum berhasil diaktifkan. coba lagi sebentar lagi.',
       online: '● online',
       typing: 'sedang mengetik...',
       next: 'next',
@@ -1961,8 +1952,8 @@ body.keyboard-open .composer { padding-bottom: max(6px, env(safe-area-inset-bott
       vibeLabel: 'what are you looking for?',
       ageText: 'i am 18 or older and agree to sela’s terms of use.',
       start: 'start a conversation',
-      privacy: 'only your story needs to be here, not your identity.',
-      notificationsEnable: 'enable match notifications', notificationsDisable: 'turn off notifications', notificationsHint: 'we will let you know when someone is found, even while Sela is closed.', notificationsUnsupported: 'this browser does not support push notifications.', notificationsDenied: 'notification permission was not granted. enable Sela notifications in your browser settings.', notificationsError: 'notifications could not be enabled. please try again.',
+      privacy: 'a little space to pause and share your story',
+      notificationsEnable: 'enable match notifications', notificationsDisable: 'turn off notifications', notificationsUnsupported: 'this browser does not support push notifications.', notificationsDenied: 'notification permission was not granted. enable Sela notifications in your browser settings.', notificationsError: 'notifications could not be enabled. please try again.',
       online: '● online',
       typing: 'typing...',
       next: 'next',
