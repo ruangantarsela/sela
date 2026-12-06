@@ -1346,6 +1346,7 @@ footer {
   let matchingInProgress = false;
   let seenMessageIds = new Set();
   let matchViewToken = 0;
+  let lastEndedMatchId = null;
   let authReady = null;
 
   const PHONE_SVG = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>`;
@@ -1608,14 +1609,14 @@ footer {
     }
   }
 
-  async function findActiveMatch() {
-    const { data, error } = await supabaseClient
+  async function findActiveMatch(excludeMatchId = lastEndedMatchId) {
+    let query = supabaseClient
       .from('matches')
       .select('*')
       .eq('status', 'active')
-      .or(`user_one.eq.${authUser.id},user_two.eq.${authUser.id}`)
-      .order('created_at', { ascending: false })
-      .limit(1);
+      .or(`user_one.eq.${authUser.id},user_two.eq.${authUser.id}`);
+    if (excludeMatchId) query = query.neq('id', excludeMatchId);
+    const { data, error } = await query.order('created_at', { ascending: false }).limit(1);
     if (error) throw error;
     return data?.[0] || null;
   }
@@ -1671,7 +1672,7 @@ footer {
   }
 
     async function connectToMatch(match) {
-    if (!match || activeMatch?.id === match.id) return;
+    if (!match || activeMatch?.id === match.id || match.id === lastEndedMatchId) return;
     const viewToken = ++matchViewToken;
     stopRealtime();
     activeMatch = match;
@@ -1796,16 +1797,39 @@ footer {
     async function endCurrentMatch() {
     stopRealtime();
     matchingInProgress = false;
-    if (!activeMatch || !authUser) return;
+    if (!activeMatch || !authUser) return null;
     const matchId = activeMatch.id;
-    let { error } = await supabaseClient.from('matches').update({ status: 'ended' }).eq('id', matchId);
-    if (error) {
-      // Some deployments expose a SECURITY DEFINER RPC instead of client UPDATE permission.
+
+    // A successful UPDATE request can still affect zero rows under RLS.
+    const updateResult = await supabaseClient.from('matches')
+      .update({ status: 'ended' })
+      .eq('id', matchId)
+      .select('id,status')
+      .maybeSingle();
+
+    if (updateResult.error || !updateResult.data || updateResult.data.status === 'active') {
       const fallback = await supabaseClient.rpc('end_match', { p_match_id: matchId });
-      if (fallback.error) throw error;
+      if (fallback.error) {
+        throw updateResult.error || fallback.error || new Error('match lama belum berhasil diakhiri.');
+      }
     }
+
+    const verification = await supabaseClient.from('matches')
+      .select('id,status')
+      .eq('id', matchId)
+      .maybeSingle();
+    if (verification.error) throw verification.error;
+    if (!verification.data || verification.data.status === 'active') {
+      throw new Error('match lama masih aktif di server. percakapan baru belum bisa dimulai.');
+    }
+
+    lastEndedMatchId = matchId;
     activeMatch = null;
     activePartnerId = null;
+    $('messages').innerHTML = '';
+    $('messageInput').value = '';
+    $('messageInput').style.height = '42px';
+    return matchId;
   }
 
   function getStoryCount() {
@@ -2527,7 +2551,7 @@ footer {
               await endCurrentMatch();
               resetSession();
               $('matchName').textContent = language === 'id' ? 'mencari teman ngobrol' : 'finding someone';
-              addSystemDivider(language === 'id' ? 'mencari percakapan baru…' : 'finding a new conversation…');
+              $('matchStatus').textContent = language === 'id' ? '● mencari' : '● searching';
               matchingInProgress = false;
               await beginMatchmaking();
             } catch (error) { showConnectionError(error); }
@@ -2627,7 +2651,8 @@ footer {
       if (messageCount > 0) incrementStoryCount();
       await endCurrentMatch();
       resetSession();
-      addSystemDivider(t('newMatch'));
+      $('matchName').textContent = language === 'id' ? 'mencari teman ngobrol' : 'finding someone';
+      $('matchStatus').textContent = language === 'id' ? '● mencari' : '● searching';
       await beginMatchmaking();
       $('messageInput').focus();
     } catch (error) { showConnectionError(error); }
