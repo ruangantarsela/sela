@@ -600,6 +600,7 @@ footer {
 .ig-handle-btn:hover {
   background: rgba(127, 127, 127, 0.22);
 }
+.social-link-chip { cursor:pointer; }
 
 .timestamp {
   font-size: 9px;
@@ -1371,6 +1372,7 @@ footer {
   let hideTypingTimer = null;
   let pendingWarning = false;
   let pendingIgUsername = null;
+  let pendingSocialProfile = null;
   let currentModal = null;
   let modalCloseTimer = null;
   let objectUrls = [];
@@ -1380,51 +1382,143 @@ footer {
   const STORAGE_KEY = 'sela_stories_count_v1';
 
   const promptsByVibe = {
-    id: {
-      meet: [
-        'kalau hari ini bisa dimulai ulang dari pagi, apa yang mau kamu ubah?',
-        'bagian mana dari hari ini yang paling bikin kamu merasa lega?',
-        'hal kecil apa yang belakangan ini sering bikin kamu senyum sendiri?'
-      ],
-      late: [
-        'belum tidur juga? ada pikiran yang sedang singgah malam ini?',
-        'kalau malam ini punya judul sendiri, kira-kira judulnya apa?',
-        'hal apa yang baru terasa jelas ketika suasana sudah benar-benar sepi?'
-      ],
-      heavy: [
-        'kalau boleh jujur, bagian mana yang paling terasa berat belakangan ini?',
-        'kamu lagi butuh didengarkan saja, atau lagi cari jalan keluar?',
-        'sudah sempat tarik napas panjang hari ini?'
-      ],
-      intimate: [
-        'ada perasaan yang belum sempat kamu ucapkan ke siapa pun minggu ini?',
-        'apa satu hal tentang dirimu yang jarang orang lain tahu?',
-        'kapan terakhir kali kamu merasa benar-benar dimengerti?'
-      ]
-    },
-    en: {
-      meet: [
-        'if today could start over this morning, what would you change?',
-        'what part of today felt easiest to carry?',
-        'what small thing has been quietly making you smile lately?'
-      ],
-      late: [
-        'still awake too? what thoughts are keeping you company tonight?',
-        'if tonight had a title, what would it be?',
-        'what feels clearer once the room gets quiet?'
-      ],
-      heavy: [
-        'if you can be honest, what has felt heaviest lately?',
-        'do you just want someone to listen, or talk things through?',
-        'have you taken a slow breath for yourself today?'
-      ],
-      intimate: [
-        'is there something you haven’t told anyone this week?',
-        'what’s one quiet truth about you most people miss?',
-        'when did you last feel truly heard?'
-      ]
-    }
-  };
+  "id": {
+    "meet": [
+      "kalau bisa mengulang satu momen kecil minggu ini, momen apa?",
+      "lagu apa yang paling menggambarkan suasana hatimu belakangan ini?",
+      "hal random apa yang akhir-akhir ini bikin kamu penasaran?",
+      "lebih suka rencana spontan atau semuanya disiapkan dari awal?",
+      "makanan sederhana apa yang selalu berhasil memperbaiki harimu?",
+      "kalau punya satu hari bebas, kamu mau ke mana?",
+      "apa kebiasaan kecil yang diam-diam kamu banggakan?",
+      "film atau serial apa yang selalu bisa kamu tonton ulang?",
+      "kamu tipe yang cepat akrab atau butuh waktu?",
+      "hal baru apa yang ingin kamu coba tahun ini?",
+      "tempat seperti apa yang paling bikin kamu tenang?",
+      "apa hal paling tidak terduga minggu ini?",
+      "kalau bisa menguasai satu keahlian sehari, apa pilihanmu?"
+    ],
+    "late": [
+      "jam segini biasanya pikiranmu pergi ke mana?",
+      "kalau malam ini punya soundtrack, lagu apa yang diputar?",
+      "lebih suka ngobrol sampai pagi atau tidur awal?",
+      "apa yang sering kamu pikirkan sebelum tertidur?",
+      "apa pesan untuk dirimu lima tahun lalu?",
+      "suasana malam seperti apa yang paling kamu suka?",
+      "kenangan sederhana apa yang muncul saat sepi?",
+      "pernah nggak satu obrolan mengubah cara pandangmu?",
+      "kalau malam ini bisa pergi ke mana saja, ke mana?",
+      "apa pertanyaan yang belum menemukan jawabannya?",
+      "lebih suka hujan malam atau udara setelah hujan?",
+      "apa hal kecil yang membuat malam nyaman?",
+      "kalau besok bebas, apa yang ingin kamu lakukan malam ini?"
+    ],
+    "heavy": [
+      "apa yang paling ingin kamu lepaskan dari pikiran hari ini?",
+      "akhir-akhir ini lebih lelah fisik atau mental?",
+      "dukungan seperti apa yang paling berarti saat sulit?",
+      "ada hal yang ingin kamu ceritakan tanpa diberi solusi?",
+      "kapan terakhir merasa bangga pada diri sendiri?",
+      "apa yang ingin kamu dengar dari seseorang hari ini?",
+      "bagaimana merawat diri saat semuanya terasa penuh?",
+      "apa yang sedang kamu perjuangkan diam-diam?",
+      "apa yang ingin kamu maafkan dari dirimu sendiri?",
+      "apa yang sedikit membantu saat hari terasa berat?",
+      "batasan apa yang sedang kamu pelajari?",
+      "apa hal kecil yang masih bisa kamu syukuri hari ini?"
+    ],
+    "intimate": [
+      "apa yang membuatmu aman menjadi diri sendiri?",
+      "seperti apa bentuk perhatian yang paling tulus?",
+      "hal penting apa yang sulit kamu ungkapkan?",
+      "lebih takut kehilangan seseorang atau diri sendiri?",
+      "apa arti kedekatan yang sebenarnya buat kamu?",
+      "kapan merasa paling dimengerti orang lain?",
+      "hal sederhana apa yang membuatmu merasa dihargai?",
+      "bagaimana biasanya kamu menunjukkan rasa sayang?",
+      "apa yang membuat hubungan terasa nyaman dan sehat?",
+      "sisi dirimu apa yang ingin lebih banyak orang pahami?",
+      "menurutmu kejujuran harus selalu disampaikan saat itu juga?",
+      "apa arti pulang bagimu: tempat, orang, atau perasaan?"
+    ]
+  },
+  "en": {
+    "meet": [
+      "if you could replay one small moment this week, which would it be?",
+      "what song feels closest to your mood lately?",
+      "what random thing have you been curious about?",
+      "do you prefer spontaneous plans or having everything figured out?",
+      "what simple food can almost always make your day better?",
+      "if you had one day with no responsibilities, where would you go?",
+      "what small habit are you quietly proud of?",
+      "what movie or show could you watch over and over?",
+      "do you warm up to people quickly or take your time?",
+      "what new thing do you want to try this year?",
+      "what kind of place makes you feel at ease?",
+      "what was the most unexpected part of your week?",
+      "if you could borrow one skill for a day, what would it be?"
+    ],
+    "late": [
+      "where does your mind wander at this hour?",
+      "if tonight had a soundtrack, what song would play?",
+      "would you rather talk until sunrise or sleep early?",
+      "what do you think about right before falling asleep?",
+      "what would you tell your younger self five years ago?",
+      "what kind of night atmosphere do you enjoy most?",
+      "what simple memory returns when everything gets quiet?",
+      "has one conversation ever changed your perspective?",
+      "if you could go anywhere tonight, where would you go?",
+      "what question have you been carrying without an answer?",
+      "do you prefer rainy nights or the cool air after rain?",
+      "what little thing makes a night feel comfortable?",
+      "if tomorrow were free, what would you do tonight?"
+    ],
+    "heavy": [
+      "what would you most like to get off your mind today?",
+      "have you felt more physically or mentally tired lately?",
+      "what kind of support means the most when things get hard?",
+      "is there something you want to share without being given a solution?",
+      "when did you last feel genuinely proud of yourself?",
+      "what do you wish someone would tell you today?",
+      "how do you care for yourself when everything feels like too much?",
+      "what are you quietly working hard for?",
+      "what is one thing you want to forgive yourself for?",
+      "what helps even a little when today feels heavy?",
+      "what boundary are you learning to set?",
+      "what small thing can you still appreciate today?"
+    ],
+    "intimate": [
+      "what helps you feel safe enough to be yourself?",
+      "what does genuine care look like to you?",
+      "what important thing is hard for you to say out loud?",
+      "are you more afraid of losing someone or yourself?",
+      "what does emotional closeness mean to you?",
+      "when have you felt most understood by another person?",
+      "what small gesture makes you feel appreciated?",
+      "how do you usually show someone you care?",
+      "what makes a relationship feel comfortable and healthy?",
+      "what part of yourself do you wish more people understood?",
+      "do you think honesty always needs to be immediate?",
+      "what does home mean to you: a place, a person, or a feeling?"
+    ]
+  }
+};
+  const promptDecks = {};
+  function shufflePromptDeck(key, source) {
+    const deck = source.slice();
+    for (let i = deck.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [deck[i], deck[j]] = [deck[j], deck[i]]; }
+    promptDecks[key] = deck;
+  }
+  function getPromptDeck() {
+    const key = language + ':' + vibe;
+    if (!promptDecks[key]) shufflePromptDeck(key, promptsByVibe[language][vibe] || promptsByVibe[language].meet);
+    return promptDecks[key];
+  }
+  function currentPrompt() { const deck = getPromptDeck(); return deck[promptIndex % deck.length]; }
+  function advancePrompt() {
+    const deck = getPromptDeck(); promptIndex++;
+    if (promptIndex >= deck.length) { shufflePromptDeck(language + ':' + vibe, promptsByVibe[language][vibe] || promptsByVibe[language].meet); promptIndex = 0; }
+  }
 
   const translations = {
     id: {
@@ -1457,6 +1551,11 @@ footer {
       igOpen: 'buka instagram ↗',
       igCopy: 'salin username',
       igCopied: 'tersalin ✓',
+      socialModalTitle: 'tautan media sosial',
+      socialModalText: 'kamu mengetuk tautan media sosial dari percakapan ini.',
+      socialOpen: 'buka profil ↗',
+      socialCopy: 'salin tautan',
+      socialCopied: 'tersalin ✓',
       igOpenSub: 'buka tautan profil di tab baru',
       reportTitle: 'laporkan percakapan?',
       reportText: 'laporan ini dikirim untuk membantu menjaga ruang obrolan tetap aman.',
@@ -1521,6 +1620,11 @@ footer {
       igOpen: 'open instagram ↗',
       igCopy: 'copy handle',
       igCopied: 'copied ✓',
+      socialModalTitle: 'social media link',
+      socialModalText: 'you tapped a social media link from this conversation.',
+      socialOpen: 'open profile ↗',
+      socialCopy: 'copy link',
+      socialCopied: 'copied ✓',
       igOpenSub: 'opens the profile link in a new tab',
       reportTitle: 'report this conversation?',
       reportText: 'this report helps keep conversations safe and respectful.',
@@ -1864,13 +1968,9 @@ footer {
 
   function renderPrompt() {
     const strip = $('promptStrip');
-    const list = promptsByVibe[language][vibe] || promptsByVibe[language].meet;
-    const text = list[promptIndex % list.length];
+    const text = currentPrompt();
     strip.classList.add('is-fading');
-    setTimeout(() => {
-      $('promptText').textContent = text;
-      strip.classList.remove('is-fading');
-    }, 140);
+    setTimeout(() => { $('promptText').textContent = text; strip.classList.remove('is-fading'); }, 140);
   }
 
   function updateLanguage() {
@@ -1922,8 +2022,7 @@ footer {
   });
 
   $('promptUseBtn').addEventListener('click', () => {
-    const list = promptsByVibe[language][vibe] || promptsByVibe[language].meet;
-    const topic = list[promptIndex % list.length];
+    const topic = currentPrompt();
     const input = $('messageInput');
     input.value = topic;
     input.style.height = '42px';
@@ -1932,10 +2031,7 @@ footer {
     input.focus();
   });
 
-  $('promptShuffleBtn').addEventListener('click', () => {
-    promptIndex++;
-    renderPrompt();
-  });
+  $('promptShuffleBtn').addEventListener('click', () => { advancePrompt(); renderPrompt(); });
 
   function clearTimers() {
     clearTimeout(typingTimer);
@@ -1960,6 +2056,7 @@ footer {
     triggerShown = false;
     pendingWarning = false;
     pendingIgUsername = null;
+    pendingSocialProfile = null;
     $('messages').innerHTML = '';
     $('messageInput').value = '';
     $('messageInput').style.height = '42px';
@@ -1988,24 +2085,45 @@ footer {
   }
 
   function extractIgUsername(text) {
-    const match = text.match(/(?:^|\s)@([a-zA-Z0-9._]{1,30})\b/);
+    const match = text.match(/(?:^|\\s)@([a-zA-Z0-9._]{1,30})\\b/);
     return match ? match[1].toLowerCase() : null;
   }
-
-  function appendFormattedText(container, text) {
-    const regex = /(@[a-zA-Z0-9._]{1,30})/g;
-    const parts = text.split(regex);
-    parts.forEach(part => {
-      if (/^@[a-zA-Z0-9._]{1,30}$/.test(part)) {
-        const cleanUser = part.slice(1).toLowerCase();
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'ig-handle-btn';
-        btn.textContent = part;
-        btn.addEventListener('click', () => showIgModal(cleanUser));
-        container.appendChild(btn);
-      } else if (part) {
-        container.appendChild(document.createTextNode(part));
+  const SOCIAL_PLATFORMS = {
+    instagram:{label:'instagram',hosts:['instagram.com'],icon:IG_SVG},
+    threads:{label:'threads',hosts:['threads.net','threads.com'],icon:THREADS_SVG},
+    facebook:{label:'facebook',hosts:['facebook.com','fb.com'],icon:'<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.4 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.5 1.6-1.5h1.7V3.6c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.1H7.2V13H10v8z"/></svg>'},
+    x:{label:'x',hosts:['x.com','twitter.com'],icon:'<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3L12 14.6 5.6 22H2.4l7.3-8.4L1.8 2h6.5l4.5 6.8L18.9 2Zm-1.1 18h1.7L7.3 3.9H5.5L17.8 20Z"/></svg>'},
+    youtube:{label:'youtube',hosts:['youtube.com','youtu.be'],icon:'<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="m10 9 5 3-5 3z" fill="currentColor" stroke="none"/></svg>'}
+  };
+  function parseSocialProfile(raw) {
+    const clean=raw.replace(/[),.!?;:]+$/g,'');
+    let url; try { url=new URL(/^https?:\\/\\//i.test(clean)?clean:'https://'+clean); } catch(_) { return null; }
+    const host=url.hostname.toLowerCase().replace(/^www\\./,'');
+    const platform=Object.keys(SOCIAL_PLATFORMS).find(k=>SOCIAL_PLATFORMS[k].hosts.includes(host));
+    const path=url.pathname.replace(/\\/+$/,'');
+    if(!platform||!path) return null;
+    return {platform,label:SOCIAL_PLATFORMS[platform].label,icon:SOCIAL_PLATFORMS[platform].icon,url:'https://'+host+path+url.search,display:host+path,username:path.split('/').filter(Boolean).pop()||host};
+  }
+  function profileFromInstagramHandle(username) {
+    const clean=username.replace(/^@/,'').toLowerCase();
+    return {platform:'instagram',label:'instagram',icon:IG_SVG,url:'https://www.instagram.com/'+encodeURIComponent(clean)+'/',display:'instagram.com/'+clean,username:clean};
+  }
+  function appendFormattedText(container,text) {
+    const re=/(?:https?:\\/\\/)?(?:www\\.)?(?:instagram\\.com|threads\\.net|threads\\.com|facebook\\.com|fb\\.com|x\\.com|twitter\\.com|youtube\\.com|youtu\\.be)\\/[a-zA-Z0-9._@/?=&%-]+/gi;
+    const parts=text.split(re), matches=text.match(re)||[];
+    parts.forEach((part,i)=>{
+      if(part) {
+        part.split(/(@[a-zA-Z0-9._]{1,30})/g).forEach(piece=>{
+          if(/^@[a-zA-Z0-9._]{1,30}$/.test(piece)) {
+            const btn=document.createElement('button'); btn.type='button'; btn.className='ig-handle-btn'; btn.textContent=piece;
+            btn.addEventListener('click',()=>showSocialModal(profileFromInstagramHandle(piece.slice(1)))); container.appendChild(btn);
+          } else if(piece) container.appendChild(document.createTextNode(piece));
+        });
+      }
+      if(i<matches.length) {
+        const profile=parseSocialProfile(matches[i]);
+        if(profile) { const btn=document.createElement('button'); btn.type='button'; btn.className='ig-handle-btn'; btn.textContent=matches[i].replace(/^https?:\\/\\//i,'').replace(/^www\\./i,''); btn.addEventListener('click',()=>showSocialModal(profile)); container.appendChild(btn); }
+        else container.appendChild(document.createTextNode(matches[i]));
       }
     });
   }
@@ -2119,6 +2237,8 @@ footer {
       } else if (pendingWarning) {
         pendingWarning = false;
         showTriggerWarning();
+      } else if (pendingSocialProfile) {
+        const profile = pendingSocialProfile; pendingSocialProfile = null; showSocialModal(profile);
       } else if (pendingIgUsername) {
         const u = pendingIgUsername;
         pendingIgUsername = null;
@@ -2131,66 +2251,24 @@ footer {
     return { label, action, className, htmlLabel };
   }
 
-  function showIgModal(username) {
-    const clean = username.replace(/^@/, '').toLowerCase();
-    showModal({
-      title: 'igModalTitle',
-      text: 'igModalText',
-      extra: container => {
-        const card = document.createElement('div');
-        card.className = 'ig-card';
-
-        const head = document.createElement('div');
-        head.className = 'ig-head';
-
-        const badge = document.createElement('div');
-        badge.className = 'ig-badge';
-        badge.innerHTML = IG_SVG;
-
-        const info = document.createElement('div');
-        const userEl = document.createElement('div');
-        userEl.className = 'ig-user';
-        userEl.textContent = `@${clean}`;
-
-        const subEl = document.createElement('div');
-        subEl.className = 'ig-sub';
-        subEl.textContent = `instagram.com/${clean}`;
-
-        info.append(userEl, subEl);
-        head.append(badge, info);
-
-        const actions = document.createElement('div');
-        actions.className = 'ig-actions-row';
-
-        const openLink = document.createElement('a');
-        openLink.className = 'ig-link-btn';
-        openLink.href = `https://www.instagram.com/${encodeURIComponent(clean)}/`;
-        openLink.target = '_blank';
-        openLink.rel = 'noopener noreferrer';
-        openLink.textContent = t('igOpen');
-
-        const copyBtn = document.createElement('button');
-        copyBtn.type = 'button';
-        copyBtn.className = 'ig-copy-btn';
-        copyBtn.textContent = t('igCopy');
-        copyBtn.addEventListener('click', () => {
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(`@${clean}`).catch(() => {});
-          }
-          copyBtn.textContent = t('igCopied');
-          setTimeout(() => {
-            copyBtn.textContent = t('igCopy');
-          }, 1500);
-        });
-
-        actions.append(openLink, copyBtn);
-        card.append(head, actions);
-        container.appendChild(card);
-      },
-      buttons: [modalButton('close', () => closeModal(), 'solid')]
-    });
+  function showSocialModal(profile) {
+    if(!profile) return;
+    showModal({title:'socialModalTitle',text:'socialModalText',extra:container=>{
+      const card=document.createElement('div'); card.className='ig-card';
+      const head=document.createElement('div'); head.className='ig-head';
+      const badge=document.createElement('div'); badge.className='ig-badge'; badge.innerHTML=profile.icon;
+      const info=document.createElement('div');
+      const user=document.createElement('div'); user.className='ig-user'; user.textContent='@'+profile.username;
+      const sub=document.createElement('div'); sub.className='ig-sub'; sub.textContent=profile.display;
+      info.append(user,sub); head.append(badge,info);
+      const actions=document.createElement('div'); actions.className='ig-actions-row';
+      const open=document.createElement('a'); open.className='ig-link-btn'; open.href=profile.url; open.target='_blank'; open.rel='noopener noreferrer'; open.textContent=t('socialOpen');
+      const copy=document.createElement('button'); copy.type='button'; copy.className='ig-copy-btn'; copy.textContent=t('socialCopy');
+      copy.addEventListener('click',()=>{if(navigator.clipboard?.writeText) navigator.clipboard.writeText(profile.url).catch(()=>{}); copy.textContent=t('socialCopied'); setTimeout(()=>copy.textContent=t('socialCopy'),1500);});
+      actions.append(open,copy); card.append(head,actions); container.appendChild(card);
+    },buttons:[modalButton('close',()=>closeModal(),'solid')]});
   }
-
+  function showIgModal(username) { showSocialModal(profileFromInstagramHandle(username)); }
   function showTriggerWarning() {
     if (triggerShown) return;
     triggerShown = true;
@@ -2305,16 +2383,15 @@ footer {
     const value = input.value.trim();
     if (!value) return;
     const mentioned = extractIgUsername(value);
-    if (mentioned && messageCount < 3) {
-      addSystemDivider(t('slowRevealNote'));
-    }
-    input.value = '';
-    input.style.height = '42px';
+    const socialRaw = (value.match(/(?:https?:\\/\\/)?(?:www\\.)?(?:instagram\\.com|threads\\.net|threads\\.com|facebook\\.com|fb\\.com|x\\.com|twitter\\.com|youtube\\.com|youtu\\.be)\\/[a-zA-Z0-9._@/?=&%-]+/i)||[])[0];
+    const socialProfile = socialRaw ? parseSocialProfile(socialRaw) : (mentioned ? profileFromInstagramHandle(mentioned) : null);
+    if(socialProfile && messageCount<3) addSystemDivider(t('slowRevealNote'));
+    input.value=''; input.style.height='42px';
     try {
       await persistTextMessage(value);
-      if (mentioned && messageCount >= 4) {
-        if (currentModal) pendingIgUsername = mentioned;
-        else setTimeout(() => showIgModal(mentioned), 220);
+      if(socialProfile && messageCount>=4) {
+        if(currentModal) pendingSocialProfile=socialProfile;
+        else setTimeout(()=>showSocialModal(socialProfile),220);
       }
       requestWarning(value);
     } catch (error) {
