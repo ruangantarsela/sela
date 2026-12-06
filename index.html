@@ -2061,6 +2061,7 @@ footer {
     input.style.height = '42px';
     input.style.height = Math.min(input.scrollHeight, 110) + 'px';
     input.style.overflowY = input.scrollHeight > 110 ? 'auto' : 'hidden';
+    updateComposerAction();
     input.focus();
   });
 
@@ -2193,7 +2194,7 @@ footer {
   }
 
   function containsTrigger(text) {
-    const s = \` \${normalized(text)} \`;
+    const s = ` \${normalized(text)} `;
     const patterns = [
       /\b(bunuh diri|bunuhdir|bundir|bun dir|suicide|suicidal|kms|kys|kill myself|kill my self|kill me|end my life|take my life|unalive myself)\b/,
       /\b(self harm|selfharm|hurt myself|harm myself|cut myself|nyakitin diri|sakitin diri|menyakiti diri)\b/,
@@ -2425,7 +2426,7 @@ footer {
     const socialRaw = (value.match(/(?:https?:\/\/)?(?:www\.)?(?:instagram\.com|threads\.net|threads\.com|facebook\.com|fb\.com|x\.com|twitter\.com|youtube\.com|youtu\.be)\/[a-zA-Z0-9._@/?=&%-]+/i)||[])[0];
     const socialProfile = socialRaw ? parseSocialProfile(socialRaw) : (mentioned ? profileFromInstagramHandle(mentioned) : null);
     if(socialProfile && messageCount<3) addSystemDivider(t('slowRevealNote'));
-    input.value=''; input.style.height='42px';
+    input.value=''; input.style.height='42px'; updateComposerAction();
     try {
       await persistTextMessage(value);
       if(socialProfile && messageCount>=4) {
@@ -2435,6 +2436,7 @@ footer {
       requestWarning(value);
     } catch (error) {
       input.value = value;
+      updateComposerAction();
       showConnectionError(error, 'connectionError');
     }
   }
