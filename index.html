@@ -1909,8 +1909,11 @@ footer {
     const fallbackExt = type === 'image' ? 'jpg' : type === 'audio' ? 'webm' : 'mp4';
     const ext = (file.name.split('.').pop() || fallbackExt).replace(/[^a-zA-Z0-9]/g, '').slice(0, 8) || fallbackExt;
     const path = `${matchId}/${authUser.id}/${Date.now()}-${crypto.randomUUID()}.${ext}`;
+    const uploadMime = type === 'audio'
+      ? (file.type || 'audio/webm').split(';')[0].trim().toLowerCase()
+      : file.type;
     const { error: uploadError } = await supabaseClient.storage.from(MEDIA_BUCKET).upload(path, file, {
-      cacheControl: '3600', upsert: false, contentType: file.type
+      cacheControl: '3600', upsert: false, contentType: uploadMime
     });
     if (uploadError) throw uploadError;
     if (viewToken !== matchViewToken || activeMatch?.id !== matchId) return;
