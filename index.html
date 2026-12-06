@@ -107,14 +107,14 @@ button:disabled {
   opacity: 1;
   transform: translateY(0) scale(1);
   transition:
-    opacity 0.85s var(--ease-out),
-    transform 0.85s var(--ease-out),
-    visibility 0.85s linear;
+    opacity 1.1s var(--ease-out),
+    transform 1.1s var(--ease-out),
+    visibility 1.1s linear;
 }
 
 #intro.fade-out {
   opacity: 0;
-  transform: translateY(-10px) scale(0.985);
+  transform: translateY(-6px) scale(0.99);
   visibility: hidden;
   pointer-events: none;
 }
@@ -126,7 +126,8 @@ button:disabled {
   margin-bottom: 14px;
   opacity: 0;
   transform: translateY(10px);
-  animation: introItemIn 0.75s var(--ease-out) 0.12s forwards;
+  animation: introItemIn 1s var(--ease-out) 0.18s forwards;
+  text-shadow: 0 2px 9px rgba(36, 36, 33, .10);
 }
 
 #intro p {
@@ -137,7 +138,7 @@ button:disabled {
   margin: 0;
   opacity: 0;
   transform: translateY(10px);
-  animation: introItemIn 0.8s var(--ease-out) 0.32s forwards;
+  animation: introItemIn 1.05s var(--ease-out) 0.42s forwards;
 }
 
 @keyframes introItemIn {
@@ -158,7 +159,7 @@ button:disabled {
   justify-content: space-between;
   opacity: 0;
   transform: translateY(-6px);
-  transition: opacity 0.55s var(--ease-out), transform 0.55s var(--ease-out);
+  transition: opacity 0.75s var(--ease-out), transform 0.75s var(--ease-out);
 }
 
 body.ready .topbar {
@@ -244,7 +245,7 @@ main {
 .view-transition {
   opacity: 0;
   transform: translateY(14px) scale(0.992);
-  transition: opacity 0.45s var(--ease-out), transform 0.45s var(--ease-out);
+  transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
 }
 
 .view-transition.is-visible {
@@ -780,7 +781,7 @@ footer {
   gap: 8px;
   opacity: 1;
   transform: translateY(0);
-  transition: opacity 0.3s var(--ease-out), transform 0.3s var(--ease-out);
+  transition: opacity 0.5s var(--ease-out), transform 0.5s var(--ease-out);
 }
 
 .prompt-strip.is-fading {
@@ -1529,7 +1530,7 @@ body.spice-mode .attach-btn:hover {
 
   const STORAGE_KEY = 'sela_stories_count_v1';
 
-  const promptsByVibe = {
+  const promptsByVibe = const promptsByVibe = {
   "id": {
     "meet": [
       "kalau bisa mengulang satu momen kecil minggu ini, momen apa?",
@@ -1544,7 +1545,20 @@ body.spice-mode .attach-btn:hover {
       "hal baru apa yang ingin kamu coba tahun ini?",
       "tempat seperti apa yang paling bikin kamu tenang?",
       "apa hal paling tidak terduga minggu ini?",
-      "kalau bisa menguasai satu keahlian sehari, apa pilihanmu?"
+      "kalau bisa menguasai satu keahlian sehari, apa pilihanmu?",
+      "hal apa yang belakangan ini bikin kamu tertawa tanpa direncanakan?",
+      "kalau bisa makan malam dengan siapa pun, siapa yang kamu pilih?",
+      "apa hal kecil yang selalu kamu bawa saat bepergian?",
+      "kamu lebih suka kota ramai atau tempat jauh dari keramaian?",
+      "apa keputusan spontan terbaik yang pernah kamu ambil?",
+      "kalau hidupmu punya judul film, apa judulnya?",
+      "hal apa yang dulu tidak kamu suka tapi sekarang justru kamu nikmati?",
+      "apa rekomendasi tempat makan yang wajib dicoba?",
+      "kegiatan sederhana apa yang membuat waktu terasa cepat berlalu?",
+      "kalau bisa tinggal di kota lain sebulan, kota mana?",
+      "apa benda paling random di dekatmu sekarang?",
+      "lebih suka merencanakan perjalanan atau ikut saja?",
+      "apa hal baru yang kamu pelajari dari orang lain?"
     ],
     "late": [
       "jam segini biasanya pikiranmu pergi ke mana?",
@@ -1559,7 +1573,20 @@ body.spice-mode .attach-btn:hover {
       "apa pertanyaan yang belum menemukan jawabannya?",
       "lebih suka hujan malam atau udara setelah hujan?",
       "apa hal kecil yang membuat malam nyaman?",
-      "kalau besok bebas, apa yang ingin kamu lakukan malam ini?"
+      "kalau besok bebas, apa yang ingin kamu lakukan malam ini?",
+      "apa hal terakhir yang membuatmu tersenyum malam ini?",
+      "kalau bisa mengulang satu malam dalam hidupmu, malam yang mana?",
+      "suara apa yang paling menenangkan saat malam?",
+      "apa yang biasanya kamu lakukan saat belum ingin tidur?",
+      "pernah punya obrolan larut malam yang masih kamu ingat?",
+      "kalau malam ini hujan, ingin menghabiskan waktu dengan apa?",
+      "pikiran apa yang sering datang ketika suasana sunyi?",
+      "lebih nyaman chat atau telepon saat malam?",
+      "apa tempat yang ingin kamu kunjungi ketika semua orang tidur?",
+      "kalau bisa mengirim pesan tanpa perlu dibalas, untuk siapa?",
+      "apa yang ingin kamu lakukan besok agar harimu lebih baik?",
+      "apa lagu yang cocok menemani perjalanan pulang malam-malam?",
+      "kenapa obrolan malam sering terasa lebih jujur?"
     ],
     "heavy": [
       "apa yang paling ingin kamu lepaskan dari pikiran hari ini?",
@@ -1573,7 +1600,19 @@ body.spice-mode .attach-btn:hover {
       "apa yang ingin kamu maafkan dari dirimu sendiri?",
       "apa yang sedikit membantu saat hari terasa berat?",
       "batasan apa yang sedang kamu pelajari?",
-      "apa hal kecil yang masih bisa kamu syukuri hari ini?"
+      "apa hal kecil yang masih bisa kamu syukuri hari ini?",
+      "apa yang sedang kamu coba pahami tentang dirimu sendiri?",
+      "kapan terakhir memberi dirimu waktu untuk benar-benar istirahat?",
+      "hal apa yang ingin kamu berhenti salahkan dari dirimu?",
+      "dukungan apa yang sulit kamu minta tetapi sebenarnya kamu butuhkan?",
+      "apa yang ingin kamu katakan jika tidak takut disalahpahami?",
+      "bagaimana kamu tahu bahwa dirimu sudah terlalu lelah?",
+      "apa satu hal yang ingin kamu lakukan lebih pelan?",
+      "apa pencapaian kecil yang mungkin tidak dilihat orang lain?",
+      "ketika hari terasa berat, apa yang membuatmu tetap bertahan?",
+      "apa yang ingin kamu lepaskan tetapi masih sulit?",
+      "apa arti merasa cukup buat kamu saat ini?",
+      "apa satu hal yang ingin kamu dengar tanpa harus memintanya?"
     ],
     "intimate": [
       "apa yang membuatmu aman menjadi diri sendiri?",
@@ -1587,7 +1626,19 @@ body.spice-mode .attach-btn:hover {
       "apa yang membuat hubungan terasa nyaman dan sehat?",
       "sisi dirimu apa yang ingin lebih banyak orang pahami?",
       "menurutmu kejujuran harus selalu disampaikan saat itu juga?",
-      "apa arti pulang bagimu: tempat, orang, atau perasaan?"
+      "apa arti pulang bagimu: tempat, orang, atau perasaan?",
+      "apa yang membuatmu merasa benar-benar diterima oleh seseorang?",
+      "bagaimana membedakan perhatian tulus dan sekadar basa-basi?",
+      "hal apa yang membuatmu nyaman membuka diri kepada orang baru?",
+      "apa bentuk kepercayaan paling penting dalam hubungan?",
+      "lebih mudah mengungkapkan perasaan lewat kata atau tindakan?",
+      "hal kecil apa yang membuatmu merasa dekat dengan seseorang?",
+      "bagaimana kamu ingin diperlakukan saat sedang tidak baik-baik saja?",
+      "apa yang membuat sebuah percakapan terasa aman?",
+      "batasan pribadi apa yang paling ingin kamu dihargai?",
+      "apa yang membuat dua orang tetap saling memilih?",
+      "sisi dirimu apa yang hanya terlihat saat sudah nyaman?",
+      "apa arti konsistensi dalam sebuah hubungan?"
     ]
   },
   "en": {
@@ -1604,7 +1655,20 @@ body.spice-mode .attach-btn:hover {
       "what new thing do you want to try this year?",
       "what kind of place makes you feel at ease?",
       "what was the most unexpected part of your week?",
-      "if you could borrow one skill for a day, what would it be?"
+      "if you could borrow one skill for a day, what would it be?",
+      "what has made you laugh unexpectedly lately?",
+      "if you could have dinner with anyone, who would you choose?",
+      "what small item do you always bring when you go out?",
+      "do you prefer lively cities or places far from crowds?",
+      "what is the best spontaneous decision you have made?",
+      "if your life had a movie title, what would it be?",
+      "what did you dislike before but enjoy now?",
+      "what food spot would you recommend to everyone?",
+      "what simple activity makes time fly for you?",
+      "if you could live in another city for a month, where?",
+      "what is the most random thing near you right now?",
+      "would you rather plan a trip or go with the flow?",
+      "what have you recently learned from another person?"
     ],
     "late": [
       "where does your mind wander at this hour?",
@@ -1619,7 +1683,20 @@ body.spice-mode .attach-btn:hover {
       "what question have you been carrying without an answer?",
       "do you prefer rainy nights or the cool air after rain?",
       "what little thing makes a night feel comfortable?",
-      "if tomorrow were free, what would you do tonight?"
+      "if tomorrow were free, what would you do tonight?",
+      "what was the last thing that made you smile tonight?",
+      "if you could relive one night, which one would it be?",
+      "what sound feels most comforting late at night?",
+      "what do you do when you are not ready to sleep?",
+      "have you had a late-night conversation you still remember?",
+      "if it rains tonight, how would you spend the evening?",
+      "what thoughts show up when everything gets quiet?",
+      "do you prefer texting or calling late at night?",
+      "where would you go if the whole city were asleep?",
+      "who would you message if you did not need a reply?",
+      "what could you do tomorrow to make it a better day?",
+      "what song belongs on a late-night ride home playlist?",
+      "why can late-night conversations feel more honest?"
     ],
     "heavy": [
       "what would you most like to get off your mind today?",
@@ -1633,7 +1710,19 @@ body.spice-mode .attach-btn:hover {
       "what is one thing you want to forgive yourself for?",
       "what helps even a little when today feels heavy?",
       "what boundary are you learning to set?",
-      "what small thing can you still appreciate today?"
+      "what small thing can you still appreciate today?",
+      "what are you currently trying to understand about yourself?",
+      "when did you last give yourself real time to rest?",
+      "what do you want to stop blaming yourself for?",
+      "what support is hard to ask for but you need?",
+      "what would you say if you were not afraid of being misunderstood?",
+      "how can you tell when you have pushed yourself too far?",
+      "what is one thing you want to start doing more slowly?",
+      "what small achievement might go unnoticed by others?",
+      "when a day feels heavy, what helps you keep going?",
+      "what are you ready to let go of, even if it is difficult?",
+      "what does feeling enough mean to you right now?",
+      "what do you wish someone would say without being asked?"
     ],
     "intimate": [
       "what helps you feel safe enough to be yourself?",
@@ -1647,7 +1736,19 @@ body.spice-mode .attach-btn:hover {
       "what makes a relationship feel comfortable and healthy?",
       "what part of yourself do you wish more people understood?",
       "do you think honesty always needs to be immediate?",
-      "what does home mean to you: a place, a person, or a feeling?"
+      "what does home mean to you: a place, a person, or a feeling?",
+      "what makes you feel genuinely accepted by someone?",
+      "how do you tell sincere attention from small talk?",
+      "what helps you feel comfortable opening up to someone new?",
+      "what kind of trust matters most in a relationship?",
+      "is it easier to express feelings through words or actions?",
+      "what little thing makes you feel close to someone?",
+      "how would you like to be treated when having a hard time?",
+      "what makes a conversation feel emotionally safe?",
+      "what personal boundary do you most want respected?",
+      "what makes two people keep choosing each other?",
+      "what side of you appears only when you feel comfortable?",
+      "what does consistency mean to you in a relationship?"
     ]
   }
 };
@@ -3146,7 +3247,7 @@ body.spice-mode .attach-btn:hover {
     } else {
       document.body.classList.add('ready');
     }
-  }, 1950);
+  }, 2250);
 })();
 </script>
 </body>
