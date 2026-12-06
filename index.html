@@ -2350,7 +2350,7 @@ body.spice-mode .attach-btn:hover {
     const { error } = await supabaseClient.from('push_subscriptions').upsert({
       user_id: authUser.id, endpoint: subscription.endpoint,
       subscription: subscription.toJSON(), language
-    }, { onConflict: 'endpoint' });
+    }, { onConflict: 'user_id,endpoint' });
     if (error) throw error;
   }
   async function syncExistingPushSubscription() {
