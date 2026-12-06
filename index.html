@@ -32,6 +32,23 @@ body.dark {
   --shadow: 0 12px 40px rgba(0, 0, 0, .28);
 }
 
+body.spice-mode {
+  --bg: #100d0f;
+  --surface: #1b1518;
+  --text: #f5edef;
+  --muted: #b59da4;
+  --line: #3d252d;
+  --accent: #d94a5b;
+  --soft: #281a20;
+  --shadow: 0 14px 44px rgba(0, 0, 0, .38);
+}
+body.spice-mode .choice.active,
+body.spice-mode .vibe.active { border-color: #d94a5b; }
+body.spice-mode .online { color: #e16a78; }
+body.spice-mode .small-action:hover,
+body.spice-mode .icon-btn:hover { border-color: #d94a5b; }
+body.spice-mode .mine .bubble { background: #a92e3c; color: #fff5f6; }
+
 * {
   box-sizing: border-box;
 }
@@ -872,6 +889,29 @@ footer {
   background: var(--soft);
 }
 
+/* Secret Spice Mode unlock notification */
+.spice-unlock-backdrop {
+  position: fixed; inset: 0; z-index: 80; display: flex; align-items: center; justify-content: center;
+  padding: 22px; background: rgba(8, 5, 7, .62); backdrop-filter: blur(7px); opacity: 0; transition: opacity .3s ease;
+}
+.spice-unlock-backdrop.is-visible { opacity: 1; }
+.spice-unlock-card {
+  width: 100%; max-width: 360px; padding: 27px 23px 22px; border: 1px solid #63313c; border-radius: 22px;
+  background: #1b1518; color: #f5edef; box-shadow: 0 22px 70px rgba(0,0,0,.42); text-align: center;
+  transform: translateY(12px) scale(.98); transition: transform .38s cubic-bezier(.34,1.36,.64,1);
+}
+.spice-unlock-backdrop.is-visible .spice-unlock-card { transform: translateY(0) scale(1); }
+.spice-unlock-kicker { color: #ef7b88; font-size: 10px; font-weight: 700; letter-spacing: 2px; }
+.spice-unlock-title { margin: 12px 0 15px; color: #ff6878; font-size: 29px; letter-spacing: -1.2px; }
+.spice-unlock-line { margin: 0; color: #f5edef; font-size: 14px; line-height: 1.55; }
+.spice-unlock-sub { margin: 7px 0 0; color: #bdaab0; font-size: 12px; line-height: 1.55; }
+.spice-unlock-divider { height: 1px; margin: 19px 0; background: #493038; }
+.spice-unlock-action {
+  width: 100%; margin-top: 21px; padding: 13px 15px; border: 0; border-radius: 12px;
+  background: #a92e3c; color: #fff; font-size: 12px; font-weight: 700;
+}
+.spice-unlock-action:hover { background: #c13b4b; transform: translateY(-1px); }
+
 /* Modals & Transitions */
 .modal-backdrop {
   position: fixed;
@@ -1351,6 +1391,8 @@ footer {
   let activeMatch = null;
   let activePartnerId = null;
   let messageChannel = null;
+  let spiceChannel = null;
+  let spiceModeActive = false;
   let matchPollTimer = null;
   let matchingInProgress = false;
   let seenMessageIds = new Set();
@@ -1721,6 +1763,10 @@ footer {
       supabaseClient.removeChannel(messageChannel);
       messageChannel = null;
     }
+    if (spiceChannel) {
+      supabaseClient.removeChannel(spiceChannel);
+      spiceChannel = null;
+    }
     if (matchPollTimer) {
       clearInterval(matchPollTimer);
       matchPollTimer = null;
@@ -1798,6 +1844,8 @@ footer {
     matchingInProgress = false;
     seenMessageIds = new Set();
     messageCount = 0;
+    spiceModeActive = false;
+    document.body.classList.remove('spice-mode');
     $('messages').innerHTML = '';
     discardVoiceNote();
     $('messageInput').value = '';
@@ -1813,10 +1861,21 @@ footer {
     $('matchName').textContent = 'someone new';
     $('matchStatus').textContent = t('online');
     $('matchStatus').classList.remove('is-typing');
+    if (match.spice_mode === true) activateSpiceMode(false);
     addSystemDivider(t('welcome'));
     await loadMatchMessages(match.id, viewToken);
     if (viewToken !== matchViewToken || activeMatch?.id !== match.id) return;
     await markConversationSeen(match.id);
+    spiceChannel = supabaseClient.channel(`sela-spice-${match.id}-${authUser.id}`)
+      .on('postgres_changes', {
+        event: 'UPDATE', schema: 'public', table: 'matches', filter: `id=eq.${match.id}`
+      }, payload => {
+        if (viewToken !== matchViewToken || activeMatch?.id !== match.id) return;
+        if (payload.new?.spice_mode === true) activateSpiceMode(true);
+      })
+      .subscribe(status => {
+        if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') console.warn('[sela] spice realtime status:', status);
+      });
     messageChannel = supabaseClient.channel(`sela-messages-${match.id}-${authUser.id}`)
       .on('postgres_changes', {
         event: 'INSERT', schema: 'public', table: 'messages', filter: `match_id=eq.${match.id}`
@@ -1824,6 +1883,7 @@ footer {
         if (viewToken !== matchViewToken || activeMatch?.id !== match.id) return;
         const row = payload.new;
         if (row.sender_id === authUser.id || seenMessageIds.has(row.id)) return;
+        if (row.content && containsSpiceTrigger(row.content)) unlockSpiceMode(match.id);
         renderStoredMessage(row, false, match.id, viewToken).catch(error => console.error('[sela] render realtime message:', error));
       })
       .on('postgres_changes',{event:'UPDATE',schema:'public',table:'messages',filter:`match_id=eq.${match.id}`},payload=>{
@@ -2085,6 +2145,10 @@ footer {
 
   function resetSession() {
     ++matchViewToken;
+    spiceModeActive = false;
+    document.body.classList.remove('spice-mode');
+    const themeColor = document.querySelector('meta[name="theme-color"]');
+    if (themeColor) themeColor.setAttribute('content', document.body.classList.contains('dark') ? '#171715' : '#f8f8f6');
     clearTimers();
     revokeUrls();
     session++;
@@ -2370,6 +2434,61 @@ footer {
     });
   }
 
+  const SPICE_TRIGGER_PATTERNS = [
+    /\b(sange|sangee|sangeh|snge|sng|sange banget|sange bgt|lagi sange|horny|hornyy|horni|hrny|hny|h0rny|lagi horny|horny banget|horny bgt)\b/,
+    /\b(lagi pengen|pengen|pengen banget|pengen bgt|pgn|pgn bgt|pingin|pngn|lg pengen|lg pgn|lagi mau|lagi nafsu|nafsu|birahi)\b/,
+    /\b(in the mood|are u in the mood|are you in the mood|are u in the mood rn|are you in the mood rn|im in the mood|i am in the mood|i'm in the mood)\b/,
+    /\b(im horny|i am horny|i'm horny|feeling horny|so horny|horny rn|turned on|getting turned on|down bad|feeling spicy|feeling naughty|wanna get naughty)\b/,
+    /\b(pap tete|pap tt|pap dong|pap badan|pap dong pls|pgn pap|pgn liat|send pic|send me a pic|show me|wanna see|let me see|spill something spicy)\b/
+  ];
+
+  function containsSpiceTrigger(text) {
+    const normalizedText = normalized(text);
+    return SPICE_TRIGGER_PATTERNS.some(pattern => pattern.test(normalizedText));
+  }
+
+  function showSpiceUnlockNotice() {
+    if ($('spiceUnlockNotice')) return;
+    const backdrop = document.createElement('div');
+    backdrop.id = 'spiceUnlockNotice';
+    backdrop.className = 'spice-unlock-backdrop';
+    backdrop.setAttribute('role', 'dialog');
+    backdrop.setAttribute('aria-modal', 'true');
+    backdrop.setAttribute('aria-live', 'polite');
+    const card = document.createElement('div');
+    card.className = 'spice-unlock-card';
+    card.innerHTML = '<div class="spice-unlock-kicker">SECRET UNLOCKED</div><h2 class="spice-unlock-title">spice mode</h2><p class="spice-unlock-line">congrats, you unlocked the spice mode.</p><p class="spice-unlock-sub">a little less vanilla, a little more heat.</p><div class="spice-unlock-divider"></div><p class="spice-unlock-line">cie, obrolannya mulai panas nih.</p><p class="spice-unlock-sub">spice mode berhasil dibuka. sekarang suasananya sedikit berbeda.</p><button class="spice-unlock-action" type="button">let\'s spice things up</button>';
+    backdrop.appendChild(card);
+    document.body.appendChild(backdrop);
+    requestAnimationFrame(() => backdrop.classList.add('is-visible'));
+    const close = () => {
+      backdrop.classList.remove('is-visible');
+      setTimeout(() => backdrop.remove(), 320);
+    };
+    card.querySelector('.spice-unlock-action').addEventListener('click', close);
+    backdrop.addEventListener('click', event => { if (event.target === backdrop) close(); });
+    setTimeout(close, 8500);
+  }
+
+  function activateSpiceMode(showNotice = true) {
+    if (spiceModeActive) return;
+    spiceModeActive = true;
+    document.body.classList.add('spice-mode');
+    document.querySelector('meta[name="theme-color"]').setAttribute('content', '#100d0f');
+    if (showNotice) showSpiceUnlockNotice();
+  }
+
+  async function unlockSpiceMode(matchId) {
+    if (!matchId || spiceModeActive || activeMatch?.id !== matchId) return;
+    try {
+      const { error } = await supabaseClient.rpc('unlock_spice_mode', { p_match_id: matchId });
+      if (error) throw error;
+      if (activeMatch?.id === matchId) activateSpiceMode(true);
+    } catch (error) {
+      console.warn('[sela] spice mode unlock:', error);
+    }
+  }
+
   function requestWarning(text) {
     if (triggerShown || !containsTrigger(text)) return;
     if (currentModal) pendingWarning = true;
@@ -2433,6 +2552,7 @@ footer {
     input.value=''; input.style.height='42px'; updateComposerAction();
     try {
       await persistTextMessage(value);
+      if (containsSpiceTrigger(value) && activeMatch?.id) unlockSpiceMode(activeMatch.id);
       if(socialProfile && messageCount>=4) {
         if(currentModal) pendingSocialProfile=socialProfile;
         else setTimeout(()=>showSocialModal(socialProfile),220);
