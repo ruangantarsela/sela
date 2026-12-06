@@ -1644,7 +1644,7 @@ footer {
       photoError: 'pilih file foto yang valid.',
       videoError: 'pilih file video yang valid.',
       fileLarge: 'ukuran file maksimal 25 MB.',
-      mediaPrivacyWarning: 'foto dan video disimpan di penyimpanan privat sela dan hanya dibagikan dalam percakapan ini. tetap bijak saat berbagi informasi pribadi.',
+      mediaPrivacyWarning: 'foto dan video tidak kami simpan secara permanen dan hanya digunakan untuk keperluan percakapan ini.',
       memoryLine: n => n > 0 ? `kamu sudah menemani ${n} cerita di sela.` : 'belum ada cerita yang tercatat di perangkat ini.'
     },
     en: {
@@ -1719,7 +1719,7 @@ footer {
       photoError: 'please choose a valid photo.',
       videoError: 'please choose a valid video.',
       fileLarge: 'maximum file size is 25 MB.',
-      mediaPrivacyWarning: 'photos and videos are stored in sela’s private storage and shared only in this conversation. please stay mindful when sharing personal details.',
+      mediaPrivacyWarning: 'foto dan video tidak kami simpan secara permanen dan hanya digunakan untuk keperluan percakapan ini.',
       memoryLine: n => n > 0 ? `you have kept company with ${n} stories on sela.` : 'no local story count recorded on this device yet.'
     }
   };
@@ -2036,6 +2036,7 @@ footer {
     }
     if (viewToken !== matchViewToken || activeMatch?.id !== matchId) return;
     await renderStoredMessage(data, true, matchId, viewToken);
+    addSystemDivider(t('mediaPrivacyWarning'));
   }
 
     async function endCurrentMatch(reason = 'end') {
@@ -2845,7 +2846,6 @@ footer {
       }
       try {
         await persistMedia(file, type);
-        addSystemDivider(t('mediaPrivacyWarning'));
       } catch (error) {
         showConnectionError(error, 'connectionError');
       }
