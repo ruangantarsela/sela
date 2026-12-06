@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#f8f8f6">
+<link rel="manifest" href="/manifest.webmanifest">
 <title>Sela | Ruang untuk Cerita</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
@@ -393,6 +394,11 @@ h1 {
   opacity: 0.92;
   transform: translateY(-1px);
 }
+
+.notification-toggle { display:block; margin:13px auto 0; padding:9px 14px; border:1px solid var(--line); border-radius:999px; background:var(--surface); color:var(--muted); font-size:11px; box-shadow:var(--control-shadow); }
+.notification-toggle:hover { border-color:var(--muted); color:var(--text); box-shadow:var(--control-shadow-hover); }
+.notification-toggle[aria-pressed="true"] { background:var(--soft); color:var(--text); border-color:var(--text); }
+.notification-hint { margin:7px 0 0; text-align:center; color:var(--muted); font-size:10px; line-height:1.55; }
 
 .note {
   text-align: center;
@@ -1406,6 +1412,8 @@ body.spice-mode .attach-btn:hover {
       </label>
 
       <button class="primary" id="startBtn" type="button" data-i18n="start">mulai percakapan</button>
+      <button class="notification-toggle" id="notificationBtn" type="button" aria-pressed="false" data-i18n="notificationsEnable">aktifkan notifikasi saat mencari</button>
+      <p class="notification-hint" data-i18n="notificationsHint">kamu akan mendapat kabar saat teman ditemukan, meski Sela tidak terbuka.</p>
       <p class="note" data-i18n="privacy">cukup ceritamu yang hadir di sini, bukan identitasmu.</p>
       <div class="local-memory" id="localMemory"></div>
     </div>
@@ -1483,6 +1491,9 @@ body.spice-mode .attach-btn:hover {
   const SUPABASE_URL = 'https://qfwwbcirgykyfvkafjcs.supabase.co';
   const SUPABASE_ANON_KEY = 'sb_publishable_GiYuYL_UL72EXm2Z_w4nCQ_jCPphcQY';
   const MEDIA_BUCKET = 'chat-media';
+  const VAPID_PUBLIC_KEY = 'BABXyfzkMjQLw03RIk0RH4CkCi3bqqwBjhO5iw8RNvhHp-w0vM4y90skxf0Tuzm9DuyA5-r5TNi1dk6gsBBt0Ow';
+  let pushRegistration = null;
+  let pushEnabled = false;
   const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
   let authUser = null;
   let activeMatch = null;
@@ -1781,6 +1792,7 @@ body.spice-mode .attach-btn:hover {
       ageText: 'saya berusia 18 tahun atau lebih dan menyetujui aturan penggunaan sela.',
       start: 'mulai percakapan',
       privacy: 'cukup ceritamu yang hadir di sini, bukan identitasmu.',
+      notificationsEnable: 'aktifkan notifikasi saat mencari', notificationsDisable: 'nonaktifkan notifikasi', notificationsHint: 'kamu akan mendapat kabar saat teman ditemukan, meski Sela tidak terbuka.', notificationsUnsupported: 'browser ini belum mendukung notifikasi push.', notificationsDenied: 'izin notifikasi belum diberikan. aktifkan izin Sela melalui pengaturan browser.', notificationsError: 'notifikasi belum berhasil diaktifkan. coba lagi sebentar lagi.',
       online: '● online',
       typing: 'sedang mengetik...',
       next: 'next',
@@ -1856,6 +1868,7 @@ body.spice-mode .attach-btn:hover {
       ageText: 'i am 18 or older and agree to sela’s terms of use.',
       start: 'start a conversation',
       privacy: 'only your story needs to be here, not your identity.',
+      notificationsEnable: 'enable match notifications', notificationsDisable: 'turn off notifications', notificationsHint: 'we will let you know when someone is found, even while Sela is closed.', notificationsUnsupported: 'this browser does not support push notifications.', notificationsDenied: 'notification permission was not granted. enable Sela notifications in your browser settings.', notificationsError: 'notifications could not be enabled. please try again.',
       online: '● online',
       typing: 'typing...',
       next: 'next',
@@ -2243,7 +2256,8 @@ body.spice-mode .attach-btn:hover {
     async function endCurrentMatch(reason = 'end') {
     stopRealtime();
     matchingInProgress = false;
-    if (!activeMatch || !authUser) return null;
+    if (!authUser) return null;
+    if (!activeMatch) { const { error: queueError } = await supabaseClient.rpc('leave_match_queue'); if (queueError) throw queueError; return null; }
     const matchId = activeMatch.id;
     spiceModeActive = false;
     document.body.classList.remove('spice-mode');
@@ -2320,6 +2334,98 @@ body.spice-mode .attach-btn:hover {
     setTimeout(() => { $('promptText').textContent = text; strip.classList.remove('is-fading'); }, 140);
   }
 
+  function updatePushButton() {
+    const button = $('notificationBtn');
+    if (!button) return;
+    button.textContent = t(pushEnabled ? 'notificationsDisable' : 'notificationsEnable');
+    button.setAttribute('aria-pressed', pushEnabled ? 'true' : 'false');
+  }
+  function urlBase64ToUint8Array(value) {
+    const padding = '='.repeat((4 - value.length % 4) % 4);
+    const raw = atob((value + padding).replace(/-/g, '+').replace(/_/g, '/'));
+    return Uint8Array.from(raw, char => char.charCodeAt(0));
+  }
+  async function savePushSubscription(subscription) {
+    await ensureAuth();
+    const { error } = await supabaseClient.from('push_subscriptions').upsert({
+      user_id: authUser.id, endpoint: subscription.endpoint,
+      subscription: subscription.toJSON(), language
+    }, { onConflict: 'endpoint' });
+    if (error) throw error;
+  }
+  async function syncExistingPushSubscription() {
+    if (!('serviceWorker' in navigator) || !('PushManager' in window)) return;
+    try {
+      pushRegistration = pushRegistration || await navigator.serviceWorker.ready;
+      const subscription = await pushRegistration.pushManager.getSubscription();
+      if (!subscription) return;
+      await savePushSubscription(subscription);
+      pushEnabled = true;
+      updatePushButton();
+    } catch (error) { console.warn('[sela] push subscription sync:', error); }
+  }
+  async function syncPushLanguage() {
+    if (!pushEnabled || !authUser || !pushRegistration) return;
+    try {
+      const subscription = await pushRegistration.pushManager.getSubscription();
+      if (!subscription) return;
+      const { error } = await supabaseClient.from('push_subscriptions').update({ language })
+        .eq('endpoint', subscription.endpoint).eq('user_id', authUser.id);
+      if (error) throw error;
+    } catch (error) { console.warn('[sela] push language sync:', error); }
+  }
+  async function togglePushNotifications() {
+    try {
+      if (pushEnabled) {
+        await ensureAuth();
+        pushRegistration = pushRegistration || await navigator.serviceWorker.ready;
+        const subscription = await pushRegistration.pushManager.getSubscription();
+        if (subscription) {
+          const { error } = await supabaseClient.from('push_subscriptions').delete()
+            .eq('endpoint', subscription.endpoint).eq('user_id', authUser.id);
+          if (error) throw error;
+          await subscription.unsubscribe();
+        }
+        pushEnabled = false; updatePushButton(); return;
+      }
+      if (!('Notification' in window) || !('serviceWorker' in navigator) || !('PushManager' in window)) {
+        showModal({ title: 'connectionError', text: 'notificationsUnsupported', buttons: [modalButton('close', () => closeModal(), 'solid')] });
+        return;
+      }
+      let permission = Notification.permission;
+      if (permission !== 'granted') permission = await Notification.requestPermission();
+      if (permission !== 'granted') {
+        showModal({ title: 'connectionError', text: 'notificationsDenied', buttons: [modalButton('close', () => closeModal(), 'solid')] });
+        return;
+      }
+      await ensureAuth();
+      pushRegistration = await navigator.serviceWorker.register('/sw.js');
+      const existing = await pushRegistration.pushManager.getSubscription();
+      const subscription = existing || await pushRegistration.pushManager.subscribe({
+        userVisibleOnly: true, applicationServerKey: urlBase64ToUint8Array(VAPID_PUBLIC_KEY)
+      });
+      await savePushSubscription(subscription);
+      pushEnabled = true; updatePushButton();
+    } catch (error) {
+      console.error('[sela] enable push:', error);
+      showModal({ title: 'connectionError', text: 'notificationsError', buttons: [modalButton('close', () => closeModal(), 'solid')] });
+    }
+  }
+  async function openActiveMatchFromNotification() {
+    if (new URLSearchParams(window.location.search).get('open-match') !== '1') return;
+    try {
+      const match = await findActiveMatch(null);
+      if (!match) { window.history.replaceState({}, '', '/'); return; }
+      $('landing').classList.add('hidden');
+      $('chat').classList.remove('hidden');
+      void $('chat').offsetWidth;
+      $('chat').classList.add('is-visible');
+      document.body.classList.add('ready');
+      await connectToMatch(match);
+      window.history.replaceState({}, '', '/');
+    } catch (error) { console.error('[sela] open match from notification:', error); }
+  }
+
   function updateLanguage() {
     document.querySelectorAll('[data-i18n]').forEach(el => {
       const key = el.dataset.i18n;
@@ -2328,6 +2434,8 @@ body.spice-mode .attach-btn:hover {
       }
     });
     $('messageInput').placeholder = t('placeholder');
+    updatePushButton();
+    if (pushEnabled) syncPushLanguage();
     $('vnPreviewBtn').textContent=t('vnPreview');$('vnDeleteBtn').textContent=t('vnDelete');$('vnSendBtn').textContent=t('vnSend');
     updateComposerAction();
     $('languageBtn').querySelectorAll('[data-lang-option]').forEach(option => {
@@ -3213,6 +3321,8 @@ body.spice-mode .attach-btn:hover {
     } catch (error) { showConnectionError(error); }
   }
 
+  $('notificationBtn').addEventListener('click', () => togglePushNotifications());
+
   $('startBtn').addEventListener('click', () => {
     if (!$('ageCheck').checked) {
       showModal({
@@ -3225,8 +3335,8 @@ body.spice-mode .attach-btn:hover {
     ensureAuth().then(() => switchToChat('welcome')).catch(error => showConnectionError(error));
   });
 
-  // Restore/create the anonymous Supabase session on page load.
-  ensureAuth().catch(error => console.error('[sela] anonymous auth:', error));
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').then(registration => { pushRegistration = registration; }).catch(error => console.warn('[sela] service worker:', error));
+  ensureAuth().then(async () => { await syncExistingPushSubscription(); await openActiveMatchFromNotification(); }).catch(error => console.error('[sela] anonymous auth:', error));
 
   window.addEventListener('beforeunload',()=>{stopRealtime();if(vnStream)vnStream.getTracks().forEach(x=>x.stop());});
 
