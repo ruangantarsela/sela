@@ -843,10 +843,16 @@ footer {
   flex-shrink: 0;
 }
 
-.send-btn:hover:not(:disabled) {
-  opacity: 0.92;
-  transform: translateY(-1px);
-}
+.send-btn:hover:not(:disabled){opacity:.92;transform:translateY(-1px)}
+.send-btn svg{width:19px;height:19px;display:block}
+.send-btn.is-recording{background:#a64b46;color:#fff;animation:recordPulse 1.25s ease-in-out infinite}
+@keyframes recordPulse{50%{box-shadow:0 0 0 5px rgba(166,75,70,.14)}}
+.vn-preview{display:flex;align-items:center;gap:9px;padding:0 12px 10px}.vn-preview.hidden{display:none!important}.vn-preview audio{display:none}
+.vn-preview-wave{flex:1;min-width:0;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--muted);font-size:11px;display:flex;align-items:center;gap:8px}.vn-preview-wave span{white-space:nowrap}
+.vn-preview-actions{display:flex;gap:7px;flex-wrap:wrap}.vn-preview-actions .small-action{min-height:34px}.vn-preview-actions .vn-send{background:var(--accent);color:var(--bg);border-color:var(--accent)}.vn-preview-actions .vn-delete{color:#a64b46}
+.vn-recording-note{font-size:10px;color:#a64b46;padding:0 13px 8px;display:flex;align-items:center;gap:6px}.vn-recording-note.hidden{display:none!important}.vn-recording-dot{width:7px;height:7px;border-radius:50%;background:#a64b46;animation:recordPulse 1.1s infinite}
+.audio-bubble{display:flex;align-items:center;gap:10px;min-width:190px;max-width:245px}.audio-bubble audio{display:none}.audio-play{width:34px;height:34px;flex-shrink:0;border:1px solid var(--line);border-radius:50%;background:var(--surface);color:var(--text);display:grid;place-items:center;font-size:13px}.mine .audio-play{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.28);color:var(--bg)}.audio-track{flex:1;min-width:0}.audio-wave{height:22px;display:flex;align-items:center;gap:2px;overflow:hidden}.audio-wave i{display:block;width:3px;min-width:2px;border-radius:4px;background:currentColor;opacity:.62}.audio-duration{display:block;font-size:9px;color:var(--muted);margin-top:3px}.mine .audio-duration{color:rgba(255,255,255,.72)}
+.message-meta{display:flex;align-items:center;gap:5px;min-height:12px;padding:0 2px}.seen-label{font-size:9px;color:var(--muted);font-weight:600;letter-spacing:.1px}
 
 .attach-btn {
   height: 42px;
@@ -1297,10 +1303,12 @@ footer {
           </button>
           <button class="prompt-shuffle" id="promptShuffleBtn" type="button" title="ganti">↻</button>
         </div>
+        <div class="vn-recording-note hidden" id="vnRecordingNote"><span class="vn-recording-dot"></span><span id="vnRecordingLabel">recording · 0:00</span></div>
+        <div class="vn-preview hidden" id="vnPreview"><div class="vn-preview-wave"><span>♫</span><span id="vnPreviewDuration">0:00</span><span>voice note</span></div><audio id="vnPreviewAudio" preload="metadata"></audio><div class="vn-preview-actions"><button class="small-action" id="vnPreviewBtn" type="button">preview</button><button class="small-action vn-delete" id="vnDeleteBtn" type="button">delete</button><button class="small-action vn-send" id="vnSendBtn" type="button">send</button></div></div>
         <div class="composer">
           <button class="attach-btn" id="attachBtn" type="button" aria-label="attach">＋</button>
           <textarea id="messageInput" rows="1" placeholder="tulis sesuatu..." data-placeholder="placeholder"></textarea>
-          <button class="send-btn" id="sendBtn" type="button" aria-label="send">↑</button>
+          <button class="send-btn" id="sendBtn" type="button" aria-label="voice note" title="voice note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5M9 21.5h6"/></svg></button>
         </div>
       </div>
     </div>
@@ -1574,6 +1582,9 @@ footer {
       attachTitle: 'kirim lampiran',
       photo: '▧  pilih foto',
       video: '▣  pilih video',
+      vnPreview: 'preview', vnDelete: 'delete', vnSend: 'send', vnRecording: 'merekam', vnVoice: 'voice note',
+      vnMicError: 'akses mikrofon tidak tersedia. periksa izin mikrofon di browser kamu.',
+      vnTooLong: 'voice note maksimal berdurasi 3 menit.', seen: 'seen',
       blurLabel: 'foto diterima · ketuk untuk melihat',
       reblurLabel: 'buramkan lagi',
       triggerTitle: 'kamu tidak sendirian.',
@@ -1581,8 +1592,8 @@ footer {
       emergencyLabel: 'layanan darurat · 24 jam',
       healing: 'hubungi healing119.id',
       emergencySub: 'atau hubungi 119 ext. 8',
-      supportFoot: 'kalau semuanya terasa terlalu berat, tolong jangan akhiri ceritamu di sini, ya. masih ada banyak hal baik yang mungkin belum sempat kamu temui. bertahan sedikit lebih lama, satu hari demi satu hari. janji, kamu akan mencoba tetap di sini ya? 🤍',
-      supportText: 'mungkin kami nggak punya semua jawabannya, tapi kami ingin menjadi salah satu tempat di mana ceritamu bisa didengar tanpa dihakimi. pintu kami selalu terbuka untukmu, kirim pesan langsung ya! jangan sungkan',
+      supportFoot: 'kalau semuanya terasa berat, jangan akhiri ceritamu di sini, ya. masih banyak hal baik yang mungkin belum kamu temui. bertahanlah, satu hari demi satu hari. 🤍',
+      supportText: 'Sela mungkin nggak punya semua jawabannya, tapi kami selalu punya ruang untuk mendengarkanmu tanpa menghakimi. kalau butuh teman bicara, pintu kami terbuka. jangan ragu kirim pesan langsung.',
       threads: 'kirim pesan ke @ruangantarsela',
       photoError: 'pilih file foto yang valid.',
       videoError: 'pilih file video yang valid.',
@@ -1643,6 +1654,9 @@ footer {
       attachTitle: 'send an attachment',
       photo: '▧  choose photo',
       video: '▣  choose video',
+      vnPreview: 'preview', vnDelete: 'delete', vnSend: 'send', vnRecording: 'recording', vnVoice: 'voice note',
+      vnMicError: 'microphone access is unavailable. please check your browser permissions.',
+      vnTooLong: 'voice notes can be up to 3 minutes long.', seen: 'seen',
       blurLabel: 'photo received · tap to view',
       reblurLabel: 'blur again',
       triggerTitle: "you're not alone.",
@@ -1650,8 +1664,8 @@ footer {
       emergencyLabel: 'crisis support · 24/7',
       healing: 'contact healing119.id',
       emergencySub: 'or call 119 ext. 8',
-      supportFoot: 'if everything feels too heavy, please do not let your story end here. there are still many good things you may not have had the chance to experience. stay a little longer, one day at a time. promise yourself you will try to stay here. 🤍',
-      supportText: 'we may not have all the answers, but we want to be a place where your story can be heard without judgment. our door is always open. feel free to send us a direct message.',
+      supportFoot: 'if everything feels too heavy, please do not let your story end here. there are still good things you have yet to experience. stay a little longer, one day at a time. 🤍',
+      supportText: 'Sela may not have every answer, but there will always be room here to hear you without judgment. if you need someone to talk to, our door is open. feel free to message us.',
       threads: 'message @ruangantarsela',
       photoError: 'please choose a valid photo.',
       videoError: 'please choose a valid video.',
@@ -1785,8 +1799,10 @@ footer {
     seenMessageIds = new Set();
     messageCount = 0;
     $('messages').innerHTML = '';
+    discardVoiceNote();
     $('messageInput').value = '';
     $('messageInput').style.height = '42px';
+    updateComposerAction();
     clearTimers();
     const { data: partner, error: partnerError } = await supabaseClient
       .from('profiles').select('gender').eq('id', activePartnerId).maybeSingle();
@@ -1800,6 +1816,7 @@ footer {
     addSystemDivider(t('welcome'));
     await loadMatchMessages(match.id, viewToken);
     if (viewToken !== matchViewToken || activeMatch?.id !== match.id) return;
+    await markConversationSeen(match.id);
     messageChannel = supabaseClient.channel(`sela-messages-${match.id}-${authUser.id}`)
       .on('postgres_changes', {
         event: 'INSERT', schema: 'public', table: 'messages', filter: `match_id=eq.${match.id}`
@@ -1809,12 +1826,21 @@ footer {
         if (row.sender_id === authUser.id || seenMessageIds.has(row.id)) return;
         renderStoredMessage(row, false, match.id, viewToken).catch(error => console.error('[sela] render realtime message:', error));
       })
+      .on('postgres_changes',{event:'UPDATE',schema:'public',table:'messages',filter:`match_id=eq.${match.id}`},payload=>{
+        if(viewToken!==matchViewToken||activeMatch?.id!==match.id)return;
+        const row=payload.new;if(row.sender_id===authUser.id&&row.seen_at)setMessageSeen(document.querySelector(`.message[data-message-id="${row.id}"]`),true);
+      })
       .subscribe(status => {
         if (viewToken !== matchViewToken) return;
         if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') console.warn('[sela] realtime status:', status);
       });
   }
 
+  async function markConversationSeen(matchId){
+    if(!authUser||!matchId||activeMatch?.id!==matchId)return;
+    const {error}=await supabaseClient.rpc('mark_match_messages_seen',{p_match_id:matchId});
+    if(error)console.warn('[sela] seen receipt:',error);
+  }
   async function loadMatchMessages(matchId, viewToken = matchViewToken) {
     const { data, error } = await supabaseClient.from('messages')
       .select('*').eq('match_id', matchId).order('created_at', { ascending: true });
@@ -1837,6 +1863,7 @@ footer {
       if (expectedViewToken !== matchViewToken || activeMatch?.id !== expectedMatchId) return;
       const url = data.signedUrl;
       if (row.media_type === 'photo') rendered = addMessage(createSafePhotoNode(url), mine, true);
+      else if (row.media_type === 'audio') rendered = addMessage(createAudioMessageNode(url), mine, true);
       else {
         const video = document.createElement('video');
         video.src = url;
@@ -1853,7 +1880,10 @@ footer {
     if (expectedViewToken !== matchViewToken || activeMatch?.id !== expectedMatchId) return;
     messageCount++;
     const stamp = rendered?.querySelector('.timestamp');
+    if (rendered && row.id) rendered.dataset.messageId = row.id;
     if (stamp && row.created_at) stamp.textContent = new Date(row.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    if (mine && row.seen_at) setMessageSeen(rendered, true);
+    if (!mine) await markConversationSeen(expectedMatchId);
   }
 
     async function persistTextMessage(content) {
@@ -1876,7 +1906,8 @@ footer {
     if (!activeMatch || !authUser) throw new Error(language === 'id' ? 'belum terhubung dengan teman ngobrol.' : 'you are not connected to a chat yet.');
     const matchId = activeMatch.id;
     const viewToken = matchViewToken;
-    const ext = (file.name.split('.').pop() || (type === 'image' ? 'jpg' : 'mp4')).replace(/[^a-zA-Z0-9]/g, '').slice(0, 8) || (type === 'image' ? 'jpg' : 'mp4');
+    const fallbackExt = type === 'image' ? 'jpg' : type === 'audio' ? 'webm' : 'mp4';
+    const ext = (file.name.split('.').pop() || fallbackExt).replace(/[^a-zA-Z0-9]/g, '').slice(0, 8) || fallbackExt;
     const path = `${matchId}/${authUser.id}/${Date.now()}-${crypto.randomUUID()}.${ext}`;
     const { error: uploadError } = await supabaseClient.storage.from(MEDIA_BUCKET).upload(path, file, {
       cacheControl: '3600', upsert: false, contentType: file.type
@@ -1888,7 +1919,7 @@ footer {
       sender_id: authUser.id,
       content: null,
       media_path: path,
-      media_type: type === 'image' ? 'photo' : 'video'
+      media_type: type === 'image' ? 'photo' : type === 'audio' ? 'audio' : 'video'
     }).select('*').single();
     if (error) {
       await supabaseClient.storage.from(MEDIA_BUCKET).remove([path]);
@@ -1981,6 +2012,8 @@ footer {
       }
     });
     $('messageInput').placeholder = t('placeholder');
+    $('vnPreviewBtn').textContent=t('vnPreview');$('vnDeleteBtn').textContent=t('vnDelete');$('vnSendBtn').textContent=t('vnSend');
+    updateComposerAction();
     $('languageBtn').textContent = language === 'id' ? 'id / en' : 'en / id';
     if (!$('typingIndicator')) {
       $('matchStatus').textContent = t('online');
@@ -2131,26 +2164,27 @@ footer {
   }
 
   function addMessage(content, mine = true, isNode = false) {
-    const wrap = document.createElement('div');
-    wrap.className = `message ${mine ? 'mine' : 'theirs'}`;
-    const bubble = document.createElement('div');
-    bubble.className = 'bubble';
-
-    if (isNode) {
-      bubble.appendChild(content);
-    } else {
-      appendFormattedText(bubble, content);
-    }
-
-    const stamp = document.createElement('span');
-    stamp.className = 'timestamp';
-    stamp.textContent = timeNow();
-
-    wrap.append(bubble, stamp);
-    $('messages').appendChild(wrap);
-    scrollBottom();
-    return wrap;
+    const wrap=document.createElement('div');wrap.className=`message ${mine?'mine':'theirs'}`;
+    const bubble=document.createElement('div');bubble.className='bubble';
+    if(isNode)bubble.appendChild(content);else appendFormattedText(bubble,content);
+    const meta=document.createElement('div');meta.className='message-meta';
+    const stamp=document.createElement('span');stamp.className='timestamp';stamp.textContent=timeNow();meta.appendChild(stamp);
+    if(mine){const seen=document.createElement('span');seen.className='seen-label hidden';seen.textContent=t('seen');meta.appendChild(seen);}
+    wrap.append(bubble,meta);$('messages').appendChild(wrap);scrollBottom();return wrap;
   }
+  function setMessageSeen(el,yes){const label=el?.querySelector('.seen-label');if(label)label.classList.toggle('hidden',!yes);}
+  function createAudioMessageNode(url){
+    const wrap=document.createElement('div');wrap.className='audio-bubble';const audio=document.createElement('audio');audio.src=url;audio.preload='metadata';
+    const play=document.createElement('button');play.type='button';play.className='audio-play';play.textContent='▶';
+    const track=document.createElement('div');track.className='audio-track';const wave=document.createElement('div');wave.className='audio-wave';
+    for(let i=0;i<30;i++){const bar=document.createElement('i');bar.style.height=(6+((i*11+7)%16))+'px';wave.appendChild(bar);}
+    const duration=document.createElement('span');duration.className='audio-duration';duration.textContent='0:00';
+    audio.addEventListener('loadedmetadata',()=>duration.textContent=formatAudioTime(audio.duration));audio.addEventListener('timeupdate',()=>duration.textContent=formatAudioTime(audio.currentTime));
+    audio.addEventListener('ended',()=>{play.textContent='▶';duration.textContent=formatAudioTime(audio.duration);});
+    play.addEventListener('click',async()=>{if(audio.paused){document.querySelectorAll('.audio-bubble audio').forEach(other=>{if(other!==audio)other.pause();});try{await audio.play();play.textContent='Ⅱ';}catch(e){console.warn('[sela] audio playback:',e);}}else{audio.pause();play.textContent='▶';}});
+    track.append(wave,duration);wrap.append(audio,play,track);return wrap;
+  }
+  function formatAudioTime(seconds){if(!Number.isFinite(seconds))return '0:00';const n=Math.max(0,Math.floor(seconds));return Math.floor(n/60)+':'+String(n%60).padStart(2,'0');}
 
   function normalized(text) {
     return text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
@@ -2159,18 +2193,21 @@ footer {
   }
 
   function containsTrigger(text) {
-    const s = ` ${normalized(text)} `;
+    const s = \` \${normalized(text)} \`;
     const patterns = [
-      /\b(bunuh diri|bunuhdir|bundir|mau bundir|pengen bundir|pgn bundir|pingin bundir|ingin bundir|suicide|suicidal|kms|kill myself|kill my self|end my life|take my life)\b/,
-      /\b(self harm|selfharm|hurt myself|harm myself|cut myself|nyakitin diri|sakitin diri)\b/,
-      /\b(mengakhiri hidup|akhiri hidup|mengakhiri kehidupanku|akhiri kehidupanku|meninggal|mau meninggal|pgn meninggal|pengen meninggal|pingin meninggal|ingin meninggal)\b/,
-      /\b(pengen|pgn|pingin|ingin|mau|rasanya ingin|rasanya mau|rasanya pengen|rasanya pgn) mati\b/,
-      /\b(capek|cape|lelah|bosan|bosen|muak) (hidup|mati)\b/,
-      /\b(gak|ga|nggak|enggak|tidak|gaada|ga ada|gak ada|nggak ada) (mau|pengen|pgn|ingin|pingin) (hidup|mati)\b/,
-      /\b(pengen|pgn|pingin|ingin|mau) (nyerah|menyerah|ilang|menghilang)\b/,
-      /\b(want to die|wanna die|wish i was dead|wish i were dead|dont want to live|do not want to live|no reason to live|give up on life)\b/
+      /\b(bunuh diri|bunuhdir|bundir|bun dir|suicide|suicidal|kms|kys|kill myself|kill my self|kill me|end my life|take my life|unalive myself)\b/,
+      /\b(self harm|selfharm|hurt myself|harm myself|cut myself|nyakitin diri|sakitin diri|menyakiti diri)\b/,
+      /\b(mengakhiri hidup|akhiri hidup|mengakhiri kehidupanku|akhiri kehidupanku|ngakhirin hidup|ngakhiri hidup|mengakhiri hidupku)\b/,
+      /\b(pengen|pgn|pingin|ingin|mau|rasanya ingin|rasanya mau|rasanya pengen|rasanya pgn) (mati|meninggal|nggak hidup|gak hidup)\b/,
+      /\b(cape|capek|lelah|bosan|bosen|muak|udah gak kuat|udah ga kuat|nggak kuat|gak kuat) (hidup|menjalani hidup|bertahan hidup)\b/,
+      /\b(cape|capek|lelah|udah|aku|gue|gw|saya) (pengen|pgn|pingin|ingin|mau) (mati|meninggal|bundir|bunuh diri)\b/,
+      /\b(gak|ga|nggak|enggak|tidak) (mau|pengen|pgn|ingin|pingin) (hidup|lanjut hidup|hidup lagi)\b/,
+      /\b(lebih baik|mending|better off) (mati|meninggal|dead)\b/,
+      /\b(want to die|wanna die|wish i was dead|wish i were dead|wish i could die|i want to die|i wanna die|dont want to live|do not want to live|no reason to live|give up on life|rather be dead)\b/,
+      /\b(mati|meninggal)\b/
     ];
-    return patterns.some(p => p.test(s));
+    if (/\b(mati lampu|lampu mati|baterai mati|hp mati|ponsel mati|link mati|situs mati)\b/.test(s)) return patterns.slice(0,-1).some(p=>p.test(s));
+    return patterns.some(p=>p.test(s));
   }
 
   function showModal(config) {
@@ -2402,7 +2439,50 @@ footer {
     }
   }
 
-  $('sendBtn').addEventListener('click', sendText);
+  let vnRecorder=null,vnChunks=[],vnBlob=null,vnObjectUrl=null,vnStartedAt=0,vnTimer=null,vnStream=null,vnRecording=false;
+  function updateComposerAction(){
+    const b=$('sendBtn');
+    if(vnRecording){b.classList.add('is-recording');b.setAttribute('aria-label','stop recording');b.title=t('vnRecording');b.innerHTML='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>';}
+    else if($('messageInput').value.trim()){b.classList.remove('is-recording');b.setAttribute('aria-label','send');b.title=t('vnSend');b.textContent='↑';}
+    else{b.classList.remove('is-recording');b.setAttribute('aria-label','voice note');b.title=t('vnVoice');b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5M9 21.5h6"/></svg>';}
+  }
+  function stopVnTimer(){if(vnTimer)clearInterval(vnTimer);vnTimer=null;}
+  function discardVoiceNote(){
+    stopVnTimer();if(vnRecorder&&vnRecorder.state!=='inactive'){try{vnRecorder.stop();}catch(_){}}
+    if(vnStream)vnStream.getTracks().forEach(x=>x.stop());vnStream=null;vnRecorder=null;vnChunks=[];vnBlob=null;vnRecording=false;
+    if(vnObjectUrl)URL.revokeObjectURL(vnObjectUrl);vnObjectUrl=null;$('vnPreviewAudio').pause();$('vnPreviewAudio').removeAttribute('src');$('vnPreviewAudio').load();
+    $('vnPreview').classList.add('hidden');$('vnRecordingNote').classList.add('hidden');$('vnPreviewBtn').textContent=t('vnPreview');updateComposerAction();
+  }
+  async function startVoiceRecording(){
+    if(!activeMatch||!authUser)return;
+    if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){showModal({title:'connectionError',text:'vnMicError',buttons:[modalButton('close',()=>closeModal(),'solid')]});return;}
+    try{
+      discardVoiceNote();vnStream=await navigator.mediaDevices.getUserMedia({audio:true});
+      const mime=['audio/webm;codecs=opus','audio/ogg;codecs=opus','audio/webm','audio/mp4'].find(x=>MediaRecorder.isTypeSupported?.(x));
+      vnRecorder=mime?new MediaRecorder(vnStream,{mimeType:mime}):new MediaRecorder(vnStream);vnChunks=[];
+      vnRecorder.ondataavailable=e=>{if(e.data?.size)vnChunks.push(e.data);};
+      vnRecorder.onstop=()=>{
+        const type=vnRecorder?.mimeType||vnChunks[0]?.type||'audio/webm';vnBlob=new Blob(vnChunks,{type});
+        if(vnStream)vnStream.getTracks().forEach(x=>x.stop());vnStream=null;vnRecording=false;stopVnTimer();
+        if(!vnBlob.size){discardVoiceNote();return;}
+        vnObjectUrl=URL.createObjectURL(vnBlob);$('vnPreviewAudio').src=vnObjectUrl;$('vnPreviewDuration').textContent=formatAudioTime((Date.now()-vnStartedAt)/1000);
+        $('vnPreview').classList.remove('hidden');$('vnRecordingNote').classList.add('hidden');$('vnPreviewBtn').textContent=t('vnPreview');updateComposerAction();scrollBottom();
+      };
+      vnRecorder.start(250);vnRecording=true;vnStartedAt=Date.now();$('vnRecordingNote').classList.remove('hidden');$('vnRecordingLabel').textContent=t('vnRecording')+' · 0:00';
+      vnTimer=setInterval(()=>{const sec=(Date.now()-vnStartedAt)/1000;$('vnRecordingLabel').textContent=t('vnRecording')+' · '+formatAudioTime(sec);if(sec>=180)stopVoiceRecording();},500);updateComposerAction();
+    }catch(e){discardVoiceNote();showModal({title:'connectionError',text:'vnMicError',buttons:[modalButton('close',()=>closeModal(),'solid')]});}
+  }
+  function stopVoiceRecording(){if(!vnRecording||!vnRecorder||vnRecorder.state==='inactive')return;vnRecording=false;stopVnTimer();vnRecorder.stop();}
+  async function sendVoiceNote(){
+    if(!vnBlob)return;const blob=vnBlob;const ext=blob.type.includes('ogg')?'ogg':blob.type.includes('mp4')?'m4a':'webm';
+    const file=new File([blob],`voice-note-${Date.now()}.${ext}`,{type:blob.type||'audio/webm'});
+    $('vnSendBtn').disabled=true;try{await persistMedia(file,'audio');discardVoiceNote();}catch(e){showConnectionError(e,'connectionError');}finally{$('vnSendBtn').disabled=false;}
+  }
+  $('sendBtn').addEventListener('click',()=>{if(vnRecording)stopVoiceRecording();else if($('messageInput').value.trim())sendText();else startVoiceRecording();});
+  $('vnPreviewBtn').addEventListener('click',async()=>{const a=$('vnPreviewAudio');if(!vnBlob)return;if(a.paused){try{await a.play();$('vnPreviewBtn').textContent='pause';}catch(_){}}else{a.pause();$('vnPreviewBtn').textContent=t('vnPreview');}});
+  $('vnPreviewAudio').addEventListener('ended',()=>$('vnPreviewBtn').textContent=t('vnPreview'));
+  $('vnDeleteBtn').addEventListener('click',discardVoiceNote);
+  $('vnSendBtn').addEventListener('click',sendVoiceNote);
   $('messageInput').addEventListener('keydown', e => {
     if (e.key === 'Enter' && !e.shiftKey) {
       e.preventDefault();
@@ -2414,6 +2494,7 @@ footer {
     const nextH = Math.min(e.target.scrollHeight, 110);
     e.target.style.height = nextH + 'px';
     e.target.style.overflowY = e.target.scrollHeight > 110 ? 'auto' : 'hidden';
+    updateComposerAction();
   });
 
   $('attachBtn').addEventListener('click', () => {
@@ -2743,10 +2824,12 @@ footer {
   // Restore/create the anonymous Supabase session on page load.
   ensureAuth().catch(error => console.error('[sela] anonymous auth:', error));
 
-  window.addEventListener('beforeunload', stopRealtime);
+  window.addEventListener('beforeunload',()=>{stopRealtime();if(vnStream)vnStream.getTracks().forEach(x=>x.stop());});
 
   // Intro fade-out lifecycle
   renderMatchAvatar(false);
+  updateComposerAction();
+  $('vnPreviewBtn').textContent=t('vnPreview');$('vnDeleteBtn').textContent=t('vnDelete');$('vnSendBtn').textContent=t('vnSend');
   updateLanguage();
 
   setTimeout(() => {
