@@ -1491,7 +1491,7 @@ body.spice-mode .attach-btn:hover {
   const SUPABASE_URL = 'https://qfwwbcirgykyfvkafjcs.supabase.co';
   const SUPABASE_ANON_KEY = 'sb_publishable_GiYuYL_UL72EXm2Z_w4nCQ_jCPphcQY';
   const MEDIA_BUCKET = 'chat-media';
-  const VAPID_PUBLIC_KEY = 'BABXyfzkMjQLw03RIk0RH4CkCi3bqqwBjhO5iw8RNvhHp-w0vM4y90skxf0Tuzm9DuyA5-r5TNi1dk6gsBBt0Ow';
+  const VAPID_PUBLIC_KEY = 'BEZAwKGFgM_YwyU-rkPWPvXOyskVtI1-0GH1ZZamj2t6DT59FaM_W0Tn1Sq8d4yTdN7sk2Yxn_hCPvdpNicqfTs';
   let pushRegistration = null;
   let pushEnabled = false;
   const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
@@ -2034,6 +2034,7 @@ body.spice-mode .attach-btn:hover {
     try {
       await ensureAuth();
       if (viewToken !== matchViewToken) return;
+      await setPushSearching(true);
       await saveOwnProfile();
       if (viewToken !== matchViewToken) return;
       const { error: rpcError } = await supabaseClient.rpc('find_match');
@@ -2096,6 +2097,7 @@ body.spice-mode .attach-btn:hover {
     activeMatch = match;
     activePartnerId = match.user_one === authUser.id ? match.user_two : match.user_one;
     matchingInProgress = false;
+    await setPushSearching(false);
     seenMessageIds = new Set();
     messageCount = 0;
     spiceModeActive = false;
@@ -2259,6 +2261,7 @@ body.spice-mode .attach-btn:hover {
     if (!authUser) return null;
     if (!activeMatch) { const { error: queueError } = await supabaseClient.rpc('leave_match_queue'); if (queueError) throw queueError; return null; }
     const matchId = activeMatch.id;
+    await setPushSearching(false);
     spiceModeActive = false;
     document.body.classList.remove('spice-mode');
     const themeColor = document.querySelector('meta[name="theme-color"]');
@@ -2364,6 +2367,21 @@ body.spice-mode .attach-btn:hover {
       updatePushButton();
     } catch (error) { console.warn('[sela] push subscription sync:', error); }
   }
+  async function setPushSearching(searching) {
+    if (!authUser || !pushRegistration) return;
+    try {
+      const subscription = await pushRegistration.pushManager.getSubscription();
+      if (!subscription) return;
+      const { error } = await supabaseClient.from('push_subscriptions')
+        .update({ searching })
+        .eq('endpoint', subscription.endpoint)
+        .eq('user_id', authUser.id);
+      if (error) throw error;
+    } catch (error) {
+      console.warn('[sela] push searching state:', error);
+    }
+  }
+
   async function syncPushLanguage() {
     if (!pushEnabled || !authUser || !pushRegistration) return;
     try {
