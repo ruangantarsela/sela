@@ -80,9 +80,11 @@ button {
     opacity 0.25s var(--ease-out);
 }
 
-button:active:not(:disabled) {
-  transform: scale(0.965);
+button:active:not(:disabled):not(.lang-btn) {
+  transform: scale(0.945);
+  box-shadow: 0 5px 14px rgba(36, 36, 33, .13);
 }
+button.lang-btn:active { transform: none; box-shadow: none; }
 
 button:disabled {
   opacity: .45;
@@ -93,11 +95,65 @@ button:disabled {
   display: none !important;
 }
 
+/* PWA launch sequence */
+#brand-splash,
+#studio-credit {
+  position: fixed;
+  inset: 0;
+  z-index: 62;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f8f8f6;
+  color: #242421;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity .72s cubic-bezier(.22,1,.36,1), visibility .72s linear;
+}
+#brand-splash.is-leaving,
+#studio-credit.is-leaving {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.brand-splash-mark {
+  width: min(34vw, 164px);
+  height: auto;
+  filter: drop-shadow(0 3px 9px rgba(30,26,22,.10));
+  animation: brandMarkIn 1s cubic-bezier(.22,1,.36,1) both;
+}
+@keyframes brandMarkIn {
+  from { opacity: 0; transform: scale(.86) rotate(-9deg); }
+  to { opacity: 1; transform: scale(1) rotate(0); }
+}
+#studio-credit {
+  z-index: 61;
+  opacity: 0;
+  visibility: hidden;
+}
+#studio-credit.is-visible {
+  opacity: 1;
+  visibility: visible;
+}
+#studio-credit span {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .12em;
+  color: #242421;
+  opacity: 0;
+  transform: translateY(8px);
+  animation: studioCreditIn .85s cubic-bezier(.22,1,.36,1) .12s forwards;
+}
+@keyframes studioCreditIn {
+  to { opacity: 1; transform: translateY(0); }
+}
+
 /* Intro Splash + Fade Out */
 #intro {
   position: fixed;
   inset: 0;
-  background: var(--bg);
+  background: #f8f8f6;
+  color: #242421;
   z-index: 60;
   display: flex;
   align-items: center;
@@ -133,7 +189,7 @@ button:disabled {
 
 #intro p {
   font-size: 14px;
-  color: var(--muted);
+  color: #898982;
   max-width: 290px;
   line-height: 1.75;
   margin: 0;
@@ -1369,9 +1425,30 @@ body.spice-mode .attach-btn:hover {
   box-shadow: var(--control-shadow-hover);
 }
 
+
+/* Installed app and Android keyboard adjustments */
+body.pwa-mode { padding-bottom: env(safe-area-inset-bottom); }
+body.pwa-mode .topbar { padding-top: env(safe-area-inset-top); }
+body.keyboard-open main { padding-bottom: 8px; }
+body.keyboard-open .chat-wrap { margin-top: 0; }
+body.keyboard-open .chat-panel { height: calc(var(--visual-height, 100dvh) - 82px); min-height: 0; border-radius: 14px; }
+body.keyboard-open .chat-head { min-height: 54px; height: 54px; }
+body.keyboard-open .messages { min-height: 0; overscroll-behavior: contain; }
+body.keyboard-open .composer { padding-bottom: max(8px, env(safe-area-inset-bottom)); }
+@media (prefers-reduced-motion: reduce) {
+  #brand-splash, #studio-credit, #intro, button { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
 </style>
 </head>
 <body>
+<div id="brand-splash" aria-hidden="true">
+  <svg class="brand-splash-mark" viewBox="0 0 512 512" role="img" aria-label="sela">
+    <g fill="none" stroke="#111111" stroke-width="44" stroke-linecap="round">
+      <path d="M256 82V430M82 256H430M133 133L379 379M379 133L133 379"/>
+    </g>
+  </svg>
+</div>
+<div id="studio-credit" aria-hidden="true"><span>made by ruangantara studio</span></div>
 <div id="intro">
   <div class="logo">sela</div>
   <p>setiap orang punya cerita. mungkin kamu akan menemukan salah satunya.</p>
@@ -3353,6 +3430,24 @@ body.spice-mode .attach-btn:hover {
     ensureAuth().then(() => switchToChat('welcome')).catch(error => showConnectionError(error));
   });
 
+  // Keep the standalone app aware of its launch mode and Android's changing keyboard viewport.
+  const standaloneMode = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true || new URLSearchParams(location.search).get('source') === 'pwa';
+  if (standaloneMode) document.body.classList.add('pwa-mode');
+  const syncVisualViewport = () => {
+    const viewportHeight = window.visualViewport?.height || window.innerHeight;
+    document.documentElement.style.setProperty('--visual-height', viewportHeight + 'px');
+    const keyboardVisible = window.innerHeight - viewportHeight > 120;
+    document.body.classList.toggle('keyboard-open', keyboardVisible);
+    if (keyboardVisible && document.activeElement?.matches('input, textarea')) {
+      requestAnimationFrame(() => document.activeElement?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }));
+    }
+  };
+  syncVisualViewport();
+  window.visualViewport?.addEventListener('resize', syncVisualViewport);
+  window.visualViewport?.addEventListener('scroll', syncVisualViewport);
+  window.addEventListener('resize', syncVisualViewport);
+  window.addEventListener('pageshow', syncVisualViewport);
+
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').then(registration => { pushRegistration = registration; }).catch(error => console.warn('[sela] service worker:', error));
   ensureAuth().then(async () => { await syncExistingPushSubscription(); await openActiveMatchFromNotification(); }).catch(error => console.error('[sela] anonymous auth:', error));
 
@@ -3364,18 +3459,30 @@ body.spice-mode .attach-btn:hover {
   $('vnPreviewBtn').textContent=t('vnPreview');$('vnDeleteBtn').textContent=t('vnDelete');$('vnSendBtn').textContent=t('vnSend');
   updateLanguage();
 
+  // Three-stage light launch: symbol, studio credit, then the existing intro.
+  const brandSplash = $('brand-splash');
+  const studioCredit = $('studio-credit');
   setTimeout(() => {
-    const intro = $('intro');
-    if (intro) {
-      intro.classList.add('fade-out');
-      document.body.classList.add('ready');
+    brandSplash?.classList.add('is-leaving');
+    setTimeout(() => {
+      brandSplash?.remove();
+      studioCredit?.classList.add('is-visible');
       setTimeout(() => {
-        intro.remove();
-      }, 900);
-    } else {
-      document.body.classList.add('ready');
-    }
-  }, 2250);
+        studioCredit?.classList.add('is-leaving');
+        setTimeout(() => {
+          studioCredit?.remove();
+          const intro = $('intro');
+          if (intro) {
+            intro.classList.add('fade-out');
+            document.body.classList.add('ready');
+            setTimeout(() => intro.remove(), 900);
+          } else {
+            document.body.classList.add('ready');
+          }
+        }, 720);
+      }, 1050);
+    }, 740);
+  }, 1050);
 })();
 </script>
 </body>
