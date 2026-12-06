@@ -50,7 +50,8 @@ Deno.serve(async (req) => {
     const { data: subscriptions, error: subscriptionError } = await supabase
       .from("push_subscriptions")
       .select("user_id, endpoint, subscription, language")
-      .in("user_id", userIds);
+      .in("user_id", userIds)
+      .eq("searching", true);
 
     if (subscriptionError) throw subscriptionError;
     if (!subscriptions?.length) return Response.json({ sent: 0 });
