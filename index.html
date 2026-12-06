@@ -198,17 +198,39 @@ body.ready .topbar {
 
 .lang-btn {
   height: 36px;
-  padding: 0 13px;
+  min-width: 78px;
+  padding: 3px;
   border: 1px solid var(--line);
   border-radius: 20px;
-  background: var(--surface);
-  color: var(--text);
-  font-size: 12px;
+  background: var(--soft);
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .45px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2px;
+  box-shadow: var(--control-shadow);
 }
-
+.lang-btn span {
+  min-width: 32px;
+  height: 28px;
+  padding: 0 7px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  transition: color .25s var(--ease-out), background-color .25s var(--ease-out), box-shadow .25s var(--ease-out);
+}
+.lang-btn span.active {
+  background: var(--accent);
+  color: var(--bg);
+  box-shadow: var(--primary-shadow);
+}
 .lang-btn:hover {
   border-color: var(--muted);
   transform: translateY(-1px);
+  box-shadow: var(--control-shadow-hover);
 }
 
 /* Main & Page Transitions */
@@ -1351,7 +1373,7 @@ body.spice-mode .attach-btn:hover {
 <header class="topbar">
   <div class="logo">sela</div>
   <div class="top-actions">
-    <button class="lang-btn" id="languageBtn" type="button">id / en</button>
+    <button class="lang-btn" id="languageBtn" type="button" aria-label="switch language"><span data-lang-option="id">id</span><span data-lang-option="en">en</span></button>
     <button class="icon-btn" id="themeBtn" type="button" aria-label="toggle theme">☾</button>
   </div>
 </header>
@@ -2207,7 +2229,10 @@ body.spice-mode .attach-btn:hover {
     $('messageInput').placeholder = t('placeholder');
     $('vnPreviewBtn').textContent=t('vnPreview');$('vnDeleteBtn').textContent=t('vnDelete');$('vnSendBtn').textContent=t('vnSend');
     updateComposerAction();
-    $('languageBtn').textContent = language === 'id' ? 'id / en' : 'en / id';
+    $('languageBtn').querySelectorAll('[data-lang-option]').forEach(option => {
+      option.classList.toggle('active', option.dataset.langOption === language);
+    });
+    $('languageBtn').setAttribute('aria-label', language === 'id' ? 'switch to english' : 'ganti ke bahasa indonesia');
     if (!$('typingIndicator')) {
       $('matchStatus').textContent = t('online');
       $('matchStatus').classList.remove('is-typing');
