@@ -1742,11 +1742,16 @@ footer {
     const noMatch = /belum terhubung dengan teman ngobrol|you are not connected to a chat yet/i.test(message);
     showModal({
       title: noMatch ? '' : title,
-      text: noMatch
-        ? (language === 'id' ? 'kamu belum dapat teman\\ncoba lagi sebentar lagi ya' : 'you haven’t found someone yet\\nplease try again in a little while')
-        : language === 'id'
-          ? `koneksi belum berhasil. coba lagi sebentar lagi. (${message})`
-          : `the connection could not be completed. please try again. (${message})`,
+      text: noMatch ? '' : language === 'id'
+        ? `koneksi belum berhasil. coba lagi sebentar lagi. (${message})`
+        : `the connection could not be completed. please try again. (${message})`,
+      customRender: noMatch ? (container => {
+        const heading = document.createElement('h3');
+        heading.textContent = language === 'id' ? 'kamu belum dapat teman' : 'you haven’t found someone yet';
+        const description = document.createElement('p');
+        description.textContent = language === 'id' ? 'coba lagi sebentar lagi ya' : 'please try again in a little while';
+        container.append(heading, description);
+      }) : null,
       buttons: [modalButton('close', () => closeModal(), 'solid')]
     });
   }
