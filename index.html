@@ -1396,6 +1396,7 @@ footer {
   let matchPollTimer = null;
   let matchingInProgress = false;
   let seenMessageIds = new Set();
+  let mediaNoticeMatchId = null;
   let matchViewToken = 0;
   let lastEndedMatchId = null;
   let authReady = null;
@@ -1968,6 +1969,10 @@ footer {
       if (error) throw error;
       if (expectedViewToken !== matchViewToken || activeMatch?.id !== expectedMatchId) return;
       const url = data.signedUrl;
+      if (mediaNoticeMatchId !== expectedMatchId) {
+        mediaNoticeMatchId = expectedMatchId;
+        addSystemDivider(t('mediaPrivacyWarning'));
+      }
       if (row.media_type === 'photo') rendered = addMessage(createSafePhotoNode(url), mine, true);
       else if (row.media_type === 'audio') rendered = addMessage(createAudioMessageNode(url), mine, true);
       else {
@@ -2036,7 +2041,6 @@ footer {
     }
     if (viewToken !== matchViewToken || activeMatch?.id !== matchId) return;
     await renderStoredMessage(data, true, matchId, viewToken);
-    addSystemDivider(t('mediaPrivacyWarning'));
   }
 
     async function endCurrentMatch(reason = 'end') {
