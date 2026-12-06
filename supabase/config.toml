@@ -1,0 +1,2 @@
+[functions.send-match-push]
+verify_jwt = false
