@@ -1800,19 +1800,10 @@ footer {
     if (!activeMatch || !authUser) return null;
     const matchId = activeMatch.id;
 
-    // A successful UPDATE request can still affect zero rows under RLS.
-    const updateResult = await supabaseClient.from('matches')
-      .update({ status: 'ended' })
-      .eq('id', matchId)
-      .select('id,status')
-      .maybeSingle();
-
-    if (updateResult.error || !updateResult.data || updateResult.data.status === 'active') {
-      const fallback = await supabaseClient.rpc('end_match', { p_match_id: matchId });
-      if (fallback.error) {
-        throw updateResult.error || fallback.error || new Error('match lama belum berhasil diakhiri.');
-      }
-    }
+    // End the match through the authenticated database function.
+    // This avoids relying on client-side UPDATE permissions under RLS.
+    const { error: endError } = await supabaseClient.rpc('end_match', { p_match_id: matchId });
+    if (endError) throw endError;
 
     const verification = await supabaseClient.from('matches')
       .select('id,status')
@@ -1820,7 +1811,7 @@ footer {
       .maybeSingle();
     if (verification.error) throw verification.error;
     if (!verification.data || verification.data.status === 'active') {
-      throw new Error('match lama masih aktif di server. percakapan baru belum bisa dimulai.');
+      throw new Error('match lama masih aktif di server. coba ulangi sebentar lagi.');
     }
 
     lastEndedMatchId = matchId;
