@@ -1808,7 +1808,7 @@ footer {
     $('matchStatus').textContent = language === 'id' ? '● mencari' : '● searching';
   }
 
-  async function beginMatchmaking() {
+  async function beginMatchmaking({ preserveMessages = false } = {}) {
     if (matchingInProgress) return;
     matchingInProgress = true;
     const viewToken = ++matchViewToken;
@@ -1816,7 +1816,7 @@ footer {
     activeMatch = null;
     activePartnerId = null;
     seenMessageIds = new Set();
-    $('messages').innerHTML = '';
+    if (!preserveMessages) $('messages').innerHTML = '';
     $('messageInput').value = '';
     $('messageInput').style.height = '42px';
     try {
@@ -1873,7 +1873,7 @@ footer {
     addSystemDivider(t(reason));
     remoteEndTimer = setTimeout(() => {
       remoteEndTimer = null;
-      switchToLanding();
+      beginMatchmaking({ preserveMessages: true });
     }, 1700);
   }
 
