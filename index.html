@@ -195,10 +195,10 @@ button:disabled {
 }
 
 #intro .intro-copy {
-  max-width: 310px;
+  max-width: 278px;
   margin: 0;
   color: #111111;
-  font-size: 15px;
+  font-size: 14px;
   line-height: 1.75;
   font-weight: 700;
   letter-spacing: -.15px;
@@ -1460,7 +1460,7 @@ body.keyboard-open .composer { padding-bottom: max(6px, env(safe-area-inset-bott
 </div>
 <div id="studio-credit" aria-hidden="true"><span>made by ruangantara studio</span></div>
 <div id="intro">
-  <p class="intro-copy">setiap orang punya cerita. mungkin kamu akan menemukan salah satunya.</p>
+  <p class="intro-copy">setiap orang punya tempat untuk cerita, mungkin disini kamu akan menemukan salah satunya</p>
 </div>
 
 <header class="topbar">
@@ -3511,29 +3511,29 @@ body.keyboard-open .composer { padding-bottom: max(6px, env(safe-area-inset-bott
   $('vnPreviewBtn').textContent=t('vnPreview');$('vnDeleteBtn').textContent=t('vnDelete');$('vnSendBtn').textContent=t('vnSend');
   updateLanguage();
 
-  // Crossfade each launch layer before removing the previous one.
+  // Original sequential launch: splash, studio credit, then the intro.
   const brandSplash = $('brand-splash');
   const studioCredit = $('studio-credit');
   const intro = $('intro');
   setTimeout(() => {
-    studioCredit?.classList.add('is-visible');
     brandSplash?.classList.add('is-leaving');
     setTimeout(() => {
       brandSplash?.remove();
+      studioCredit?.classList.add('is-visible');
       setTimeout(() => {
-        intro?.classList.add('is-visible');
         studioCredit?.classList.add('is-leaving');
         setTimeout(() => {
           studioCredit?.remove();
+          intro?.classList.add('is-visible');
           setTimeout(() => {
             intro?.classList.add('fade-out');
             document.body.classList.add('ready');
             setTimeout(() => intro?.remove(), 950);
           }, 2350);
-        }, 780);
-      }, 1320);
-    }, 780);
-  }, 1280);
+        }, 720);
+      }, 1050);
+    }, 740);
+  }, 1050);
 })();
 </script>
 </body>
