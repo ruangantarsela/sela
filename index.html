@@ -1997,6 +1997,10 @@ footer {
     matchingInProgress = false;
     if (!activeMatch || !authUser) return null;
     const matchId = activeMatch.id;
+    spiceModeActive = false;
+    document.body.classList.remove('spice-mode');
+    const themeColor = document.querySelector('meta[name="theme-color"]');
+    if (themeColor) themeColor.setAttribute('content', document.body.classList.contains('dark') ? '#171715' : '#f8f8f6');
 
     // End the match through the authenticated database function.
     // This avoids relying on client-side UPDATE permissions under RLS.
