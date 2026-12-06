@@ -1424,6 +1424,7 @@ footer {
   let pendingSocialProfile = null;
   let currentModal = null;
   let modalCloseTimer = null;
+  let remoteEndTimer = null;
   let objectUrls = [];
   let lastSwitchAt = 0;
   let promptIndex = 0;
@@ -1589,6 +1590,9 @@ footer {
       welcome: 'kamu terhubung dengan seseorang. mulailah dengan sapaan sederhana.',
       connectionError: 'koneksi belum berhasil.',
       newMatch: 'kamu terhubung dengan seseorang yang baru.',
+      partnerEnded: 'teman ngobrolmu telah mengakhiri percakapan.',
+      partnerNext: 'teman ngobrolmu sedang mencari teman baru.',
+      youEnded: 'kamu telah mengakhiri percakapan.',
       placeholder: 'tulis sesuatu...',
       ageError: 'konfirmasi usia 18+ terlebih dahulu.',
       ageErrorText: 'centang pernyataan usia 18 tahun atau lebih sebelum memulai percakapan.',
@@ -1661,6 +1665,9 @@ footer {
       welcome: 'you are connected with someone. start with a simple hello.',
       connectionError: 'connection unsuccessful.',
       newMatch: 'you are connected with someone new.',
+      partnerEnded: 'your partner ended the chat.',
+      partnerNext: 'your partner is looking for someone new.',
+      youEnded: 'you ended the chat.',
       placeholder: 'write something...',
       ageError: 'please confirm 18+ first.',
       ageErrorText: 'check the 18+ confirmation box before starting a conversation.',
@@ -1766,6 +1773,7 @@ footer {
   }
 
   function stopRealtime() {
+    if (remoteEndTimer) { clearTimeout(remoteEndTimer); remoteEndTimer = null; }
     if (messageChannel) {
       supabaseClient.removeChannel(messageChannel);
       messageChannel = null;
@@ -1842,7 +1850,34 @@ footer {
     }
   }
 
-    async function connectToMatch(match) {
+    function handleRemoteMatchEnd(endedMatch, matchId, expectedViewToken) {
+    if (expectedViewToken !== matchViewToken || activeMatch?.id !== matchId) return;
+    const reason = endedMatch?.end_reason === 'next' ? 'partnerNext' : 'partnerEnded';
+    // Leave the room immediately so no further messages can be sent or received.
+    ++matchViewToken;
+    stopRealtime();
+    matchingInProgress = false;
+    activeMatch = null;
+    activePartnerId = null;
+    lastEndedMatchId = matchId;
+    spiceModeActive = false;
+    document.body.classList.remove('spice-mode');
+    const themeColor = document.querySelector('meta[name="theme-color"]');
+    if (themeColor) themeColor.setAttribute('content', document.body.classList.contains('dark') ? '#171715' : '#f8f8f6');
+    discardVoiceNote();
+    clearTimers();
+    revokeUrls();
+    $('messageInput').value = '';
+    $('messageInput').style.height = '42px';
+    updateComposerAction();
+    addSystemDivider(t(reason));
+    remoteEndTimer = setTimeout(() => {
+      remoteEndTimer = null;
+      switchToLanding();
+    }, 1700);
+  }
+
+  async function connectToMatch(match) {
     if (!match || activeMatch?.id === match.id || match.id === lastEndedMatchId) return;
     const viewToken = ++matchViewToken;
     stopRealtime();
@@ -1879,6 +1914,9 @@ footer {
       }, payload => {
         if (viewToken !== matchViewToken || activeMatch?.id !== match.id) return;
         if (payload.new?.spice_mode === true) activateSpiceMode(true);
+        if (payload.new?.status === 'ended' && payload.new?.ended_by !== authUser.id) {
+          handleRemoteMatchEnd(payload.new, match.id, viewToken);
+        }
       })
       .subscribe(status => {
         if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') console.warn('[sela] spice realtime status:', status);
@@ -1999,7 +2037,7 @@ footer {
     await renderStoredMessage(data, true, matchId, viewToken);
   }
 
-    async function endCurrentMatch() {
+    async function endCurrentMatch(reason = 'end') {
     stopRealtime();
     matchingInProgress = false;
     if (!activeMatch || !authUser) return null;
@@ -2011,11 +2049,11 @@ footer {
 
     // End the match through the authenticated database function.
     // This avoids relying on client-side UPDATE permissions under RLS.
-    const { error: endError } = await supabaseClient.rpc('end_match', { p_match_id: matchId });
+    const { error: endError } = await supabaseClient.rpc('end_match', { p_match_id: matchId, p_end_reason: reason });
     if (endError) throw endError;
 
     const verification = await supabaseClient.from('matches')
-      .select('id,status')
+      .select('id,status,ended_by,end_reason')
       .eq('id', matchId)
       .maybeSingle();
     if (verification.error) throw verification.error;
@@ -2859,7 +2897,7 @@ footer {
             lastSwitchAt = Date.now();
             try {
               if (messageCount > 0) incrementStoryCount();
-              await endCurrentMatch();
+              await endCurrentMatch(mode === 'next' ? 'next' : 'block');
               resetSession();
               $('matchName').textContent = language === 'id' ? 'mencari teman ngobrol' : 'finding someone';
               $('matchStatus').textContent = language === 'id' ? '● mencari' : '● searching';
@@ -2896,8 +2934,9 @@ footer {
               try {
                 if (noteVal && activeMatch) await persistTextMessage(noteVal);
                 if (messageCount > 0) incrementStoryCount();
-                await endCurrentMatch();
-                switchToLanding();
+                await endCurrentMatch('end');
+                addSystemDivider(t('youEnded'));
+                setTimeout(() => switchToLanding(), 1500);
               } catch (error) { showConnectionError(error); }
             })();
           });
@@ -2960,7 +2999,7 @@ footer {
   async function newMatch() {
     try {
       if (messageCount > 0) incrementStoryCount();
-      await endCurrentMatch();
+      await endCurrentMatch('next');
       resetSession();
       $('matchName').textContent = language === 'id' ? 'mencari teman ngobrol' : 'finding someone';
       $('matchStatus').textContent = language === 'id' ? '● mencari' : '● searching';
