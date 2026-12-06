@@ -2582,6 +2582,9 @@ footer {
     const socialProfile = socialRaw ? parseSocialProfile(socialRaw) : (mentioned ? profileFromInstagramHandle(mentioned) : null);
     if(socialProfile && messageCount<3) addSystemDivider(t('slowRevealNote'));
     input.value=''; input.style.height='42px'; updateComposerAction();
+    // Show safety support immediately when a trigger phrase is sent,
+    // without waiting for the message insert/realtime round-trip.
+    requestWarning(value);
     try {
       await persistTextMessage(value);
       if (containsSpiceTrigger(value) && activeMatch?.id) unlockSpiceMode(activeMatch.id);
@@ -2589,7 +2592,6 @@ footer {
         if(currentModal) pendingSocialProfile=socialProfile;
         else setTimeout(()=>showSocialModal(socialProfile),220);
       }
-      requestWarning(value);
     } catch (error) {
       input.value = value;
       updateComposerAction();
