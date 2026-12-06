@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content">
 <meta name="theme-color" content="#f8f8f6">
+<link rel="icon" type="image/svg+xml" href="/icons/sela-app.svg">
+<link rel="apple-touch-icon" href="/icons/sela-app.svg">
 <link rel="manifest" href="/manifest.webmanifest">
 <title>Sela | Ruang untuk Cerita</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -85,6 +87,20 @@ button:active:not(:disabled):not(.lang-btn) {
   box-shadow: 0 5px 14px rgba(36, 36, 33, .13);
 }
 button.lang-btn:active { transform: none; box-shadow: none; }
+
+/* Subtle spring feedback for every control while chatting. */
+@keyframes chatButtonPop {
+  0% { transform: scale(1); }
+  34% { transform: scale(.94); }
+  72% { transform: scale(1.045); }
+  100% { transform: scale(1); }
+}
+body.chat-interacting button.chat-button-pop {
+  animation: chatButtonPop .34s cubic-bezier(.22,1,.36,1);
+}
+#homeLogo { cursor: pointer; }
+#homeLogo:focus-visible { outline: 2px solid var(--muted); outline-offset: 5px; border-radius: 5px; }
+
 
 button:disabled {
   opacity: .45;
@@ -1456,7 +1472,7 @@ body.keyboard-open .composer { padding-bottom: max(6px, env(safe-area-inset-bott
 </div>
 
 <header class="topbar">
-  <div class="logo">sela</div>
+  <div class="logo" id="homeLogo" role="button" tabindex="0" aria-label="go to home">sela</div>
   <div class="top-actions">
     <button class="lang-btn" id="languageBtn" type="button" aria-label="switch language"><span data-lang-option="id">id</span><span data-lang-option="en">en</span></button>
     <button class="icon-btn" id="themeBtn" type="button" aria-label="toggle theme">☾</button>
@@ -3420,6 +3436,43 @@ body.keyboard-open .composer { padding-bottom: max(6px, env(safe-area-inset-bott
 
   $('notificationBtn').addEventListener('click', () => togglePushNotifications());
 
+  let homeNavigationBusy = false;
+  async function goHomeFromChat() {
+    if (homeNavigationBusy) return;
+    homeNavigationBusy = true;
+    try {
+      await endCurrentMatch('end');
+      switchToLanding();
+    } catch (error) {
+      showConnectionError(error);
+    } finally {
+      homeNavigationBusy = false;
+    }
+  }
+  $('homeLogo').addEventListener('click', () => {
+    if ($('chat').classList.contains('is-visible')) goHomeFromChat();
+    else window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  $('homeLogo').addEventListener('keydown', event => {
+    if ((event.key === 'Enter' || event.key === ' ') && $('chat').classList.contains('is-visible')) {
+      event.preventDefault();
+      goHomeFromChat();
+    }
+  });
+
+  // Apply a small spring pop to chat controls, including modal actions while chat is open.
+  document.addEventListener('pointerdown', event => {
+    if (!$('chat').classList.contains('is-visible')) return;
+    const button = event.target.closest('button');
+    if (!button || button.disabled || button.classList.contains('lang-btn')) return;
+    button.classList.remove('chat-button-pop');
+    void button.offsetWidth;
+    button.classList.add('chat-button-pop');
+  });
+  document.addEventListener('animationend', event => {
+    if (event.animationName === 'chatButtonPop') event.target.classList.remove('chat-button-pop');
+  });
+
   $('startBtn').addEventListener('click', () => {
     if (!$('ageCheck').checked) {
       showModal({
@@ -3467,26 +3520,26 @@ body.keyboard-open .composer { padding-bottom: max(6px, env(safe-area-inset-bott
   $('vnPreviewBtn').textContent=t('vnPreview');$('vnDeleteBtn').textContent=t('vnDelete');$('vnSendBtn').textContent=t('vnSend');
   updateLanguage();
 
-  // Single light launch sequence: symbol, studio credit, then one intro.
+  // Crossfade each launch layer before removing the previous one.
   const brandSplash = $('brand-splash');
   const studioCredit = $('studio-credit');
   const intro = $('intro');
   setTimeout(() => {
+    studioCredit?.classList.add('is-visible');
     brandSplash?.classList.add('is-leaving');
     setTimeout(() => {
       brandSplash?.remove();
-      studioCredit?.classList.add('is-visible');
       setTimeout(() => {
+        intro?.classList.add('is-visible');
         studioCredit?.classList.add('is-leaving');
         setTimeout(() => {
           studioCredit?.remove();
-          intro?.classList.add('is-visible');
           setTimeout(() => {
             intro?.classList.add('fade-out');
             document.body.classList.add('ready');
             setTimeout(() => intro?.remove(), 950);
           }, 2350);
-        }, 720);
+        }, 780);
       }, 1320);
     }, 780);
   }, 1280);
