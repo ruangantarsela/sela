@@ -125,8 +125,7 @@ button:disabled {
   visibility: visible;
   transition: opacity .72s cubic-bezier(.22,1,.36,1), visibility .72s linear;
 }
-#brand-splash.is-leaving,
-#studio-credit.is-leaving {
+#brand-splash.is-leaving {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
@@ -1393,7 +1392,7 @@ body.keyboard-open .chat-head { min-height: 54px; height: 54px; }
 body.keyboard-open .messages { min-height: 0; overscroll-behavior: contain; }
 body.keyboard-open .composer { padding-bottom: max(6px, env(safe-area-inset-bottom)); }
 @media (prefers-reduced-motion: reduce) {
-  #brand-splash, #studio-credit, #intro, button { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+  #brand-splash, button { transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
 </style>
 </head>
