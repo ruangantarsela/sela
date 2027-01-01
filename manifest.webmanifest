@@ -1,8 +1,8 @@
 {
   "id": "/",
-  "name": "Sela | Ruang untuk Cerita",
-  "short_name": "Sela",
-  "description": "ruang untuk cerita, tanpa perlu memperkenalkan siapa dirimu.",
+  "name": "Temu | Bertemu, lalu Bercerita",
+  "short_name": "Temu",
+  "description": "bertemu, lalu bercerita. percakapan anonim tanpa ekspektasi.",
   "start_url": "/?source=pwa",
   "scope": "/",
   "display": "standalone",
@@ -11,13 +11,13 @@
   "lang": "id",
   "icons": [
     {
-      "src": "/icons/sela-192.svg",
+      "src": "/icons/temu-192.svg",
       "sizes": "192x192",
       "type": "image/svg+xml",
       "purpose": "any"
     },
     {
-      "src": "/icons/sela-512.svg",
+      "src": "/icons/temu-512.svg",
       "sizes": "512x512",
       "type": "image/svg+xml",
       "purpose": "any"
