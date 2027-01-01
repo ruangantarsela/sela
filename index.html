@@ -112,8 +112,7 @@ button:disabled {
 }
 
 /* PWA launch sequence */
-#brand-splash,
-#studio-credit {
+#brand-splash {
   position: fixed;
   inset: 0;
   z-index: 62;
@@ -142,93 +141,22 @@ button:disabled {
   from { opacity: 0; transform: scale(.86) rotate(-9deg); }
   to { opacity: 1; transform: scale(1) rotate(0); }
 }
-#studio-credit {
-  z-index: 63;
-  opacity: 0;
-  visibility: hidden;
-}
-#studio-credit.is-visible {
-  opacity: 1;
-  visibility: visible;
-}
-#studio-credit span {
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: .12em;
+.brand-splash-copy {
+  max-width: 290px;
+  margin: 0;
   color: #242421;
+  font-size: 14px;
+  line-height: 1.7;
+  font-weight: 600;
+  letter-spacing: -.12px;
+  text-align: center;
   opacity: 0;
   transform: translateY(8px);
-  animation: studioCreditIn .85s cubic-bezier(.22,1,.36,1) .12s forwards;
+  animation: introItemIn .9s cubic-bezier(.22,1,.36,1) .22s forwards;
 }
-@keyframes studioCreditIn {
-  to { opacity: 1; transform: translateY(0); }
-}
-
-/* Keep the actual app completely covered until the intro has finished. */
-body:not(.ready) .topbar,
-body:not(.ready) main,
-body:not(.ready) footer {
-  opacity: 0 !important;
-  visibility: hidden !important;
-  pointer-events: none !important;
-}
-body.ready .topbar,
-body.ready main,
-body.ready footer {
-  visibility: visible;
-  transition: opacity .55s var(--ease-out), visibility .55s linear;
-}
-
-/* Intro Splash + Fade Out */
-#intro {
-  position: fixed;
-  inset: 0;
-  background: #f8f8f6;
-  color: #242421;
-  z-index: 64;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-direction: column;
-  text-align: center;
-  padding: 24px;
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(8px) scale(.99);
-  transition: opacity .9s var(--ease-out), transform .9s var(--ease-out), visibility .9s linear;
-}
-#intro.is-visible {
-  opacity: 1;
-  visibility: visible;
-  transform: translateY(0) scale(1);
-}
-#intro.fade-out {
-  opacity: 0;
-  transform: translateY(-6px) scale(.99);
-  visibility: hidden;
-  pointer-events: none;
-}
-
-#intro .intro-copy {
-  max-width: 278px;
-  margin: 0;
-  color: #111111;
-  font-size: 14px;
-  line-height: 1.75;
-  font-weight: 700;
-  letter-spacing: -.15px;
-  opacity: 0;
-  transform: translateY(10px);
-  animation: none;
-  text-shadow: 0 2px 8px rgba(20,20,18,.07);
-}
-#intro.is-visible .intro-copy { animation: introItemIn 1.05s var(--ease-out) .18s both; }
 
 @keyframes introItemIn {
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 /* Topbar */
@@ -1478,10 +1406,7 @@ body.keyboard-open .composer { padding-bottom: max(6px, env(safe-area-inset-bott
       <path d="M192 256h128"/>
     </g>
   </svg>
-</div>
-<div id="studio-credit" aria-hidden="true"><span>made by ruangantara studio</span></div>
-<div id="intro">
-  <p class="intro-copy">setiap orang punya cerita. mungkin hari ini, kamu akan bertemu seseorang untuk membagikannya.</p>
+  <p class="brand-splash-copy">satu temu, bisa jadi awal sebuah cerita.</p>
 </div>
 
 <header class="topbar">
@@ -1519,9 +1444,6 @@ body.keyboard-open .composer { padding-bottom: max(6px, env(safe-area-inset-bott
       </label>
 
       <button class="primary" id="startBtn" type="button" data-i18n="start">mulai percakapan</button>
-      <button class="notification-toggle" id="notificationBtn" type="button" aria-pressed="false" data-i18n="notificationsEnable">aktifkan notifikasi saat mencari</button>
-      <p class="note" data-i18n="privacy">cukup ceritamu yang hadir di sini, bukan identitasmu.</p>
-      <div class="local-memory" id="localMemory"></div>
     </div>
 
     <footer>made by ruangantara studio</footer>
@@ -2415,7 +2337,8 @@ body.keyboard-open .composer { padding-bottom: max(6px, env(safe-area-inset-bott
   }
 
   function updateLocalMemory() {
-    $('localMemory').textContent = t('memoryLine')(getStoryCount());
+    const el = $('localMemory');
+    if (el) el.textContent = t('memoryLine')(getStoryCount());
   }
 
   function renderMatchAvatar(animate = true) {
@@ -3446,7 +3369,7 @@ body.keyboard-open .composer { padding-bottom: max(6px, env(safe-area-inset-bott
     } catch (error) { showConnectionError(error); }
   }
 
-  $('notificationBtn').addEventListener('click', () => togglePushNotifications());
+  $('notificationBtn')?.addEventListener('click', () => togglePushNotifications());
 
   let homeNavigationBusy = false;
   async function goHomeFromChat() {
@@ -3532,39 +3455,15 @@ body.keyboard-open .composer { padding-bottom: max(6px, env(safe-area-inset-bott
   $('vnPreviewBtn').textContent=t('vnPreview');$('vnDeleteBtn').textContent=t('vnDelete');$('vnSendBtn').textContent=t('vnSend');
   updateLanguage();
 
-  // Crossfade every launch layer. The app stays hidden until the intro is fully gone.
+  // Show one clean Temu intro, then reveal the app.
   const brandSplash = $('brand-splash');
-  const studioCredit = $('studio-credit');
-  const intro = $('intro');
-
-  const fadeMs = 720;
-  const splashHoldMs = 1050;
-  const creditHoldMs = 1050;
-  const introHoldMs = 2350;
-
   setTimeout(() => {
-    // Bring the credit in before fading the splash out: no frame can reveal the page.
-    studioCredit?.classList.add('is-visible');
     brandSplash?.classList.add('is-leaving');
-
     setTimeout(() => {
       brandSplash?.remove();
-      // Bring the intro in before fading the credit out.
-      intro?.classList.add('is-visible');
-      studioCredit?.classList.add('is-leaving');
-
-      setTimeout(() => {
-        studioCredit?.remove();
-        setTimeout(() => {
-          intro?.classList.add('fade-out');
-          setTimeout(() => {
-            intro?.remove();
-            document.body.classList.add('ready');
-          }, 950);
-        }, introHoldMs);
-      }, fadeMs);
-    }, creditHoldMs + fadeMs);
-  }, splashHoldMs);
+      document.body.classList.add('ready');
+    }, 750);
+  }, 2300);
 })();
 </script>
 </body>
