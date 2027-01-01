@@ -1477,6 +1477,35 @@ body.keyboard-open .composer { padding-bottom: max(6px, env(safe-area-inset-bott
 @media (prefers-reduced-motion: reduce) {
   #brand-splash, button { transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
+
+/* heyo motion system: six palettes, no dark/light toggle */
+body.palette-0:not(.spice-mode) { --bg: color-mix(in srgb, #FF5038 15%, #f5f0e9); --surface: color-mix(in srgb, #FF5038 7%, #fff); --text: #141419; --muted: #53535e; --line: color-mix(in srgb, #FF5038 32%, #e5dfd9); --accent: #FF5038; --soft: color-mix(in srgb, #FF5038 23%, #f5f0e9); --motion: #FF5038; }
+body.palette-1:not(.spice-mode) { --bg: color-mix(in srgb, #D5F542 15%, #f5f0e9); --surface: color-mix(in srgb, #D5F542 7%, #fff); --text: #141419; --muted: #53535e; --line: color-mix(in srgb, #D5F542 32%, #e5dfd9); --accent: #D5F542; --soft: color-mix(in srgb, #D5F542 23%, #f5f0e9); --motion: #D5F542; }
+body.palette-2:not(.spice-mode) { --bg: color-mix(in srgb, #9B7BFF 15%, #f5f0e9); --surface: color-mix(in srgb, #9B7BFF 7%, #fff); --text: #141419; --muted: #53535e; --line: color-mix(in srgb, #9B7BFF 32%, #e5dfd9); --accent: #9B7BFF; --soft: color-mix(in srgb, #9B7BFF 23%, #f5f0e9); --motion: #9B7BFF; }
+body.palette-3:not(.spice-mode) { --bg: color-mix(in srgb, #FFB84D 15%, #f5f0e9); --surface: color-mix(in srgb, #FFB84D 7%, #fff); --text: #141419; --muted: #53535e; --line: color-mix(in srgb, #FFB84D 32%, #e5dfd9); --accent: #FFB84D; --soft: color-mix(in srgb, #FFB84D 23%, #f5f0e9); --motion: #FFB84D; }
+body.palette-4:not(.spice-mode) { --bg: color-mix(in srgb, #FF80B5 15%, #f5f0e9); --surface: color-mix(in srgb, #FF80B5 7%, #fff); --text: #141419; --muted: #53535e; --line: color-mix(in srgb, #FF80B5 32%, #e5dfd9); --accent: #FF80B5; --soft: color-mix(in srgb, #FF80B5 23%, #f5f0e9); --motion: #FF80B5; }
+body.palette-5:not(.spice-mode) { --bg: color-mix(in srgb, #69D9D0 15%, #f5f0e9); --surface: color-mix(in srgb, #69D9D0 7%, #fff); --text: #141419; --muted: #53535e; --line: color-mix(in srgb, #69D9D0 32%, #e5dfd9); --accent: #69D9D0; --soft: color-mix(in srgb, #69D9D0 23%, #f5f0e9); --motion: #69D9D0; }
+body { --motion: #FF5038; }
+body:not(.spice-mode) .primary, body:not(.spice-mode) .send-btn { background: var(--accent); color: #141419; }
+body:not(.spice-mode) .choice.active, body:not(.spice-mode) .vibe.active { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+body:not(.spice-mode) #brand-splash { background: var(--bg); color: var(--text); }
+#themeBtn { background: var(--accent); color: #141419; font-size: 19px; }
+#themeBtn:active, button:active { transform: scale(.92); }
+#brand-splash { overflow: hidden; isolation: isolate; }
+#brand-splash::before { content:""; position:absolute; width: min(65vw, 340px); aspect-ratio:1; background:var(--motion); opacity:.24; border-radius: 42% 58% 65% 35% / 50% 35% 65% 50%; z-index:-1; animation: heyoMorph 3s ease-in-out infinite alternate; }
+.brand-splash-mark { animation: heyoMark .95s cubic-bezier(.2,1.5,.4,1) both; }
+@keyframes heyoMorph { 0% {border-radius:42% 58% 65% 35% / 50% 35% 65% 50%;transform:rotate(-15deg) scale(.85)} 50% {border-radius:65% 35% 40% 60% / 30% 65% 35% 70%;} 100% {border-radius:35% 65% 55% 45% / 65% 45% 55% 35%;transform:rotate(25deg) scale(1.08)} }
+@keyframes heyoMark { 0% {opacity:0;transform:scale(.65) rotate(-12deg)} 70% {opacity:1;transform:scale(1.08) rotate(3deg)} 100% {opacity:1;transform:scale(1) rotate(0)} }
+.heyo-particle {position:absolute; width:7px;height:7px;background:var(--motion);border-radius:50%;pointer-events:none;animation:heyoFloat 2.2s ease-out both;}
+@keyframes heyoFloat {from {opacity:0;transform:translate(0,20px) scale(.3)} 25% {opacity:.85} to {opacity:0;transform:translate(var(--dx),-65px) scale(1.4)}}
+#landing h1 {font-weight:700; letter-spacing:-.065em; animation:heyoEditorial .8s cubic-bezier(.16,1,.3,1) both; transform-origin:left bottom;}
+@keyframes heyoEditorial {from {opacity:0;transform:translateY(22px) skewY(3deg) scale(.96)} to {opacity:1;transform:translateY(0) skewY(0) scale(1)}}
+#landing .panel {animation:heyoPanel .75s .12s cubic-bezier(.2,1.35,.4,1) both;}
+@keyframes heyoPanel {from {opacity:0;transform:translateY(16px) scale(.98)} to {opacity:1;transform:translateY(0) scale(1)}}
+button {transition:transform .22s cubic-bezier(.2,1.5,.4,1), background-color .25s, border-color .25s;}
+body.palette-pulse #landing h1 {animation:heyoEditorial .55s cubic-bezier(.16,1,.3,1) both;}
+@media (prefers-reduced-motion:reduce) { .heyo-particle {display:none} #brand-splash::before, .brand-splash-mark, #landing h1, #landing .panel {animation:none!important} }
+
 </style>
 </head>
 <body>
@@ -1494,7 +1523,7 @@ body.keyboard-open .composer { padding-bottom: max(6px, env(safe-area-inset-bott
   <div class="logo" id="homeLogo" role="button" tabindex="0" aria-label="go to home">heyo</div>
   <div class="top-actions">
     <button class="lang-btn" id="languageBtn" type="button" aria-label="switch language"><span data-lang-option="id">id</span><span data-lang-option="en">en</span></button>
-    <button class="icon-btn" id="themeBtn" type="button" aria-label="toggle theme">☾</button>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="random color palette" title="random color palette">⤨</button>
   </div>
 </header>
 
@@ -2595,12 +2624,35 @@ body.keyboard-open .composer { padding-bottom: max(6px, env(safe-area-inset-bott
     updateLanguage();
   });
 
+  let heyoPalette = 0;
+  const heyoColors = ["#FF5038","#D5F542","#9B7BFF","#FFB84D","#FF80B5","#69D9D0"];
+  function applyHeyoPalette(index) {
+    document.body.classList.remove(...heyoColors.map((_, i) => 'palette-' + i));
+    heyoPalette = index;
+    document.body.classList.add('palette-' + index);
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', heyoColors[index]);
+  }
+  applyHeyoPalette(0);
   $('themeBtn').addEventListener('click', () => {
-    document.body.classList.toggle('dark');
-    const isDark = document.body.classList.contains('dark');
-    $('themeBtn').textContent = isDark ? '☀' : '☾';
-    document.querySelector('meta[name="theme-color"]').setAttribute('content', isDark ? '#171715' : '#f8f8f6');
+    const choices = heyoColors.map((_, i) => i).filter(i => i !== heyoPalette);
+    applyHeyoPalette(choices[Math.floor(Math.random() * choices.length)]);
+    document.body.classList.remove('palette-pulse');
+    void document.body.offsetWidth;
+    document.body.classList.add('palette-pulse');
   });
+  // Lightweight particles only on splash; no continuous canvas or animation loop.
+  const splash = $('brand-splash');
+  if (splash && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    for (let i = 0; i < 14; i++) {
+      const p = document.createElement('i');
+      p.className = 'heyo-particle';
+      p.style.left = (20 + Math.random() * 60) + '%';
+      p.style.top = (25 + Math.random() * 50) + '%';
+      p.style.setProperty('--dx', (Math.random() * 70 - 35) + 'px');
+      p.style.animationDelay = (Math.random() * .35) + 's';
+      splash.appendChild(p);
+    }
+  }
 
   document.querySelectorAll('[data-gender]').forEach(btn => {
     btn.addEventListener('click', () => {
