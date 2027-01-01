@@ -12,12 +12,12 @@ self.addEventListener('push', event => {
       includeUncontrolled: true
     });
 
-    // Avoid duplicate alerts while a Sela tab is already in the foreground.
+    // Avoid duplicate alerts while a Temu tab is already in the foreground.
     if (windows.some(client => client.focused)) return;
 
-    await self.registration.showNotification(payload.title || 'sela', {
+    await self.registration.showNotification(payload.title || 'Temu', {
       body: payload.body || 'kamu menemukan teman ngobrol baru.',
-      tag: payload.tag || 'sela-match',
+      tag: payload.tag || 'temu-match',
       renotify: false,
       data: { url: payload.url || '/?open-match=1' }
     });
