@@ -1515,6 +1515,47 @@ body.palette-pulse #landing h1 {animation:heyoEditorial .55s cubic-bezier(.16,1,
 #landing .choice, #landing .vibe, #landing .primary { transition:transform .25s cubic-bezier(.2,1.5,.4,1), background-color .2s, border-color .2s; }
 #landing .choice:active, #landing .vibe:active, #landing .primary:active { transform:scale(.95); }
 @media (prefers-reduced-motion:reduce) { .brand-splash-mark {filter:none!important} }
+
+
+/* motion lab refinement: editorial lowercase, organic shape language, restrained bursts */
+.topbar, #landing, footer, .chat-head, .chat-actions, .prompt-strip, .composer-wrap,
+.modal-content, .modal-actions, .notification-toggle, .notification-hint,
+.field-label, .eyebrow, .subtitle, .logo, .small-action, .system-pill {
+  text-transform: lowercase;
+}
+.landing { position: relative; isolation: isolate; }
+#landing::before {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  width: min(52vw, 230px); aspect-ratio: 1; top: -22px; right: -42px;
+  background: var(--motion); opacity: .11;
+  border-radius: 62% 38% 43% 57% / 42% 55% 45% 58%;
+  animation: heyoBlob 8s ease-in-out infinite alternate;
+}
+@keyframes heyoBlob {
+  0% { border-radius: 62% 38% 43% 57% / 42% 55% 45% 58%; transform: rotate(-12deg) scale(.92); }
+  50% { border-radius: 38% 62% 58% 42% / 58% 35% 65% 42%; }
+  100% { border-radius: 54% 46% 34% 66% / 38% 62% 38% 62%; transform: rotate(16deg) scale(1.08); }
+}
+#landing .panel { position: relative; }
+#landing .panel, .chat-panel, .icon-btn, .primary, .choice, .vibe {
+  transition: background-color .35s var(--ease-out), border-color .35s var(--ease-out),
+    color .35s var(--ease-out), transform .28s var(--ease-spring), box-shadow .35s var(--ease-out);
+}
+#themeBtn { position: relative; overflow: visible; isolation: isolate; }
+#themeBtn::after {
+  content: ""; position: absolute; inset: -4px; border: 1px solid var(--accent);
+  border-radius: inherit; opacity: .55; transform: scale(.78); pointer-events: none;
+  transition: transform .35s var(--ease-spring), opacity .35s ease;
+}
+#themeBtn:hover::after { transform: scale(1.16); opacity: .9; }
+.heyo-particle.is-burst { position: fixed; z-index: 120; width: 6px; height: 6px; }
+#landing h1, .brand-splash-mark { will-change: transform, opacity; }
+.bubble, .message, #messageInput, .parting-textarea { text-transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  #landing::before { animation: none !important; }
+  .heyo-particle { display: none !important; }
+  #themeBtn::after { transition: none !important; }
+}
 </style>
 </head>
 <body>
@@ -2649,20 +2690,26 @@ body.palette-pulse #landing h1 {animation:heyoEditorial .55s cubic-bezier(.16,1,
     document.body.classList.remove('palette-pulse');
     void document.body.offsetWidth;
     document.body.classList.add('palette-pulse');
+    const rect = $('themeBtn').getBoundingClientRect();
+    spawnHeyoParticles(rect.left + rect.width / 2, rect.top + rect.height / 2, 16);
+    $('themeBtn').setAttribute('aria-label', 'random color palette: ' + heyoColors[heyoPalette]);
   });
-  // Lightweight particles only on splash; no continuous canvas or animation loop.
-  const splash = $('brand-splash');
-  if (splash && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    for (let i = 0; i < 14; i++) {
+  // Short particle bursts on launch and palette changes; no permanent animation loop.
+  function spawnHeyoParticles(x, y, count = 12, parent = document.body) {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    for (let i = 0; i < count; i++) {
       const p = document.createElement('i');
-      p.className = 'heyo-particle';
-      p.style.left = (20 + Math.random() * 60) + '%';
-      p.style.top = (25 + Math.random() * 50) + '%';
-      p.style.setProperty('--dx', (Math.random() * 70 - 35) + 'px');
-      p.style.animationDelay = (Math.random() * .35) + 's';
-      splash.appendChild(p);
+      p.className = parent === document.body ? 'heyo-particle is-burst' : 'heyo-particle';
+      p.style.left = (parent === document.body ? x : 20 + Math.random() * 60) + (parent === document.body ? 'px' : '%');
+      p.style.top = (parent === document.body ? y : 25 + Math.random() * 50) + (parent === document.body ? 'px' : '%');
+      p.style.setProperty('--dx', (Math.random() * 100 - 50) + 'px');
+      p.style.animationDelay = (Math.random() * .18) + 's';
+      parent.appendChild(p);
+      if (parent === document.body) p.addEventListener('animationend', () => p.remove(), { once: true });
     }
   }
+  const splash = $('brand-splash');
+  if (splash) spawnHeyoParticles(0, 0, 14, splash);
 
   document.querySelectorAll('[data-gender]').forEach(btn => {
     btn.addEventListener('click', () => {
