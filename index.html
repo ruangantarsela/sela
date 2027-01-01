@@ -1264,7 +1264,90 @@ footer {
 .photo-viewer-actions .photo-download:hover{opacity:.88}
 .media-preview:not(video){cursor:zoom-in}
 
-  @media (max-width: 520px) {
+  
+/* Desktop layout: keep the mobile experience untouched. */
+@media (min-width: 900px) {
+  .topbar {
+    max-width: 1240px;
+    padding-left: 40px;
+    padding-right: 40px;
+  }
+
+  main {
+    max-width: 1240px;
+    padding: 54px 40px 76px;
+  }
+
+  .landing {
+    width: 100%;
+    max-width: 1040px;
+    margin: 28px auto 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(390px, 440px);
+    grid-template-areas:
+      "eyebrow panel"
+      "headline panel"
+      "subtitle panel"
+      "footer panel";
+    column-gap: clamp(48px, 7vw, 100px);
+    align-items: center;
+    text-align: left;
+  }
+
+  .landing > .eyebrow { grid-area: eyebrow; align-self: end; }
+  .landing > h1 {
+    grid-area: headline;
+    align-self: end;
+    max-width: 540px;
+    margin: 16px 0 10px;
+    font-size: clamp(42px, 4.2vw, 58px);
+    line-height: 1.08;
+    letter-spacing: -2.6px;
+  }
+  .landing > .subtitle {
+    grid-area: subtitle;
+    align-self: start;
+    max-width: 470px;
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.9;
+  }
+  .landing > .panel {
+    grid-area: panel;
+    width: 100%;
+    padding: 30px;
+    border-radius: 24px;
+  }
+  .landing > footer {
+    grid-area: footer;
+    align-self: start;
+    justify-self: start;
+    margin: 34px 0 0;
+    font-size: 10px;
+    letter-spacing: 1.2px;
+  }
+
+  .chat-wrap {
+    max-width: 900px;
+    margin: 18px auto 0;
+  }
+  .chat-panel {
+    height: min(760px, calc(100dvh - 160px));
+    min-height: 540px;
+    border-radius: 24px;
+  }
+  .chat-head { padding-left: 22px; padding-right: 22px; }
+  .messages { padding: 26px 24px; }
+  .message { max-width: 68%; }
+  .composer { padding: 16px 18px; }
+}
+
+@media (min-width: 1400px) {
+  .landing { max-width: 1100px; }
+  .chat-wrap { max-width: 960px; }
+}
+
+@media (max-width: 520px) {
   main {
     padding: 20px 15px 50px;
   }
@@ -1444,7 +1527,7 @@ body.keyboard-open .composer { padding-bottom: max(6px, env(safe-area-inset-bott
       <button class="primary" id="startBtn" type="button" data-i18n="start">mulai percakapan</button>
     </div>
 
-    <footer>made by ruangantara studio</footer>
+    <footer>HEYO © 2026</footer>
   </section>
 
   <section class="chat-wrap view-transition hidden" id="chat">
