@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content">
 <meta name="theme-color" content="#f8f8f6">
-<link rel="icon" type="image/svg+xml" href="/icons/sela-app.svg">
-<link rel="apple-touch-icon" href="/icons/sela-app.svg">
+<link rel="icon" type="image/svg+xml" href="/icons/temu-app.svg">
+<link rel="apple-touch-icon" href="/icons/temu-app.svg">
 <link rel="manifest" href="/manifest.webmanifest">
-<title>Sela | Ruang untuk Cerita</title>
+<title>Temu | Bertemu, lalu Bercerita</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <style>
@@ -1471,19 +1471,21 @@ body.keyboard-open .composer { padding-bottom: max(6px, env(safe-area-inset-bott
 </head>
 <body>
 <div id="brand-splash" aria-hidden="true">
-  <svg class="brand-splash-mark" viewBox="0 0 512 512" role="img" aria-label="sela">
-    <g fill="none" stroke="#111111" stroke-width="44" stroke-linecap="round">
-      <path d="M256 82V430M82 256H430M133 133L379 379M379 133L133 379"/>
+  <svg class="brand-splash-mark" viewBox="0 0 512 512" role="img" aria-label="temu">
+    <g fill="none" stroke="#111111" stroke-width="38" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M220 148h-34c-48 0-86 38-86 86v34c0 48 38 86 86 86h34"/>
+      <path d="M292 148h34c48 0 86 38 86 86v34c0 48-38 86-86 86h-34"/>
+      <path d="M192 256h128"/>
     </g>
   </svg>
 </div>
 <div id="studio-credit" aria-hidden="true"><span>made by ruangantara studio</span></div>
 <div id="intro">
-  <p class="intro-copy">setiap orang punya tempat untuk cerita, mungkin disini kamu akan menemukan salah satunya</p>
+  <p class="intro-copy">setiap orang punya cerita. mungkin hari ini, kamu akan bertemu seseorang untuk membagikannya.</p>
 </div>
 
 <header class="topbar">
-  <div class="logo" id="homeLogo" role="button" tabindex="0" aria-label="go to home">sela</div>
+  <div class="logo" id="homeLogo" role="button" tabindex="0" aria-label="go to home">temu</div>
   <div class="top-actions">
     <button class="lang-btn" id="languageBtn" type="button" aria-label="switch language"><span data-lang-option="id">id</span><span data-lang-option="en">en</span></button>
     <button class="icon-btn" id="themeBtn" type="button" aria-label="toggle theme">☾</button>
@@ -1492,8 +1494,8 @@ body.keyboard-open .composer { padding-bottom: max(6px, env(safe-area-inset-bott
 
 <main>
   <section class="landing view-transition is-visible" id="landing">
-    <div class="eyebrow" data-i18n="eyebrow">ruang untuk cerita</div>
-    <h1 data-i18n="headline">temukan seseorang<br>di sela harimu.</h1>
+    <div class="eyebrow" data-i18n="eyebrow">bertemu, lalu bercerita</div>
+    <h1 data-i18n="headline">temukan seseorang<br>untuk berbagi cerita.</h1>
     <p class="subtitle" data-i18n="subtitle">percakapan sederhana bisa menjadi awal dari sesuatu yang berarti. mulai dari sini, tanpa perlu memperkenalkan siapa dirimu.</p>
 
     <div class="panel">
@@ -1513,7 +1515,7 @@ body.keyboard-open .composer { padding-bottom: max(6px, env(safe-area-inset-bott
 
       <label class="age">
         <input type="checkbox" id="ageCheck">
-        <span data-i18n="ageText">saya berusia 18 tahun atau lebih dan menyetujui aturan penggunaan sela.</span>
+        <span data-i18n="ageText">saya berusia 18 tahun atau lebih dan menyetujui aturan penggunaan Temu.</span>
       </label>
 
       <button class="primary" id="startBtn" type="button" data-i18n="start">mulai percakapan</button>
@@ -1886,17 +1888,17 @@ body.keyboard-open .composer { padding-bottom: max(6px, env(safe-area-inset-bott
 
   const translations = {
     id: {
-      eyebrow: 'ruang untuk cerita',
-      headline: 'temukan seseorang<br>di sela harimu.',
+      eyebrow: 'bertemu, lalu bercerita',
+      headline: 'temukan seseorang<br>untuk berbagi cerita.',
       subtitle: 'percakapan sederhana bisa menjadi awal dari sesuatu yang berarti. mulai dari sini, tanpa perlu memperkenalkan siapa dirimu.',
       genderLabel: 'kamu adalah',
       men: 'pria',
       women: 'wanita',
       vibeLabel: 'apa yang sedang kamu cari?',
-      ageText: 'saya berusia 18 tahun atau lebih dan menyetujui aturan penggunaan sela.',
+      ageText: 'saya berusia 18 tahun atau lebih dan menyetujui aturan penggunaan Temu.',
       start: 'mulai percakapan',
-      privacy: 'ruang jeda untukmu bercerita',
-      notificationsEnable: 'aktifkan notifikasi saat mencari', notificationsDisable: 'nonaktifkan notifikasi', notificationsUnsupported: 'browser ini belum mendukung notifikasi push.', notificationsDenied: 'izin notifikasi belum diberikan. aktifkan izin Sela melalui pengaturan browser.', notificationsError: 'notifikasi belum berhasil diaktifkan. coba lagi sebentar lagi.',
+      privacy: 'tanpa ekspektasi, cukup percakapan yang nyata',
+      notificationsEnable: 'aktifkan notifikasi saat mencari', notificationsDisable: 'nonaktifkan notifikasi', notificationsUnsupported: 'browser ini belum mendukung notifikasi push.', notificationsDenied: 'izin notifikasi belum diberikan. aktifkan izin Temu melalui pengaturan browser.', notificationsError: 'notifikasi belum berhasil diaktifkan. coba lagi sebentar lagi.',
       online: '● online',
       typing: 'sedang mengetik...',
       next: 'next',
@@ -1953,13 +1955,13 @@ body.keyboard-open .composer { padding-bottom: max(6px, env(safe-area-inset-bott
       healing: 'hubungi healing119.id',
       emergencySub: 'atau hubungi 119 ext. 8',
       supportFoot: 'nggak perlu menyelesaikan semuanya hari ini. coba bertahan untuk satu langkah kecil berikutnya.',
-      supportText: 'Sela adalah ruang untuk didengarkan tanpa dihakimi. kalau kamu butuh teman bicara, kamu bisa menghubungi kami lewat Threads.',
+      supportText: 'Temu adalah ruang untuk berbagi cerita dan didengarkan tanpa dihakimi. kalau kamu butuh teman bicara, kamu bisa menghubungi kami lewat Threads.',
       threads: 'kirim pesan ke @ruangantarsela',
       photoError: 'pilih file foto yang valid.',
       videoError: 'pilih file video yang valid.',
       fileLarge: 'ukuran file maksimal 25 MB.',
       mediaPrivacyWarning: 'foto dan video tidak kami simpan secara permanen dan hanya digunakan untuk keperluan percakapan ini.',
-      memoryLine: n => n > 0 ? `kamu sudah menemani ${n} cerita di sela.` : 'belum ada cerita yang tercatat di perangkat ini.'
+      memoryLine: n => n > 0 ? `kamu sudah menemani ${n} percakapan di Temu.` : 'belum ada percakapan yang tercatat di perangkat ini.'
     },
     en: {
       eyebrow: 'a space for stories',
@@ -1969,10 +1971,10 @@ body.keyboard-open .composer { padding-bottom: max(6px, env(safe-area-inset-bott
       men: 'men',
       women: 'women',
       vibeLabel: 'what are you looking for?',
-      ageText: 'i am 18 or older and agree to sela’s terms of use.',
+      ageText: 'i am 18 or older and agree to Temu’s terms of use.',
       start: 'start a conversation',
       privacy: 'a little space to pause and share your story',
-      notificationsEnable: 'enable match notifications', notificationsDisable: 'turn off notifications', notificationsUnsupported: 'this browser does not support push notifications.', notificationsDenied: 'notification permission was not granted. enable Sela notifications in your browser settings.', notificationsError: 'notifications could not be enabled. please try again.',
+      notificationsEnable: 'enable match notifications', notificationsDisable: 'turn off notifications', notificationsUnsupported: 'this browser does not support push notifications.', notificationsDenied: 'notification permission was not granted. enable Temu notifications in your browser settings.', notificationsError: 'notifications could not be enabled. please try again.',
       online: '● online',
       typing: 'typing...',
       next: 'next',
@@ -2029,13 +2031,13 @@ body.keyboard-open .composer { padding-bottom: max(6px, env(safe-area-inset-bott
       healing: 'contact healing119.id',
       emergencySub: 'or call 119 ext. 8',
       supportFoot: 'you do not have to figure everything out today. try to stay for one small next step.',
-      supportText: 'Sela is a space where you can be heard without judgment. if you need someone to talk to, you can reach us on Threads.',
+      supportText: 'Temu is a space to share stories and be heard without judgment. if you need someone to talk to, you can reach us on Threads.',
       threads: 'message @ruangantarsela',
       photoError: 'please choose a valid photo.',
       videoError: 'please choose a valid video.',
       fileLarge: 'maximum file size is 25 MB.',
       mediaPrivacyWarning: 'foto dan video tidak kami simpan secara permanen dan hanya digunakan untuk keperluan percakapan ini.',
-      memoryLine: n => n > 0 ? `you have kept company with ${n} stories on sela.` : 'no local story count recorded on this device yet.'
+      memoryLine: n => n > 0 ? `you have shared ${n} conversations on Temu.` : 'no local conversations recorded on this device yet.'
     }
   };
 
