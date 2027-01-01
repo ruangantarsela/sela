@@ -7,7 +7,7 @@
 <link rel="icon" type="image/svg+xml" href="/icons/temu-app.svg">
 <link rel="apple-touch-icon" href="/icons/temu-app.svg">
 <link rel="manifest" href="/manifest.webmanifest">
-<title>Temu | Bertemu, lalu Bercerita</title>
+<title>Heyo | Say hey. Meet someone.</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <style>
@@ -1398,7 +1398,7 @@ body.keyboard-open .composer { padding-bottom: max(6px, env(safe-area-inset-bott
 </head>
 <body>
 <div id="brand-splash" aria-hidden="true">
-  <svg class="brand-splash-mark" viewBox="0 0 512 512" role="img" aria-label="temu">
+  <svg class="brand-splash-mark" viewBox="0 0 512 512" role="img" aria-label="heyo">
     <g fill="none" stroke="#111111" stroke-width="38" stroke-linecap="round" stroke-linejoin="round">
       <path d="M220 148h-34c-48 0-86 38-86 86v34c0 48 38 86 86 86h34"/>
       <path d="M292 148h34c48 0 86 38 86 86v34c0 48-38 86-86 86h-34"/>
@@ -1408,7 +1408,7 @@ body.keyboard-open .composer { padding-bottom: max(6px, env(safe-area-inset-bott
 </div>
 
 <header class="topbar">
-  <div class="logo" id="homeLogo" role="button" tabindex="0" aria-label="go to home">temu</div>
+  <div class="logo" id="homeLogo" role="button" tabindex="0" aria-label="go to home">heyo</div>
   <div class="top-actions">
     <button class="lang-btn" id="languageBtn" type="button" aria-label="switch language"><span data-lang-option="id">id</span><span data-lang-option="en">en</span></button>
     <button class="icon-btn" id="themeBtn" type="button" aria-label="toggle theme">☾</button>
@@ -1808,17 +1808,17 @@ body.keyboard-open .composer { padding-bottom: max(6px, env(safe-area-inset-bott
 
   const translations = {
     id: {
-      eyebrow: 'bertemu, lalu bercerita',
-      headline: 'temukan seseorang<br>untuk berbagi cerita.',
+      eyebrow: 'say hey. meet someone.',
+      headline: 'sapa seseorang.<br>mulai sebuah cerita.',
       subtitle: 'percakapan sederhana bisa menjadi awal dari sesuatu yang berarti. mulai dari sini, tanpa perlu memperkenalkan siapa dirimu.',
       genderLabel: 'kamu adalah',
       men: 'pria',
       women: 'wanita',
       vibeLabel: 'apa yang sedang kamu cari?',
-      ageText: 'saya berusia 18 tahun atau lebih dan menyetujui aturan penggunaan Temu.',
+      ageText: 'saya berusia 18 tahun atau lebih dan menyetujui aturan penggunaan Heyo.',
       start: 'mulai percakapan',
       privacy: 'tanpa ekspektasi, cukup percakapan yang nyata',
-      notificationsEnable: 'aktifkan notifikasi saat mencari', notificationsDisable: 'nonaktifkan notifikasi', notificationsUnsupported: 'browser ini belum mendukung notifikasi push.', notificationsDenied: 'izin notifikasi belum diberikan. aktifkan izin Temu melalui pengaturan browser.', notificationsError: 'notifikasi belum berhasil diaktifkan. coba lagi sebentar lagi.',
+      notificationsEnable: 'aktifkan notifikasi saat mencari', notificationsDisable: 'nonaktifkan notifikasi', notificationsUnsupported: 'browser ini belum mendukung notifikasi push.', notificationsDenied: 'izin notifikasi belum diberikan. aktifkan izin Heyo melalui pengaturan browser.', notificationsError: 'notifikasi belum berhasil diaktifkan. coba lagi sebentar lagi.',
       online: '● online',
       typing: 'sedang mengetik...',
       next: 'next',
@@ -1875,26 +1875,26 @@ body.keyboard-open .composer { padding-bottom: max(6px, env(safe-area-inset-bott
       healing: 'hubungi healing119.id',
       emergencySub: 'atau hubungi 119 ext. 8',
       supportFoot: 'nggak perlu menyelesaikan semuanya hari ini. coba bertahan untuk satu langkah kecil berikutnya.',
-      supportText: 'Temu adalah ruang untuk berbagi cerita dan didengarkan tanpa dihakimi. kalau kamu butuh teman bicara, kamu bisa menghubungi kami lewat Threads.',
+      supportText: 'Heyo adalah ruang untuk berbagi cerita dan didengarkan tanpa dihakimi. kalau kamu butuh teman bicara, kamu bisa menghubungi kami lewat Threads.',
       threads: 'kirim pesan ke @ruangantarsela',
       photoError: 'pilih file foto yang valid.',
       videoError: 'pilih file video yang valid.',
       fileLarge: 'ukuran file maksimal 25 MB.',
       mediaPrivacyWarning: 'foto dan video tidak kami simpan secara permanen dan hanya digunakan untuk keperluan percakapan ini.',
-      memoryLine: n => n > 0 ? `kamu sudah menemani ${n} percakapan di Temu.` : 'belum ada percakapan yang tercatat di perangkat ini.'
+      memoryLine: n => n > 0 ? `kamu sudah menemani ${n} percakapan di Heyo.` : 'belum ada percakapan yang tercatat di perangkat ini.'
     },
     en: {
-      eyebrow: 'a space for stories',
-      headline: 'meet someone<br>in between your days.',
+      eyebrow: 'say hey. meet someone.',
+      headline: 'say hey.<br>meet someone new.',
       subtitle: 'a simple conversation can become the beginning of something meaningful. start here, without having to introduce yourself.',
       genderLabel: 'you are',
       men: 'men',
       women: 'women',
       vibeLabel: 'what are you looking for?',
-      ageText: 'i am 18 or older and agree to Temu’s terms of use.',
+      ageText: 'i am 18 or older and agree to Heyo’s terms of use.',
       start: 'start a conversation',
       privacy: 'a little space to pause and share your story',
-      notificationsEnable: 'enable match notifications', notificationsDisable: 'turn off notifications', notificationsUnsupported: 'this browser does not support push notifications.', notificationsDenied: 'notification permission was not granted. enable Temu notifications in your browser settings.', notificationsError: 'notifications could not be enabled. please try again.',
+      notificationsEnable: 'enable match notifications', notificationsDisable: 'turn off notifications', notificationsUnsupported: 'this browser does not support push notifications.', notificationsDenied: 'notification permission was not granted. enable Heyo notifications in your browser settings.', notificationsError: 'notifications could not be enabled. please try again.',
       online: '● online',
       typing: 'typing...',
       next: 'next',
@@ -1951,13 +1951,13 @@ body.keyboard-open .composer { padding-bottom: max(6px, env(safe-area-inset-bott
       healing: 'contact healing119.id',
       emergencySub: 'or call 119 ext. 8',
       supportFoot: 'you do not have to figure everything out today. try to stay for one small next step.',
-      supportText: 'Temu is a space to share stories and be heard without judgment. if you need someone to talk to, you can reach us on Threads.',
+      supportText: 'Heyo is a space to share stories and be heard without judgment. if you need someone to talk to, you can reach us on Threads.',
       threads: 'message @ruangantarsela',
       photoError: 'please choose a valid photo.',
       videoError: 'please choose a valid video.',
       fileLarge: 'maximum file size is 25 MB.',
       mediaPrivacyWarning: 'foto dan video tidak kami simpan secara permanen dan hanya digunakan untuk keperluan percakapan ini.',
-      memoryLine: n => n > 0 ? `you have shared ${n} conversations on Temu.` : 'no local conversations recorded on this device yet.'
+      memoryLine: n => n > 0 ? `you have shared ${n} conversations on Heyo.` : 'no local conversations recorded on this device yet.'
     }
   };
 
@@ -3118,7 +3118,7 @@ body.keyboard-open .composer { padding-bottom: max(6px, env(safe-area-inset-bott
       const link = document.createElement('a');
       const ext = (blob.type.split('/')[1] || 'jpg').split(';')[0].replace(/[^a-z0-9]/gi, '') || 'jpg';
       link.href = objectUrl;
-      link.download = `sela-photo-${Date.now()}.${ext}`;
+      link.download = `heyo-photo-${Date.now()}.${ext}`;
       document.body.appendChild(link);
       link.click();
       link.remove();
@@ -3453,7 +3453,7 @@ body.keyboard-open .composer { padding-bottom: max(6px, env(safe-area-inset-bott
   $('vnPreviewBtn').textContent=t('vnPreview');$('vnDeleteBtn').textContent=t('vnDelete');$('vnSendBtn').textContent=t('vnSend');
   updateLanguage();
 
-  // Show one clean Temu intro, then reveal the app.
+  // Show one clean Heyo intro, then reveal the app.
   const brandSplash = $('brand-splash');
   setTimeout(() => {
     brandSplash?.classList.add('is-leaving');
