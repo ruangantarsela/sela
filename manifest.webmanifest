@@ -1,8 +1,8 @@
 {
   "id": "/",
-  "name": "Temu | Bertemu, lalu Bercerita",
-  "short_name": "Temu",
-  "description": "bertemu, lalu bercerita. percakapan anonim tanpa ekspektasi.",
+  "name": "Heyo | Say hey. Meet someone.",
+  "short_name": "Heyo",
+  "description": "say hey. meet someone. anonymous conversations without expectations.",
   "start_url": "/?source=pwa",
   "scope": "/",
   "display": "standalone",
