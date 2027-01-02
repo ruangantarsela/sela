@@ -3925,7 +3925,7 @@ button{transition:transform .14s ease,background-color .14s ease,border-color .1
  const fx=document.createElement('div');fx.className='heyo-fx';fx.setAttribute('aria-hidden','true');
  for(let i=0;i<16;i++){const p=document.createElement('i'),a=i*Math.PI/8,d=95+(i%4)*25;p.style.setProperty('--dx',Math.cos(a)*d+'px');p.style.setProperty('--dy',Math.sin(a)*d+'px');fx.appendChild(p)}
  overlay.appendChild(fx);
- const sync=()=>overlay.classList.toggle('heyo-match-burst',!match.classList.contains('hidden')&&!overlay.classList.contains('hidden'));
+ const sync=()=>{const active=!match.classList.contains('hidden')&&!overlay.classList.contains('hidden');if(overlay.classList.contains('heyo-match-burst')!==active)overlay.classList.toggle('heyo-match-burst',active)};
  new MutationObserver(sync).observe(match,{attributes:true,attributeFilter:['class']});
  new MutationObserver(sync).observe(overlay,{attributes:true,attributeFilter:['class']});
  sync();
@@ -3951,6 +3951,28 @@ button{transition:transform .14s ease,background-color .14s ease,border-color .1
 .heyo-motion-overlay:not(.hidden) .motion-core{filter:url(#heyo-wet)!important}
 .heyo-motion-overlay .heyo-fx i{width:9px;height:9px}
 @media(prefers-reduced-motion:reduce){.heyo-motion-overlay .motion-core{filter:none!important}}
+</style>
+
+<style id="heyo-all-page-motion">
+/* Motion on each real screen, not just the match overlay. */
+#stepOne:not(.hidden),#stepTwo:not(.hidden){animation:heyo-screen-in .55s cubic-bezier(.18,1.35,.32,1) both!important}
+#landing .choice,#landing .vibe{transition:transform .35s cubic-bezier(.16,1.7,.3,1),background-color .2s,border-color .2s!important}
+#landing .choice.active,#landing .vibe.active{animation:heyo-card-pop .45s cubic-bezier(.16,1.5,.3,1) both!important}
+#landing .choice:not(.active),#landing .vibe:not(.active){animation:heyo-screen-in .45s cubic-bezier(.18,1.25,.32,1) both!important}
+#landing .choice:nth-child(2),#landing .vibe:nth-child(2){animation-delay:.045s!important}
+#landing .vibe:nth-child(3){animation-delay:.09s!important}
+#landing .vibe:nth-child(4){animation-delay:.135s!important}
+#chat.is-visible .chat-head{animation:heyo-head-in .5s cubic-bezier(.16,1.4,.3,1) both!important}
+#chat.is-visible .composer-wrap{animation:heyo-screen-in .55s cubic-bezier(.16,1.4,.3,1) both!important}
+#chat .message.mine,#chat .message.theirs{animation:heyo-bubble-in .3s cubic-bezier(.18,1.35,.32,1) both!important}
+#chat .message.mine{transform-origin:bottom right}
+#chat .message.theirs{transform-origin:bottom left}
+.modal,.photo-viewer-stage{animation:heyo-card-pop .4s cubic-bezier(.16,1.4,.3,1) both}
+@keyframes heyo-screen-in{from{opacity:0;transform:translateY(24px) skewY(2deg) scale(.97)}to{opacity:1;transform:none}}
+@keyframes heyo-head-in{from{opacity:0;transform:translateX(-25px) skewX(-4deg)}to{opacity:1;transform:none}}
+@keyframes heyo-card-pop{0%{transform:scale(.92)}55%{transform:scale(1.045) rotate(-1deg)}100%{transform:scale(1)}}
+@keyframes heyo-bubble-in{from{opacity:0;transform:translateY(10px) scale(.94)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#stepOne,#stepTwo,#landing .choice,#landing .vibe,#chat .chat-head,#chat .composer-wrap,#chat .message,.modal,.photo-viewer-stage{animation:none!important;transition:none!important}}
 </style>
 </body>
 </html>
