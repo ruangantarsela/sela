@@ -3894,5 +3894,43 @@ button{transition:transform .14s ease,background-color .14s ease,border-color .1
 })();
 </script>
 
+
+<!-- heyo editorial motion: lightweight, finite interaction effects -->
+<style id="heyo-editorial-motion">
+#landing>h1,.motion-copy h2{font-weight:900!important;letter-spacing:-.085em!important;text-transform:lowercase!important}
+#landing.is-visible>h1,.motion-copy:not(.hidden) h2{animation:heyo-type-in .48s cubic-bezier(.22,1.3,.36,1) both!important}
+#landing .eyebrow{animation:heyo-caption-in .35s ease-out both!important}
+#landing .choice,#landing .vibe,#landing .primary,.motion-enter,.chat-actions button,.composer button{transition:transform .22s cubic-bezier(.2,1.55,.4,1),background-color .18s ease,border-color .18s ease!important}
+#landing .choice:active,#landing .vibe:active,#landing .primary:active,.motion-enter:active,.chat-actions button:active,.composer button:active{transform:scale(.93)!important}
+#landing .choice.active,#landing .vibe.active{animation:heyo-spring .32s cubic-bezier(.2,1.5,.4,1) both!important}
+.heyo-motion-overlay:not(.hidden) .motion-orbit{animation:heyo-liquid 3s ease-in-out infinite alternate!important}
+.heyo-motion-overlay:not(.hidden) .motion-core{animation:heyo-core 1.8s ease-in-out infinite alternate!important}
+.heyo-motion-overlay .heyo-fx{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.heyo-fx i{position:absolute;left:50%;top:50%;width:7px;height:7px;border-radius:50%;background:var(--heyo-ink);opacity:0}
+#motionMatch:not(.hidden)~.heyo-fx i{animation:heyo-particle .7s ease-out both!important}
+.heyo-motion-overlay.heyo-match-burst .heyo-fx i{animation:heyo-particle .7s ease-out both!important}
+@keyframes heyo-type-in{from{opacity:0;transform:translateY(18px) skewY(3deg) scale(.97)}to{opacity:1;transform:none}}
+@keyframes heyo-caption-in{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+@keyframes heyo-spring{0%{transform:scale(.96)}65%{transform:scale(1.025)}100%{transform:scale(1)}}
+@keyframes heyo-liquid{0%{border-radius:48% 52% 60% 40% / 45% 60% 40% 55%;transform:rotate(-5deg) scale(.97) skewX(-3deg)}100%{border-radius:60% 40% 43% 57% / 58% 40% 60% 42%;transform:rotate(7deg) scale(1.04) skewX(4deg)}}
+@keyframes heyo-core{from{border-radius:42% 58% 60% 40%;transform:scale(.92)}to{border-radius:60% 40% 38% 62%;transform:scale(1.05)}}
+@keyframes heyo-particle{0%{opacity:0;transform:translate(0,0) scale(.4)}15%{opacity:.8}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.3)}}
+@media(prefers-reduced-motion:reduce){#landing *, .heyo-motion-overlay *, .chat-actions button,.composer button{animation:none!important;transition:none!important}.heyo-fx{display:none!important}}
+</style>
+<script id="heyo-motion-fx">
+(()=>{
+ const overlay=document.getElementById('heyoMotionOverlay');
+ const match=document.getElementById('motionMatch');
+ if(!overlay||!match)return;
+ const fx=document.createElement('div');fx.className='heyo-fx';fx.setAttribute('aria-hidden','true');
+ for(let i=0;i<16;i++){const p=document.createElement('i'),a=i*Math.PI/8,d=95+(i%4)*25;p.style.setProperty('--dx',Math.cos(a)*d+'px');p.style.setProperty('--dy',Math.sin(a)*d+'px');fx.appendChild(p)}
+ overlay.appendChild(fx);
+ const sync=()=>overlay.classList.toggle('heyo-match-burst',!match.classList.contains('hidden')&&!overlay.classList.contains('hidden'));
+ new MutationObserver(sync).observe(match,{attributes:true,attributeFilter:['class']});
+ new MutationObserver(sync).observe(overlay,{attributes:true,attributeFilter:['class']});
+ sync();
+})();
+</script>
+
 </body>
 </html>
