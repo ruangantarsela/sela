@@ -3676,7 +3676,7 @@ footer{color:#777!important;font-size:10px!important;letter-spacing:1px!importan
  $('motionEnter')?.addEventListener('click',()=>overlay?.classList.add('hidden'));
  const name=$('matchName');
  if(name&&overlay){
-   let previous=name.textContent.trim();
+   let previous='';
    const observer=new MutationObserver(()=>{
      const value=name.textContent.trim().toLowerCase();
      if(value===previous)return;previous=value;
@@ -3700,6 +3700,7 @@ footer{color:#777!important;font-size:10px!important;letter-spacing:1px!importan
    root.style.setProperty('--heyo-accent',palette[current][0]);
    root.style.setProperty('--heyo-second',palette[current][1]);
    root.style.setProperty('--heyo-third',palette[current][2]);
+   document.querySelector('meta[name="theme-color"]')?.setAttribute('content',palette[current][0]);
    button.style.background=palette[current][0];
    button.style.color='#141419';
  },true);
