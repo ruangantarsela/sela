@@ -1477,6 +1477,100 @@ body.keyboard-open .composer { padding-bottom: max(6px, env(safe-area-inset-bott
 @media (prefers-reduced-motion: reduce) {
   #brand-splash, button { transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
+
+/* HEYO editorial motion skin. Existing app logic and integrations stay intact. */
+:root{--ink:#141419;--paper:#f5f0e9;--heyo-accent:#ff5038;--heyo-second:#d5f542;--heyo-third:#69d9d0;--bg:var(--ink);--surface:#202027;--text:var(--paper);--muted:#aaa6a0;--line:#ffffff25;--accent:var(--heyo-accent);--soft:#292930;--shadow:0 18px 55px #0007;--control-shadow:0 5px 16px #0004;--control-shadow-hover:0 8px 24px #0006;--primary-shadow:0 7px 0 #0006}
+html,body{background:var(--ink)!important;color:var(--paper)!important;min-height:100%;font-family:Arial, sans-serif!important}
+body{background-image:radial-gradient(ellipse at 10% 20%,color-mix(in srgb,var(--heyo-accent) 13%,transparent),transparent 38%),radial-gradient(ellipse at 88% 58%,color-mix(in srgb,var(--heyo-second) 9%,transparent),transparent 35%),radial-gradient(ellipse at 50% 100%,color-mix(in srgb,var(--heyo-third) 9%,transparent),transparent 40%)!important;background-attachment:fixed!important}
+body:before,body:after{content:"";position:fixed;z-index:0;pointer-events:none;width:280px;height:280px;border-radius:43% 57% 65% 35%;filter:blur(48px);opacity:.12;background:var(--heyo-accent);animation:heyoDrift 15s ease-in-out infinite alternate}
+body:before{left:-110px;top:18vh}body:after{right:-130px;bottom:4vh;background:var(--heyo-second);animation-delay:-7s}
+@keyframes heyoDrift{to{transform:translate(75px,45px) rotate(80deg) scale(1.25);border-radius:65% 35% 42% 58%}}
+#brand-splash{background:var(--ink)!important;z-index:100}
+#brand-splash .brand-splash-mark path{stroke:var(--paper)!important}
+.topbar,main{position:relative;z-index:1}
+.topbar{max-width:900px;margin:0 auto;padding:22px 24px!important}
+.logo{font-size:29px!important;font-weight:1000!important;letter-spacing:-2px!important;color:#fff!important}
+.logo span{color:var(--heyo-accent)!important}
+.top-actions{gap:9px!important}
+.lang-btn{border:1px solid #ffffff38!important;background:#ffffff0b!important;border-radius:14px!important;color:var(--paper)!important;padding:9px 12px!important}
+.lang-btn span{color:#aaa!important}.lang-btn span.active{color:var(--paper)!important;font-weight:900!important}
+.icon-btn{width:42px!important;height:42px!important;border:1px solid #ffffff38!important;border-radius:15px!important;background:#ffffff0b!important;color:var(--paper)!important}
+.palette-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}
+.landing{max-width:560px!important;margin:22px auto 0!important;padding:24px 22px 50px!important;text-align:left!important}
+.landing>.eyebrow{font-size:10px!important;letter-spacing:3px!important;color:#aaa6a0!important;font-weight:800!important}
+.landing>h1{font-size:clamp(58px,12vw,88px)!important;line-height:.88!important;letter-spacing:-.09em!important;font-weight:1000!important;margin:20px 0 30px!important;color:var(--paper)!important}
+.subtitle{display:none!important}
+.heyo-panel{background:transparent!important;border:0!important;border-radius:0!important;padding:0!important;box-shadow:none!important;overflow:visible!important}
+.field-label{color:#aaa6a0!important;font-size:10px!important;letter-spacing:2px!important;text-transform:uppercase!important;font-weight:800!important;margin:0 0 12px!important}
+.choice-row{gap:12px!important;margin-bottom:23px!important}
+.choice{height:130px!important;border:1px solid #ffffff30!important;border-radius:30px 42px 25px 38px!important;background:#f5f0e9!important;color:#141419!important;font-size:clamp(23px,5vw,30px)!important;font-weight:1000!important;letter-spacing:-1.5px!important;-webkit-text-stroke:.65px #080808!important;paint-order:stroke fill!important;text-shadow:0 1px 0 #080808!important;transition:transform .35s cubic-bezier(.2,1.5,.4,1),border-radius .35s,background .3s!important;position:relative;overflow:hidden}
+.choice:before{content:"";position:absolute;width:100px;height:100px;border-radius:50%;right:-20px;top:-25px;background:var(--heyo-accent);opacity:.22}
+.choice:nth-child(2):before{background:var(--heyo-third);left:-20px;right:auto;top:auto;bottom:-30px}
+.choice.active{border:2px solid var(--heyo-accent)!important;background:#f5f0e9!important;transform:scale(.975)!important;border-radius:42px 25px 40px 24px!important}
+.age{display:flex!important;align-items:center!important;gap:12px!important;margin:21px 0 20px!important;color:var(--paper)!important;font-size:17px!important;line-height:1.2!important;font-weight:1000!important;letter-spacing:-.5px!important}
+.age input{appearance:none!important;width:24px!important;height:24px!important;flex:none!important;border:2px solid var(--paper)!important;border-radius:7px!important;background:transparent!important;margin:0!important;display:grid!important;place-items:center!important}
+.age input:checked{background:var(--heyo-accent)!important;border-color:var(--heyo-accent)!important}.age input:checked:after{content:"✓";color:var(--ink);font-weight:1000;font-size:17px}
+.primary{width:100%!important;padding:17px 22px!important;border:0!important;border-radius:18px!important;background:var(--heyo-accent)!important;color:var(--ink)!important;font-size:19px!important;font-weight:1000!important;letter-spacing:-1px!important;text-transform:lowercase!important;box-shadow:0 7px 0 #0006!important;transition:transform .2s,box-shadow .2s!important}
+.primary:active{transform:translateY(5px)!important;box-shadow:0 2px 0 #0006!important}
+#stepTwo .step-eyebrow{margin:0 0 12px!important}
+.frequency-title{font-size:clamp(44px,10vw,68px)!important;line-height:.9!important;letter-spacing:-.085em!important;margin:0 0 24px!important;font-weight:1000!important}
+.vibes{display:grid!important;grid-template-columns:1fr 1fr!important;gap:12px!important;margin:0 0 18px!important}
+.vibe{height:150px!important;position:relative!important;overflow:hidden!important;border:1px solid #ffffff28!important;border-radius:30px 42px 25px 38px!important;background:#ffffff0c!important;color:#fff!important;padding:17px!important;text-align:left!important;display:flex!important;align-items:flex-end!important;font-size:17px!important;line-height:1.03!important;font-weight:1000!important;letter-spacing:-.8px!important;-webkit-text-stroke:.8px #080808!important;paint-order:stroke fill!important;text-shadow:0 1px 0 #080808!important;transition:transform .35s cubic-bezier(.2,1.5,.4,1),background .3s,border-radius .35s!important}
+.vibe:before{content:"";position:absolute;width:90px;height:90px;border-radius:50%;right:-18px;top:-20px;background:var(--heyo-accent);opacity:.85;transition:.5s}
+.vibe:nth-child(2):before{background:var(--heyo-second);border-radius:40% 60% 70% 30%}.vibe:nth-child(3):before{background:var(--heyo-third);width:60px;height:60px;right:12px;top:8px}.vibe:nth-child(4):before{background:#9b7bff;border-radius:60% 40% 35% 65%}
+.vibe:hover{color:#fff!important}.vibe.active{border:1.5px solid var(--heyo-accent)!important;background:#ffffff22!important;color:#fff!important;transform:scale(.975)!important;border-radius:42px 25px 40px 24px!important}
+.vibe.active:before{transform:scale(1.5) rotate(35deg);border-radius:35% 65% 45% 55%}
+.step-error{color:#ff8b7c;font-size:12px;margin:10px 0}
+footer{color:#777!important;font-size:10px!important;letter-spacing:1px!important;margin-top:24px!important}
+.chat-wrap{max-width:760px!important;margin:12px auto 30px!important;padding:0 16px!important}
+.chat-panel{height:min(760px,calc(100dvh - 115px))!important;min-height:480px!important;background:#1d1d24!important;border:1px solid #ffffff27!important;border-radius:25px!important;box-shadow:0 20px 70px #0008!important;overflow:hidden!important}
+.chat-head{height:76px!important;padding:0 18px!important;border-color:#ffffff24!important;background:#19191f!important}
+.match-name{font-size:23px!important;font-weight:1000!important;letter-spacing:-1.4px!important;color:var(--paper)!important;animation:heyoName 3.8s ease-in-out infinite}
+@keyframes heyoName{0%,100%{transform:translateY(0) skewX(0)}40%{transform:translateY(-3px) skewX(-2deg)}70%{transform:translateY(1px) skewX(1deg)}}
+.avatar{background:#292930!important;border:1px solid #ffffff38!important;color:var(--paper)!important}
+.online{color:var(--heyo-third)!important}
+.small-icon,.small-action{height:39px!important;min-width:39px!important;border:1px solid #ffffff38!important;border-radius:14px!important;background:#ffffff0b!important;color:var(--paper)!important;font-weight:900!important;box-shadow:none!important}
+.small-icon svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.small-action{padding:8px 14px!important;border-radius:14px!important;font-size:13px!important}
+#nextBtn{background:var(--heyo-accent)!important;color:var(--ink)!important;border-color:var(--heyo-accent)!important}
+#endBtn{order:-1}
+.messages{padding:23px 18px!important;gap:14px!important}
+.system-pill{background:#ffffff0c!important;border:1px solid #ffffff2a!important;color:#c8c2ba!important;border-radius:99px!important;padding:8px 14px!important}
+.bubble{padding:13px 16px!important;border-radius:18px!important;background:#292930!important;color:var(--paper)!important;font-size:14px!important;line-height:1.45!important;box-shadow:0 8px 25px #0003!important}
+.mine .bubble{background:var(--heyo-accent)!important;color:var(--ink)!important;border-bottom-right-radius:5px!important}
+.theirs .bubble{border-bottom-left-radius:5px!important}
+.timestamp{color:#999!important}
+.composer-wrap{padding:0 14px 14px!important;background:transparent!important}
+.composer{display:flex!important;align-items:center!important;gap:8px!important;border:1px solid #ffffff35!important;background:#ffffff0d!important;border-radius:20px!important;padding:8px!important}
+.attach-btn{width:40px!important;height:40px!important;border-radius:13px!important;background:#ffffff16!important;border:0!important;color:var(--paper)!important;flex:none!important}
+#messageInput{background:transparent!important;color:var(--paper)!important;font-size:14px!important}
+#messageInput::placeholder{color:#aaa6a0!important}
+.send-btn{width:42px!important;height:42px!important;border:0!important;border-radius:14px!important;background:var(--heyo-accent)!important;color:var(--ink)!important}
+.prompt-strip,.vn-preview,.vn-recording-note{background:#ffffff0b!important;border-color:#ffffff28!important;color:var(--paper)!important}
+.modal-backdrop{background:#09090bd9!important;backdrop-filter:blur(12px)!important}
+.modal{background:#24242b!important;color:var(--paper)!important;border:1px solid #ffffff30!important;border-radius:25px!important}
+.modal p{color:#bbb!important}
+.modal button{border-radius:13px!important}
+.small-action:active,.small-icon:active,.attach-btn:active,.send-btn:active{transform:scale(.94)!important}
+.heyo-motion-overlay{position:fixed;inset:0;z-index:90;background:rgba(20,20,25,.97);display:grid;place-items:center;padding:24px;text-align:center;overflow:hidden}
+.heyo-motion-overlay:before,.heyo-motion-overlay:after{content:"";position:absolute;width:260px;height:260px;border-radius:45% 55% 60% 40%;background:var(--heyo-accent);filter:blur(55px);opacity:.2;animation:heyoDrift 9s ease-in-out infinite alternate}
+.heyo-motion-overlay:after{background:var(--heyo-second);right:-100px;bottom:-100px;animation-delay:-4s}
+.motion-copy{position:relative;z-index:1;width:min(100%,520px);display:flex;flex-direction:column;align-items:center}
+.motion-copy .eyebrow{font-size:10px;letter-spacing:3px;color:#aaa6a0;font-weight:900}
+.motion-copy h2{font-size:clamp(54px,12vw,88px);line-height:.87;letter-spacing:-.09em;font-weight:1000;margin:18px 0 30px;animation:motionHeadline .7s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes motionHeadline{from{opacity:0;transform:translateY(25px) skewY(4deg)}to{opacity:1;transform:none}}
+.motion-orbit{width:210px;height:210px;border:1px solid #ffffff38;border-radius:50%;display:grid;place-items:center;position:relative;animation:motionSpin 15s linear infinite}
+.motion-orbit:before,.motion-orbit:after{content:"";position:absolute;inset:18px;border:1px solid #ffffff30;border-radius:50%;transform:rotate(55deg) scaleX(.6)}
+.motion-orbit:after{transform:rotate(-55deg) scaleX(.6)}
+.motion-core{width:85px;height:85px;border-radius:42% 58% 60% 40%;background:var(--heyo-accent);box-shadow:0 0 65px var(--heyo-accent);animation:motionMorph 4s ease-in-out infinite alternate}
+.motion-orbit i,.motion-orbit b{position:absolute;width:7px;height:7px;border-radius:50%;background:var(--heyo-second);box-shadow:0 0 15px var(--heyo-second);animation:motionSpin 4s linear infinite}
+.motion-orbit i{top:8px;left:48%}.motion-orbit b{bottom:15px;right:25%;background:var(--heyo-third)}
+@keyframes motionSpin{to{transform:rotate(360deg)}}@keyframes motionMorph{to{border-radius:60% 40% 35% 65%;transform:scale(1.18) rotate(90deg)}}
+.motion-connection{font-size:23px;font-weight:1000;letter-spacing:-1.3px;margin:-10px 0 32px}
+.motion-enter{border:0;background:var(--heyo-accent);color:var(--ink);border-radius:18px;padding:17px 26px;font-size:23px;font-weight:1000;letter-spacing:-1px;text-transform:lowercase;box-shadow:0 7px 0 #0006}
+@media(max-width:520px){.landing{padding:15px 18px 35px!important;margin-top:10px!important}.landing>h1{font-size:clamp(56px,15vw,75px)!important}.choice{height:115px!important}.vibe{height:138px!important;font-size:15px!important;padding:14px!important}.chat-panel{height:calc(100dvh - 105px)!important;min-height:400px!important}.chat-head{padding:0 11px!important}.chat-actions{gap:5px!important}.small-action{padding:7px 10px!important;min-width:34px!important}.match-name{font-size:20px!important}}
+@media(prefers-reduced-motion:reduce){body:before,body:after,.match-name,.motion-orbit,.motion-core,.motion-copy h2{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
 </style>
 </head>
 <body>
@@ -1491,40 +1585,39 @@ body.keyboard-open .composer { padding-bottom: max(6px, env(safe-area-inset-bott
 </div>
 
 <header class="topbar">
-  <div class="logo" id="homeLogo" role="button" tabindex="0" aria-label="go to home">heyo</div>
+  <div class="logo" id="homeLogo" role="button" tabindex="0" aria-label="go to home">he<span>yo.</span></div>
   <div class="top-actions">
     <button class="lang-btn" id="languageBtn" type="button" aria-label="switch language"><span data-lang-option="id">id</span><span data-lang-option="en">en</span></button>
-    <button class="icon-btn" id="themeBtn" type="button" aria-label="toggle theme">☾</button>
+    <button class="icon-btn palette-btn" id="themeBtn" type="button" aria-label="change palette"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18h1.2a2 2 0 0 0 1.5-3.3 1.7 1.7 0 0 1 1.3-2.8H18a3 3 0 0 0 3-3c0-5-4-8.9-9-8.9Z"/><circle cx="7.5" cy="10" r="1"/><circle cx="11" cy="6.8" r="1"/><circle cx="16" cy="8" r="1"/></svg></button>
   </div>
 </header>
 
 <main>
   <section class="landing view-transition is-visible" id="landing">
-    <div class="eyebrow" data-i18n="eyebrow">say hey. meet someone.</div>
-    <h1 data-i18n="headline">sapa seseorang.<br>mulai sebuah cerita.</h1>
-    <p class="subtitle" data-i18n="subtitle">percakapan sederhana bisa menjadi awal dari sesuatu yang berarti. mulai dari sini, tanpa perlu memperkenalkan siapa dirimu.</p>
-
-    <div class="panel">
-      <label class="field-label" data-i18n="genderLabel">kamu adalah</label>
-      <div class="choice-row">
-        <button class="choice active" data-gender="pria" type="button" data-i18n="men">pria</button>
-        <button class="choice" data-gender="wanita" type="button" data-i18n="women">wanita</button>
+    <div class="eyebrow" data-i18n="eyebrow">first thing first</div>
+    <h1 data-i18n="headline">you are?</h1>
+    <div class="panel heyo-panel">
+      <div id="stepOne">
+        <label class="field-label" data-i18n="genderLabel">you are?</label>
+        <div class="choice-row">
+          <button class="choice active" data-gender="pria" type="button" data-i18n="men">men</button>
+          <button class="choice" data-gender="wanita" type="button" data-i18n="women">women</button>
+        </div>
+        <label class="age"><input type="checkbox" id="ageCheck"><span data-i18n="ageText">i'm 18 or older</span></label>
+        <button class="primary" id="stepContinue" type="button">continue</button>
+        <p class="step-error hidden" id="stepError">please confirm you are 18 or older.</p>
       </div>
-
-      <label class="field-label" data-i18n="vibeLabel">apa yang sedang kamu cari?</label>
-      <div class="vibes">
-        <button class="vibe active" data-vibe="meet" data-i18n="vibeMeet" type="button">kenalan sama orang baru</button>
-        <button class="vibe" data-vibe="late" data-i18n="vibeLate" type="button">obrolan tengah malam</button>
-        <button class="vibe" data-vibe="heavy" data-i18n="vibeHeavy" type="button">saat hidup terasa berat</button>
-        <button class="vibe" data-vibe="intimate" data-i18n="vibeIntimate" type="button">obrolan yang lebih personal</button>
+      <div id="stepTwo" class="hidden">
+        <div class="eyebrow step-eyebrow" data-i18n="vibeLabel">what brings you here?</div>
+        <h1 class="frequency-title">what brings<br>you here?</h1>
+        <div class="vibes">
+          <button class="vibe" data-vibe="late" data-i18n="vibeLate" type="button">someone to talk to</button>
+          <button class="vibe" data-vibe="intimate" data-i18n="vibeIntimate" type="button">something intimate</button>
+          <button class="vibe active" data-vibe="meet" data-i18n="vibeMeet" type="button">make new friends</button>
+          <button class="vibe" data-vibe="heavy" data-i18n="vibeHeavy" type="button">open to anything</button>
+        </div>
+        <button class="primary" id="startBtn" type="button" data-i18n="start">continue</button>
       </div>
-
-      <label class="age">
-        <input type="checkbox" id="ageCheck">
-        <span data-i18n="ageText">saya berusia 18 tahun atau lebih dan menyetujui aturan penggunaan Heyo.</span>
-      </label>
-
-      <button class="primary" id="startBtn" type="button" data-i18n="start">mulai percakapan</button>
     </div>
 
     <footer>HEYO © 2026</footer>
@@ -1541,10 +1634,10 @@ body.keyboard-open .composer { padding-bottom: max(6px, env(safe-area-inset-bott
           </div>
         </div>
         <div class="chat-actions">
-          <button class="small-icon" id="reportBtn" type="button" title="report">⚑</button>
-          <button class="small-icon" id="blockBtn" type="button" title="block">⊘</button>
-          <button class="small-action" id="nextBtn" type="button" data-i18n="next">next</button>
+          <button class="small-icon" id="reportBtn" type="button" title="report" aria-label="report"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4m0 1h12l-2.5 4L17 13H5"/></svg></button>
+          <button class="small-icon" id="blockBtn" type="button" title="block" aria-label="block"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m5.6 5.6 12.8 12.8"/></svg></button>
           <button class="small-action" id="endBtn" type="button" data-i18n="end">end</button>
+          <button class="small-action" id="nextBtn" type="button" data-i18n="next">next</button>
         </div>
       </div>
 
@@ -1568,6 +1661,18 @@ body.keyboard-open .composer { padding-bottom: max(6px, env(safe-area-inset-bott
     </div>
   </section>
 </main>
+
+<div class="heyo-motion-overlay hidden" id="heyoMotionOverlay" aria-live="polite">
+  <div class="motion-copy" id="motionSearching">
+    <div class="eyebrow">finding your people</div><h2>finding your<br>people.</h2>
+    <div class="motion-orbit"><span class="motion-core"></span><i></i><b></b></div>
+  </div>
+  <div class="motion-copy hidden" id="motionMatch">
+    <div class="eyebrow">it's a match</div><h2>it's a<br>match.</h2>
+    <div class="motion-connection">a new connection</div>
+    <button class="motion-enter" id="motionEnter" type="button">enter room</button>
+  </div>
+</div>
 
 <input class="hidden" type="file" id="photoInput" accept="image/*" multiple>
 <input class="hidden" type="file" id="videoInput" accept="video/*" multiple>
@@ -1892,18 +1997,18 @@ body.keyboard-open .composer { padding-bottom: max(6px, env(safe-area-inset-bott
   const translations = {
     id: {
       eyebrow: 'say hey. meet someone.',
-      headline: 'sapa seseorang.<br>mulai sebuah cerita.',
+      headline: 'you are?',
       subtitle: 'percakapan sederhana bisa menjadi awal dari sesuatu yang berarti. mulai dari sini, tanpa perlu memperkenalkan siapa dirimu.',
       genderLabel: 'kamu adalah',
       men: 'pria',
       women: 'wanita',
       vibeLabel: 'apa yang sedang kamu cari?',
-      vibeMeet: 'kenalan sama orang baru',
-      vibeLate: 'obrolan tengah malam',
-      vibeHeavy: 'saat hidup terasa berat',
-      vibeIntimate: 'obrolan yang lebih personal',
-      ageText: 'saya berusia 18 tahun atau lebih dan menyetujui aturan penggunaan Heyo.',
-      start: 'mulai percakapan',
+      vibeMeet: 'make new friends',
+      vibeLate: 'someone to talk to',
+      vibeHeavy: 'open to anything',
+      vibeIntimate: 'something intimate',
+      ageText: "i'm 18 or older",
+      start: 'continue',
       privacy: 'tanpa ekspektasi, cukup percakapan yang nyata',
       notificationsEnable: 'aktifkan notifikasi saat mencari', notificationsDisable: 'nonaktifkan notifikasi', notificationsUnsupported: 'browser ini belum mendukung notifikasi push.', notificationsDenied: 'izin notifikasi belum diberikan. aktifkan izin Heyo melalui pengaturan browser.', notificationsError: 'notifikasi belum berhasil diaktifkan. coba lagi sebentar lagi.',
       online: '● online',
@@ -1911,7 +2016,7 @@ body.keyboard-open .composer { padding-bottom: max(6px, env(safe-area-inset-bott
       next: 'next',
       end: 'end',
       downloadPhoto: 'unduh foto',
-      welcome: 'kamu terhubung dengan seseorang. mulailah dengan sapaan sederhana.',
+      welcome: 'kamu terhubung',
       connectionError: 'koneksi belum berhasil.',
       newMatch: 'kamu terhubung dengan seseorang yang baru.',
       partnerEnded: 'teman ngobrolmu telah mengakhiri percakapan.',
@@ -1972,17 +2077,17 @@ body.keyboard-open .composer { padding-bottom: max(6px, env(safe-area-inset-bott
     },
     en: {
       eyebrow: 'say hey. meet someone.',
-      headline: 'say hey.<br>meet someone new.',
+      headline: 'you are?',
       subtitle: 'a simple conversation can become the beginning of something meaningful. start here, without having to introduce yourself.',
-      genderLabel: 'you are',
+      genderLabel: 'you are?',
       men: 'men',
       women: 'women',
       vibeLabel: 'what are you looking for?',
-      vibeMeet: 'meet someone new',
-      vibeLate: 'late night talks',
-      vibeHeavy: 'when life gets heavy',
-      vibeIntimate: 'something more personal',
-      ageText: 'i am 18 or older and agree to Heyo’s terms of use.',
+      vibeMeet: 'make new friends',
+      vibeLate: 'someone to talk to',
+      vibeHeavy: 'open to anything',
+      vibeIntimate: 'something intimate',
+      ageText: "i'm 18 or older",
       start: 'start a conversation',
       privacy: 'a little space to pause and share your story',
       notificationsEnable: 'enable match notifications', notificationsDisable: 'turn off notifications', notificationsUnsupported: 'this browser does not support push notifications.', notificationsDenied: 'notification permission was not granted. enable Heyo notifications in your browser settings.', notificationsError: 'notifications could not be enabled. please try again.',
@@ -1991,7 +2096,7 @@ body.keyboard-open .composer { padding-bottom: max(6px, env(safe-area-inset-bott
       next: 'next',
       end: 'end',
       downloadPhoto: 'download photo',
-      welcome: 'you are connected with someone. start with a simple hello.',
+      welcome: 'you are connected',
       connectionError: 'connection unsuccessful.',
       newMatch: 'you are connected with someone new.',
       partnerEnded: 'your partner ended the chat.',
@@ -3555,5 +3660,52 @@ body.keyboard-open .composer { padding-bottom: max(6px, env(safe-area-inset-bott
   }, 2300);
 })();
 </script>
+
+<script>
+(()=> {
+ const $=id=>document.getElementById(id);
+ const stepOne=$('stepOne'),stepTwo=$('stepTwo'),stepContinue=$('stepContinue'),age=$('ageCheck'),err=$('stepError');
+ stepContinue?.addEventListener('click',()=>{
+   if(!age?.checked){err?.classList.remove('hidden');return;}
+   err?.classList.add('hidden');stepOne?.classList.add('hidden');stepTwo?.classList.remove('hidden');
+   const hero=document.querySelector('#landing>h1');if(hero)hero.classList.add('hidden');
+   const eyebrow=document.querySelector('#landing>.eyebrow');if(eyebrow)eyebrow.textContent='set the frequency';
+ });
+ $('startBtn')?.addEventListener('click',()=>{ $('heyoMotionOverlay')?.classList.remove('hidden');$('motionSearching')?.classList.remove('hidden');$('motionMatch')?.classList.add('hidden'); },true);
+ const overlay=$('heyoMotionOverlay');
+ $('motionEnter')?.addEventListener('click',()=>overlay?.classList.add('hidden'));
+ const name=$('matchName');
+ if(name&&overlay){
+   let previous=name.textContent.trim();
+   const observer=new MutationObserver(()=>{
+     const value=name.textContent.trim().toLowerCase();
+     if(value===previous)return;previous=value;
+     if(value==='someone new'){
+       overlay.classList.remove('hidden');$('motionSearching')?.classList.add('hidden');$('motionMatch')?.classList.remove('hidden');
+     } else if(value.includes('finding')||value.includes('mencari')){
+       overlay.classList.remove('hidden');$('motionSearching')?.classList.remove('hidden');$('motionMatch')?.classList.add('hidden');
+     }
+   });
+   observer.observe(name,{childList:true,characterData:true,subtree:true});
+ }
+ const palette=[
+  ['#ff5038','#d5f542','#69d9d0'],['#9b7bff','#ff80b5','#d5f542'],['#ff5038','#ffb84d','#ff80b5'],
+  ['#69d9d0','#9b7bff','#d5f542'],['#ff80b5','#69d9d0','#ff5038'],['#d5f542','#ffb84d','#9b7bff']
+ ];let current=0;
+ document.addEventListener('click',e=>{
+   const button=e.target.closest('#themeBtn');if(!button)return;
+   e.preventDefault();e.stopImmediatePropagation();
+   current=(current+1)%palette.length;
+   const root=document.documentElement;
+   root.style.setProperty('--heyo-accent',palette[current][0]);
+   root.style.setProperty('--heyo-second',palette[current][1]);
+   root.style.setProperty('--heyo-third',palette[current][2]);
+   button.style.background=palette[current][0];
+   button.style.color='#141419';
+ },true);
+ const theme=$('themeBtn');if(theme){theme.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18h1.2a2 2 0 0 0 1.5-3.3 1.7 1.7 0 0 1 1.3-2.8H18a3 3 0 0 0 3-3c0-5-4-8.9-9-8.9Z"/><circle cx="7.5" cy="10" r="1"/><circle cx="11" cy="6.8" r="1"/><circle cx="16" cy="8" r="1"/></svg>';theme.setAttribute('aria-label','change palette');}
+})();
+</script>
+
 </body>
 </html>
