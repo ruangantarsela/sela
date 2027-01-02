@@ -8,8 +8,6 @@
 <link rel="apple-touch-icon" href="/icons/temu-app.svg">
 <link rel="manifest" href="/manifest.webmanifest">
 <title>Heyo | Say hey. Meet someone.</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <style>
 :root {
   --bg: #f8f8f6;
@@ -1477,6 +1475,100 @@ body.keyboard-open .composer { padding-bottom: max(6px, env(safe-area-inset-bott
 @media (prefers-reduced-motion: reduce) {
   #brand-splash, button { transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
+
+/* HEYO editorial motion skin. Existing app logic and integrations stay intact. */
+:root{--ink:#141419;--paper:#f5f0e9;--heyo-accent:#ff5038;--heyo-second:#d5f542;--heyo-third:#69d9d0;--bg:var(--ink);--surface:#202027;--text:var(--paper);--muted:#aaa6a0;--line:#ffffff25;--accent:var(--heyo-accent);--soft:#292930;--shadow:0 18px 55px #0007;--control-shadow:0 5px 16px #0004;--control-shadow-hover:0 8px 24px #0006;--primary-shadow:0 7px 0 #0006}
+html,body{background:var(--ink)!important;color:var(--paper)!important;min-height:100%;font-family:Arial, sans-serif!important}
+body{background-image:radial-gradient(ellipse at 10% 20%,color-mix(in srgb,var(--heyo-accent) 13%,transparent),transparent 38%),radial-gradient(ellipse at 88% 58%,color-mix(in srgb,var(--heyo-second) 9%,transparent),transparent 35%),radial-gradient(ellipse at 50% 100%,color-mix(in srgb,var(--heyo-third) 9%,transparent),transparent 40%)!important;background-attachment:fixed!important}
+body:before,body:after{content:"";position:fixed;z-index:0;pointer-events:none;width:280px;height:280px;border-radius:43% 57% 65% 35%;filter:blur(48px);opacity:.12;background:var(--heyo-accent);animation:heyoDrift 15s ease-in-out infinite alternate}
+body:before{left:-110px;top:18vh}body:after{right:-130px;bottom:4vh;background:var(--heyo-second);animation-delay:-7s}
+@keyframes heyoDrift{to{transform:translate(75px,45px) rotate(80deg) scale(1.25);border-radius:65% 35% 42% 58%}}
+#brand-splash{background:var(--ink)!important;z-index:100}
+#brand-splash .brand-splash-mark path{stroke:var(--paper)!important}
+.topbar,main{position:relative;z-index:1}
+.topbar{max-width:900px;margin:0 auto;padding:22px 24px!important}
+.logo{font-size:29px!important;font-weight:1000!important;letter-spacing:-2px!important;color:#fff!important}
+.logo span{color:var(--heyo-accent)!important}
+.top-actions{gap:9px!important}
+.lang-btn{border:1px solid #ffffff38!important;background:#ffffff0b!important;border-radius:14px!important;color:var(--paper)!important;padding:9px 12px!important}
+.lang-btn span{color:#aaa!important}.lang-btn span.active{color:var(--paper)!important;font-weight:900!important}
+.icon-btn{width:42px!important;height:42px!important;border:1px solid #ffffff38!important;border-radius:15px!important;background:#ffffff0b!important;color:var(--paper)!important}
+.palette-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}
+.landing{max-width:560px!important;margin:22px auto 0!important;padding:24px 22px 50px!important;text-align:left!important}
+.landing>.eyebrow{font-size:10px!important;letter-spacing:3px!important;color:#aaa6a0!important;font-weight:800!important}
+.landing>h1{font-size:clamp(58px,12vw,88px)!important;line-height:.88!important;letter-spacing:-.09em!important;font-weight:1000!important;margin:20px 0 30px!important;color:var(--paper)!important}
+.subtitle{display:none!important}
+.heyo-panel{background:transparent!important;border:0!important;border-radius:0!important;padding:0!important;box-shadow:none!important;overflow:visible!important}
+.field-label{color:#aaa6a0!important;font-size:10px!important;letter-spacing:2px!important;text-transform:uppercase!important;font-weight:800!important;margin:0 0 12px!important}
+.choice-row{gap:12px!important;margin-bottom:23px!important}
+.choice{height:130px!important;border:1px solid #ffffff30!important;border-radius:30px 42px 25px 38px!important;background:#f5f0e9!important;color:#141419!important;font-size:clamp(23px,5vw,30px)!important;font-weight:1000!important;letter-spacing:-1.5px!important;-webkit-text-stroke:.65px #080808!important;paint-order:stroke fill!important;text-shadow:0 1px 0 #080808!important;transition:transform .35s cubic-bezier(.2,1.5,.4,1),border-radius .35s,background .3s!important;position:relative;overflow:hidden}
+.choice:before{content:"";position:absolute;width:100px;height:100px;border-radius:50%;right:-20px;top:-25px;background:var(--heyo-accent);opacity:.22}
+.choice:nth-child(2):before{background:var(--heyo-third);left:-20px;right:auto;top:auto;bottom:-30px}
+.choice.active{border:2px solid var(--heyo-accent)!important;background:#f5f0e9!important;transform:scale(.975)!important;border-radius:42px 25px 40px 24px!important}
+.age{display:flex!important;align-items:center!important;gap:12px!important;margin:21px 0 20px!important;color:var(--paper)!important;font-size:17px!important;line-height:1.2!important;font-weight:1000!important;letter-spacing:-.5px!important}
+.age input{appearance:none!important;width:24px!important;height:24px!important;flex:none!important;border:2px solid var(--paper)!important;border-radius:7px!important;background:transparent!important;margin:0!important;display:grid!important;place-items:center!important}
+.age input:checked{background:var(--heyo-accent)!important;border-color:var(--heyo-accent)!important}.age input:checked:after{content:"✓";color:var(--ink);font-weight:1000;font-size:17px}
+.primary{width:100%!important;padding:17px 22px!important;border:0!important;border-radius:18px!important;background:var(--heyo-accent)!important;color:var(--ink)!important;font-size:19px!important;font-weight:1000!important;letter-spacing:-1px!important;text-transform:lowercase!important;box-shadow:0 7px 0 #0006!important;transition:transform .2s,box-shadow .2s!important}
+.primary:active{transform:translateY(5px)!important;box-shadow:0 2px 0 #0006!important}
+#stepTwo .step-eyebrow{margin:0 0 12px!important}
+.frequency-title{font-size:clamp(44px,10vw,68px)!important;line-height:.9!important;letter-spacing:-.085em!important;margin:0 0 24px!important;font-weight:1000!important}
+.vibes{display:grid!important;grid-template-columns:1fr 1fr!important;gap:12px!important;margin:0 0 18px!important}
+.vibe{height:150px!important;position:relative!important;overflow:hidden!important;border:1px solid #ffffff28!important;border-radius:30px 42px 25px 38px!important;background:#ffffff0c!important;color:#fff!important;padding:17px!important;text-align:left!important;display:flex!important;align-items:flex-end!important;font-size:17px!important;line-height:1.03!important;font-weight:1000!important;letter-spacing:-.8px!important;-webkit-text-stroke:.8px #080808!important;paint-order:stroke fill!important;text-shadow:0 1px 0 #080808!important;transition:transform .35s cubic-bezier(.2,1.5,.4,1),background .3s,border-radius .35s!important}
+.vibe:before{content:"";position:absolute;width:90px;height:90px;border-radius:50%;right:-18px;top:-20px;background:var(--heyo-accent);opacity:.85;transition:.5s}
+.vibe:nth-child(2):before{background:var(--heyo-second);border-radius:40% 60% 70% 30%}.vibe:nth-child(3):before{background:var(--heyo-third);width:60px;height:60px;right:12px;top:8px}.vibe:nth-child(4):before{background:#9b7bff;border-radius:60% 40% 35% 65%}
+.vibe:hover{color:#fff!important}.vibe.active{border:1.5px solid var(--heyo-accent)!important;background:#ffffff22!important;color:#fff!important;transform:scale(.975)!important;border-radius:42px 25px 40px 24px!important}
+.vibe.active:before{transform:scale(1.5) rotate(35deg);border-radius:35% 65% 45% 55%}
+.step-error{color:#ff8b7c;font-size:12px;margin:10px 0}
+footer{color:#777!important;font-size:10px!important;letter-spacing:1px!important;margin-top:24px!important}
+.chat-wrap{max-width:760px!important;margin:12px auto 30px!important;padding:0 16px!important}
+.chat-panel{height:min(760px,calc(100dvh - 115px))!important;min-height:480px!important;background:#1d1d24!important;border:1px solid #ffffff27!important;border-radius:25px!important;box-shadow:0 20px 70px #0008!important;overflow:hidden!important}
+.chat-head{height:76px!important;padding:0 18px!important;border-color:#ffffff24!important;background:#19191f!important}
+.match-name{font-size:23px!important;font-weight:1000!important;letter-spacing:-1.4px!important;color:var(--paper)!important;animation:heyoName 3.8s ease-in-out infinite}
+@keyframes heyoName{0%,100%{transform:translateY(0) skewX(0)}40%{transform:translateY(-3px) skewX(-2deg)}70%{transform:translateY(1px) skewX(1deg)}}
+.avatar{background:#292930!important;border:1px solid #ffffff38!important;color:var(--paper)!important}
+.online{color:var(--heyo-third)!important}
+.small-icon,.small-action{height:39px!important;min-width:39px!important;border:1px solid #ffffff38!important;border-radius:14px!important;background:#ffffff0b!important;color:var(--paper)!important;font-weight:900!important;box-shadow:none!important}
+.small-icon svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.small-action{padding:8px 14px!important;border-radius:14px!important;font-size:13px!important}
+#nextBtn{background:var(--heyo-accent)!important;color:var(--ink)!important;border-color:var(--heyo-accent)!important}
+#endBtn{order:-1}
+.messages{padding:23px 18px!important;gap:14px!important}
+.system-pill{background:#ffffff0c!important;border:1px solid #ffffff2a!important;color:#c8c2ba!important;border-radius:99px!important;padding:8px 14px!important}
+.bubble{padding:13px 16px!important;border-radius:18px!important;background:#292930!important;color:var(--paper)!important;font-size:14px!important;line-height:1.45!important;box-shadow:0 8px 25px #0003!important}
+.mine .bubble{background:var(--heyo-accent)!important;color:var(--ink)!important;border-bottom-right-radius:5px!important}
+.theirs .bubble{border-bottom-left-radius:5px!important}
+.timestamp{color:#999!important}
+.composer-wrap{padding:0 14px 14px!important;background:transparent!important}
+.composer{display:flex!important;align-items:center!important;gap:8px!important;border:1px solid #ffffff35!important;background:#ffffff0d!important;border-radius:20px!important;padding:8px!important}
+.attach-btn{width:40px!important;height:40px!important;border-radius:13px!important;background:#ffffff16!important;border:0!important;color:var(--paper)!important;flex:none!important}
+#messageInput{background:transparent!important;color:var(--paper)!important;font-size:14px!important}
+#messageInput::placeholder{color:#aaa6a0!important}
+.send-btn{width:42px!important;height:42px!important;border:0!important;border-radius:14px!important;background:var(--heyo-accent)!important;color:var(--ink)!important}
+.prompt-strip,.vn-preview,.vn-recording-note{background:#ffffff0b!important;border-color:#ffffff28!important;color:var(--paper)!important}
+.modal-backdrop{background:#09090bd9!important;backdrop-filter:blur(12px)!important}
+.modal{background:#24242b!important;color:var(--paper)!important;border:1px solid #ffffff30!important;border-radius:25px!important}
+.modal p{color:#bbb!important}
+.modal button{border-radius:13px!important}
+.small-action:active,.small-icon:active,.attach-btn:active,.send-btn:active{transform:scale(.94)!important}
+.heyo-motion-overlay{position:fixed;inset:0;z-index:90;background:rgba(20,20,25,.97);display:grid;place-items:center;padding:24px;text-align:center;overflow:hidden}
+.heyo-motion-overlay:before,.heyo-motion-overlay:after{content:"";position:absolute;width:260px;height:260px;border-radius:45% 55% 60% 40%;background:var(--heyo-accent);filter:blur(55px);opacity:.2;animation:heyoDrift 9s ease-in-out infinite alternate}
+.heyo-motion-overlay:after{background:var(--heyo-second);right:-100px;bottom:-100px;animation-delay:-4s}
+.motion-copy{position:relative;z-index:1;width:min(100%,520px);display:flex;flex-direction:column;align-items:center}
+.motion-copy .eyebrow{font-size:10px;letter-spacing:3px;color:#aaa6a0;font-weight:900}
+.motion-copy h2{font-size:clamp(54px,12vw,88px);line-height:.87;letter-spacing:-.09em;font-weight:1000;margin:18px 0 30px;animation:motionHeadline .7s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes motionHeadline{from{opacity:0;transform:translateY(25px) skewY(4deg)}to{opacity:1;transform:none}}
+.motion-orbit{width:210px;height:210px;border:1px solid #ffffff38;border-radius:50%;display:grid;place-items:center;position:relative;animation:motionSpin 15s linear infinite}
+.motion-orbit:before,.motion-orbit:after{content:"";position:absolute;inset:18px;border:1px solid #ffffff30;border-radius:50%;transform:rotate(55deg) scaleX(.6)}
+.motion-orbit:after{transform:rotate(-55deg) scaleX(.6)}
+.motion-core{width:85px;height:85px;border-radius:42% 58% 60% 40%;background:var(--heyo-accent);box-shadow:0 0 65px var(--heyo-accent);animation:motionMorph 4s ease-in-out infinite alternate}
+.motion-orbit i,.motion-orbit b{position:absolute;width:7px;height:7px;border-radius:50%;background:var(--heyo-second);box-shadow:0 0 15px var(--heyo-second);animation:motionSpin 4s linear infinite}
+.motion-orbit i{top:8px;left:48%}.motion-orbit b{bottom:15px;right:25%;background:var(--heyo-third)}
+@keyframes motionSpin{to{transform:rotate(360deg)}}@keyframes motionMorph{to{border-radius:60% 40% 35% 65%;transform:scale(1.18) rotate(90deg)}}
+.motion-connection{font-size:23px;font-weight:1000;letter-spacing:-1.3px;margin:-10px 0 32px}
+.motion-enter{border:0;background:var(--heyo-accent);color:var(--ink);border-radius:18px;padding:17px 26px;font-size:23px;font-weight:1000;letter-spacing:-1px;text-transform:lowercase;box-shadow:0 7px 0 #0006}
+@media(max-width:520px){.landing{padding:15px 18px 35px!important;margin-top:10px!important}.landing>h1{font-size:clamp(56px,15vw,75px)!important}.choice{height:115px!important}.vibe{height:138px!important;font-size:15px!important;padding:14px!important}.chat-panel{height:calc(100dvh - 105px)!important;min-height:400px!important}.chat-head{padding:0 11px!important}.chat-actions{gap:5px!important}.small-action{padding:7px 10px!important;min-width:34px!important}.match-name{font-size:20px!important}}
+@media(prefers-reduced-motion:reduce){body:before,body:after,.match-name,.motion-orbit,.motion-core,.motion-copy h2{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
 </style>
 </head>
 <body>
@@ -1491,40 +1583,37 @@ body.keyboard-open .composer { padding-bottom: max(6px, env(safe-area-inset-bott
 </div>
 
 <header class="topbar">
-  <div class="logo" id="homeLogo" role="button" tabindex="0" aria-label="go to home">heyo</div>
+  <div class="logo" id="homeLogo" role="button" tabindex="0" aria-label="go to home">he<span>yo.</span></div>
   <div class="top-actions">
     <button class="lang-btn" id="languageBtn" type="button" aria-label="switch language"><span data-lang-option="id">id</span><span data-lang-option="en">en</span></button>
-    <button class="icon-btn" id="themeBtn" type="button" aria-label="toggle theme">☾</button>
+    <button class="icon-btn palette-btn" id="themeBtn" type="button" aria-label="change palette"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18h1.2a2 2 0 0 0 1.5-3.3 1.7 1.7 0 0 1 1.3-2.8H18a3 3 0 0 0 3-3c0-5-4-8.9-9-8.9Z"/><circle cx="7.5" cy="10" r="1"/><circle cx="11" cy="6.8" r="1"/><circle cx="16" cy="8" r="1"/></svg></button>
   </div>
 </header>
 
 <main>
   <section class="landing view-transition is-visible" id="landing">
-    <div class="eyebrow" data-i18n="eyebrow">say hey. meet someone.</div>
-    <h1 data-i18n="headline">sapa seseorang.<br>mulai sebuah cerita.</h1>
-    <p class="subtitle" data-i18n="subtitle">percakapan sederhana bisa menjadi awal dari sesuatu yang berarti. mulai dari sini, tanpa perlu memperkenalkan siapa dirimu.</p>
-
-    <div class="panel">
-      <label class="field-label" data-i18n="genderLabel">kamu adalah</label>
-      <div class="choice-row">
-        <button class="choice active" data-gender="pria" type="button" data-i18n="men">pria</button>
-        <button class="choice" data-gender="wanita" type="button" data-i18n="women">wanita</button>
+    <div class="eyebrow" data-i18n="eyebrow">first thing first</div>
+    <h1 data-i18n="headline">you are?</h1>
+    <div class="panel heyo-panel">
+      <div id="stepOne">
+        <label class="field-label" data-i18n="genderLabel">you are?</label>
+        <div class="choice-row">
+          <button class="choice active" data-gender="pria" type="button" data-i18n="men">men</button>
+          <button class="choice" data-gender="wanita" type="button" data-i18n="women">women</button>
+        </div>
+        <label class="age"><input type="checkbox" id="ageCheck"><span data-i18n="ageText">i'm 18 or older</span></label>
+        <button class="primary" id="stepContinue" type="button">continue</button>
+        <p class="step-error hidden" id="stepError">please confirm you are 18 or older.</p>
       </div>
-
-      <label class="field-label" data-i18n="vibeLabel">apa yang sedang kamu cari?</label>
-      <div class="vibes">
-        <button class="vibe active" data-vibe="meet" data-i18n="vibeMeet" type="button">kenalan sama orang baru</button>
-        <button class="vibe" data-vibe="late" data-i18n="vibeLate" type="button">obrolan tengah malam</button>
-        <button class="vibe" data-vibe="heavy" data-i18n="vibeHeavy" type="button">saat hidup terasa berat</button>
-        <button class="vibe" data-vibe="intimate" data-i18n="vibeIntimate" type="button">obrolan yang lebih personal</button>
+      <div id="stepTwo" class="hidden">
+        <div class="vibes">
+          <button class="vibe" data-vibe="late" data-i18n="vibeLate" type="button">someone to talk to</button>
+          <button class="vibe" data-vibe="intimate" data-i18n="vibeIntimate" type="button">something intimate</button>
+          <button class="vibe active" data-vibe="meet" data-i18n="vibeMeet" type="button">make new friends</button>
+          <button class="vibe" data-vibe="heavy" data-i18n="vibeHeavy" type="button">open to anything</button>
+        </div>
+        <button class="primary" id="startBtn" type="button" data-i18n="start">continue</button>
       </div>
-
-      <label class="age">
-        <input type="checkbox" id="ageCheck">
-        <span data-i18n="ageText">saya berusia 18 tahun atau lebih dan menyetujui aturan penggunaan Heyo.</span>
-      </label>
-
-      <button class="primary" id="startBtn" type="button" data-i18n="start">mulai percakapan</button>
     </div>
 
     <footer>HEYO © 2026</footer>
@@ -1541,10 +1630,10 @@ body.keyboard-open .composer { padding-bottom: max(6px, env(safe-area-inset-bott
           </div>
         </div>
         <div class="chat-actions">
-          <button class="small-icon" id="reportBtn" type="button" title="report">⚑</button>
-          <button class="small-icon" id="blockBtn" type="button" title="block">⊘</button>
-          <button class="small-action" id="nextBtn" type="button" data-i18n="next">next</button>
+          <button class="small-icon" id="reportBtn" type="button" title="report" aria-label="report"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4m0 1h12l-2.5 4L17 13H5"/></svg></button>
+          <button class="small-icon" id="blockBtn" type="button" title="block" aria-label="block"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m5.6 5.6 12.8 12.8"/></svg></button>
           <button class="small-action" id="endBtn" type="button" data-i18n="end">end</button>
+          <button class="small-action" id="nextBtn" type="button" data-i18n="next">next</button>
         </div>
       </div>
 
@@ -1568,6 +1657,18 @@ body.keyboard-open .composer { padding-bottom: max(6px, env(safe-area-inset-bott
     </div>
   </section>
 </main>
+
+<div class="heyo-motion-overlay hidden" id="heyoMotionOverlay" aria-live="polite">
+  <div class="motion-copy" id="motionSearching">
+    <h2>finding your<br>people.</h2>
+    <div class="motion-orbit"><span class="motion-core"></span><i></i><b></b></div>
+  </div>
+  <div class="motion-copy hidden" id="motionMatch">
+    <div class="eyebrow">it's a match</div><h2>it's a<br>match.</h2>
+    <div class="motion-connection">a new connection</div>
+    <button class="motion-enter" id="motionEnter" type="button">enter room</button>
+  </div>
+</div>
 
 <input class="hidden" type="file" id="photoInput" accept="image/*" multiple>
 <input class="hidden" type="file" id="videoInput" accept="video/*" multiple>
@@ -1891,19 +1992,19 @@ body.keyboard-open .composer { padding-bottom: max(6px, env(safe-area-inset-bott
 
   const translations = {
     id: {
-      eyebrow: 'say hey. meet someone.',
-      headline: 'sapa seseorang.<br>mulai sebuah cerita.',
+      eyebrow: 'first thing first',
+      headline: 'you are?',
       subtitle: 'percakapan sederhana bisa menjadi awal dari sesuatu yang berarti. mulai dari sini, tanpa perlu memperkenalkan siapa dirimu.',
       genderLabel: 'kamu adalah',
       men: 'pria',
       women: 'wanita',
-      vibeLabel: 'apa yang sedang kamu cari?',
-      vibeMeet: 'kenalan sama orang baru',
-      vibeLate: 'obrolan tengah malam',
-      vibeHeavy: 'saat hidup terasa berat',
-      vibeIntimate: 'obrolan yang lebih personal',
-      ageText: 'saya berusia 18 tahun atau lebih dan menyetujui aturan penggunaan Heyo.',
-      start: 'mulai percakapan',
+      vibeLabel: 'pilih percakapan',
+      vibeMeet: 'make new friends',
+      vibeLate: 'someone to talk to',
+      vibeHeavy: 'open to anything',
+      vibeIntimate: 'something intimate',
+      ageText: "i'm 18 or older",
+      start: 'continue',
       privacy: 'tanpa ekspektasi, cukup percakapan yang nyata',
       notificationsEnable: 'aktifkan notifikasi saat mencari', notificationsDisable: 'nonaktifkan notifikasi', notificationsUnsupported: 'browser ini belum mendukung notifikasi push.', notificationsDenied: 'izin notifikasi belum diberikan. aktifkan izin Heyo melalui pengaturan browser.', notificationsError: 'notifikasi belum berhasil diaktifkan. coba lagi sebentar lagi.',
       online: '● online',
@@ -1911,7 +2012,7 @@ body.keyboard-open .composer { padding-bottom: max(6px, env(safe-area-inset-bott
       next: 'next',
       end: 'end',
       downloadPhoto: 'unduh foto',
-      welcome: 'kamu terhubung dengan seseorang. mulailah dengan sapaan sederhana.',
+      welcome: 'kamu terhubung',
       connectionError: 'koneksi belum berhasil.',
       newMatch: 'kamu terhubung dengan seseorang yang baru.',
       partnerEnded: 'teman ngobrolmu telah mengakhiri percakapan.',
@@ -1971,18 +2072,18 @@ body.keyboard-open .composer { padding-bottom: max(6px, env(safe-area-inset-bott
       memoryLine: n => n > 0 ? `kamu sudah menemani ${n} percakapan di Heyo.` : 'belum ada percakapan yang tercatat di perangkat ini.'
     },
     en: {
-      eyebrow: 'say hey. meet someone.',
-      headline: 'say hey.<br>meet someone new.',
+      eyebrow: 'first thing first',
+      headline: 'you are?',
       subtitle: 'a simple conversation can become the beginning of something meaningful. start here, without having to introduce yourself.',
-      genderLabel: 'you are',
+      genderLabel: 'you are?',
       men: 'men',
       women: 'women',
-      vibeLabel: 'what are you looking for?',
-      vibeMeet: 'meet someone new',
-      vibeLate: 'late night talks',
-      vibeHeavy: 'when life gets heavy',
-      vibeIntimate: 'something more personal',
-      ageText: 'i am 18 or older and agree to Heyo’s terms of use.',
+      vibeLabel: 'choose a conversation',
+      vibeMeet: 'make new friends',
+      vibeLate: 'someone to talk to',
+      vibeHeavy: 'open to anything',
+      vibeIntimate: 'something intimate',
+      ageText: "i'm 18 or older",
       start: 'start a conversation',
       privacy: 'a little space to pause and share your story',
       notificationsEnable: 'enable match notifications', notificationsDisable: 'turn off notifications', notificationsUnsupported: 'this browser does not support push notifications.', notificationsDenied: 'notification permission was not granted. enable Heyo notifications in your browser settings.', notificationsError: 'notifications could not be enabled. please try again.',
@@ -1991,7 +2092,7 @@ body.keyboard-open .composer { padding-bottom: max(6px, env(safe-area-inset-bott
       next: 'next',
       end: 'end',
       downloadPhoto: 'download photo',
-      welcome: 'you are connected with someone. start with a simple hello.',
+      welcome: 'you are connected',
       connectionError: 'connection unsuccessful.',
       newMatch: 'you are connected with someone new.',
       partnerEnded: 'your partner ended the chat.',
@@ -3555,5 +3656,323 @@ body.keyboard-open .composer { padding-bottom: max(6px, env(safe-area-inset-bott
   }, 2300);
 })();
 </script>
+
+<script>
+(()=> {
+ const $=id=>document.getElementById(id);
+ const stepOne=$('stepOne'),stepTwo=$('stepTwo'),stepContinue=$('stepContinue'),age=$('ageCheck'),err=$('stepError');
+ stepContinue?.addEventListener('click',()=>{
+   if(!age?.checked){err?.classList.remove('hidden');return;}
+   err?.classList.add('hidden');stepOne?.classList.add('hidden');stepTwo?.classList.remove('hidden');
+   const hero=document.querySelector('#landing>h1');if(hero)hero.classList.add('hidden');
+   const eyebrow=document.querySelector('#landing>.eyebrow');if(eyebrow)eyebrow.textContent='set the frequency';
+ });
+ $('startBtn')?.addEventListener('click',()=>{ $('heyoMotionOverlay')?.classList.remove('hidden');$('motionSearching')?.classList.remove('hidden');$('motionMatch')?.classList.add('hidden'); },true);
+ const overlay=$('heyoMotionOverlay');
+ $('motionEnter')?.addEventListener('click',()=>overlay?.classList.add('hidden'));
+ const name=$('matchName');
+ if(name&&overlay){
+   let previous='';
+   const observer=new MutationObserver(()=>{
+     const value=name.textContent.trim().toLowerCase();
+     if(value===previous)return;previous=value;
+     if(value==='someone new'){
+       overlay.classList.remove('hidden');$('motionSearching')?.classList.add('hidden');$('motionMatch')?.classList.remove('hidden');
+     } else if(value.includes('finding')||value.includes('mencari')){
+       overlay.classList.remove('hidden');$('motionSearching')?.classList.remove('hidden');$('motionMatch')?.classList.add('hidden');
+     }
+   });
+   observer.observe(name,{childList:true,characterData:true,subtree:true});
+ }
+ const palette=[
+  ['#ff5038','#d5f542','#69d9d0'],['#9b7bff','#ff80b5','#d5f542'],['#ff5038','#ffb84d','#ff80b5'],
+  ['#69d9d0','#9b7bff','#d5f542'],['#ff80b5','#69d9d0','#ff5038'],['#d5f542','#ffb84d','#9b7bff']
+ ];let current=0;
+ document.addEventListener('click',e=>{
+   const button=e.target.closest('#themeBtn');if(!button)return;
+   e.preventDefault();e.stopImmediatePropagation();
+   current=(current+1)%palette.length;
+   const root=document.documentElement;
+   root.style.setProperty('--heyo-accent',palette[current][0]);
+   root.style.setProperty('--heyo-second',palette[current][1]);
+   root.style.setProperty('--heyo-third',palette[current][2]);
+   document.querySelector('meta[name="theme-color"]')?.setAttribute('content',palette[current][0]);
+   button.style.background=palette[current][0];
+   button.style.color='#141419';
+ },true);
+ const theme=$('themeBtn');if(theme){theme.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18h1.2a2 2 0 0 0 1.5-3.3 1.7 1.7 0 0 1 1.3-2.8H18a3 3 0 0 0 3-3c0-5-4-8.9-9-8.9Z"/><circle cx="7.5" cy="10" r="1"/><circle cx="11" cy="6.8" r="1"/><circle cx="16" cy="8" r="1"/></svg>';theme.setAttribute('aria-label','change palette');}
+})();
+</script>
+
+
+<style id="heyo-editorial-motion-v2">
+/* HEYO / editorial motion pass */
+:root{--motion-ease:cubic-bezier(.2,1.35,.35,1);--motion-slow:cubic-bezier(.16,1,.3,1)}
+#landing{isolation:isolate}
+#landing:before{content:"";position:absolute;z-index:-1;pointer-events:none;width:74vw;height:74vw;max-width:520px;max-height:520px;right:-35vw;top:4%;border:1px solid color-mix(in srgb,var(--heyo-accent) 36%,transparent);border-radius:46% 54% 62% 38%;animation:heyoBlob 13s ease-in-out infinite alternate}
+#landing:after{content:"";position:absolute;z-index:-1;pointer-events:none;width:40vw;height:40vw;max-width:250px;max-height:250px;left:-25vw;bottom:5%;background:var(--heyo-second);opacity:.1;filter:blur(55px);border-radius:50%;animation:heyoFloat 9s ease-in-out infinite}
+@keyframes heyoBlob{0%{transform:rotate(0) scale(.92);border-radius:46% 54% 62% 38%}100%{transform:rotate(38deg) scale(1.12);border-radius:61% 39% 42% 58%}}
+@keyframes heyoFloat{0%,100%{transform:translate3d(0,0,0) scale(.85)}50%{transform:translate3d(24px,-30px,0) scale(1.18)}}
+.frequency-title{position:relative!important;isolation:isolate;animation:heyoHeadlineIn .9s var(--motion-slow) both!important;text-wrap:balance}
+.frequency-title:after{content:"SOMEWHERE\A TO CONNECT";white-space:pre;position:absolute;z-index:-1;right:-5px;top:5px;color:transparent;-webkit-text-stroke:1px color-mix(in srgb,var(--heyo-accent) 42%,transparent);font-size:.24em;line-height:1.05;letter-spacing:.02em;transform:rotate(7deg);animation:heyoOutlineDrift 7s ease-in-out infinite}
+@keyframes heyoHeadlineIn{0%{opacity:0;transform:translateY(28px) rotate(2deg);filter:blur(10px)}65%{opacity:1;transform:translateY(-5px) rotate(-1deg);filter:blur(0)}100%{transform:none}}
+@keyframes heyoOutlineDrift{0%,100%{transform:translateY(0) rotate(7deg)}50%{transform:translateY(-8px) rotate(3deg)}}
+.vibes{perspective:900px!important}
+.vibe{isolation:isolate!important;transform-style:preserve-3d!important;min-height:150px!important;height:clamp(148px,39vw,184px)!important;border-radius:34px 48px 28px 42px!important;transition:transform .65s var(--motion-ease),border-radius .75s var(--motion-ease),background .4s,border-color .4s,box-shadow .5s!important;animation:heyoCardEnter .8s var(--motion-slow) both}
+.vibe:nth-child(2){animation-delay:.08s}.vibe:nth-child(3){animation-delay:.16s}.vibe:nth-child(4){animation-delay:.24s}
+@keyframes heyoCardEnter{from{opacity:0;transform:translateY(34px) rotateX(12deg) scale(.94)}to{opacity:1;transform:none}}
+.vibe:before{z-index:-2!important;filter:saturate(1.15);transform-origin:center;animation:heyoShape 8s ease-in-out infinite alternate!important}
+.vibe:nth-child(2):before{animation-delay:-2s!important}.vibe:nth-child(3):before{animation-delay:-4s!important}.vibe:nth-child(4):before{animation-delay:-6s!important}
+@keyframes heyoShape{0%{transform:rotate(-18deg) scale(.84);border-radius:60% 40% 36% 64%}100%{transform:rotate(32deg) scale(1.22);border-radius:34% 66% 58% 42%}}
+.vibe:after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(145deg,transparent 35%,#0005);opacity:.55;pointer-events:none}
+.vibe .vibe-art{position:absolute;inset:0 0 34px;display:grid;place-items:center;pointer-events:none;transform:translateZ(22px);overflow:hidden}
+.vibe-art svg{width:100%;height:100%;overflow:visible}
+.vibe-art .figure{fill:#f7f1e8;stroke:#111;stroke-width:1.6;stroke-linejoin:round}
+.vibe-art .detail{fill:none;stroke:#f7f1e8;stroke-width:2.2;stroke-linecap:round;stroke-dasharray:3 5}
+.vibe-art .orbit{fill:none;stroke:#fff;stroke-width:1.4;opacity:.72;stroke-dasharray:3 6;transform-origin:center;animation:heyoOrbit 13s linear infinite}
+.vibe-art .spark{fill:var(--heyo-third);transform-origin:center;animation:heyoSpark 2.6s ease-in-out infinite alternate}
+@keyframes heyoOrbit{to{transform:rotate(360deg)}}@keyframes heyoSpark{to{transform:scale(.55) rotate(35deg);opacity:.4}}
+.vibe .vibe-title{position:relative;z-index:2;display:block;max-width:92%;font-size:clamp(15px,4.2vw,19px);line-height:.98;letter-spacing:-.055em;transform:translateZ(32px);transition:transform .5s var(--motion-ease)}
+.vibe .vibe-index{position:absolute;z-index:2;right:14px;top:12px;font-size:10px;font-weight:900;letter-spacing:.12em;opacity:.7}
+.vibe.active{border-color:var(--heyo-accent)!important;border-radius:48px 22px 46px 24px!important;background:color-mix(in srgb,var(--heyo-accent) 12%,#ffffff0c)!important;box-shadow:0 0 0 1px var(--heyo-accent),0 18px 40px #0004!important;transform:translateY(-5px) rotate(-1.2deg) scale(1.015)!important}
+.vibe.active:before{transform:scale(1.35) rotate(28deg)!important;border-radius:42% 58% 68% 32%!important}
+.vibe.active .vibe-title{transform:translate3d(0,-3px,38px) scale(1.035)}
+.vibe:active{transform:scale(.94) rotate(1deg)!important;border-radius:24px 50px 22px 48px!important}
+.vibe-explainer{position:relative;display:flex;align-items:center;gap:12px;min-height:66px;margin:-2px 0 17px;padding:12px 15px;border:1px solid #ffffff20;border-radius:20px 28px 18px 26px;background:#ffffff08;overflow:hidden;animation:heyoInfoIn .45s var(--motion-ease) both}
+.vibe-explainer:before{content:"";width:7px;align-self:stretch;flex:0 0 7px;border-radius:9px;background:var(--heyo-accent);transition:background .3s}
+.vibe-explainer strong{display:block;font-size:12px;letter-spacing:.11em;text-transform:uppercase;margin-bottom:3px}
+.vibe-explainer span{display:block;font-size:12px;line-height:1.35;opacity:.72}
+.vibe-explainer .vibe-counter{margin-left:auto;font-size:10px;letter-spacing:.12em;opacity:.5;white-space:nowrap}
+@keyframes heyoInfoIn{from{opacity:0;transform:translateY(9px) scale(.97);border-radius:35px 12px 35px 12px}to{opacity:1;transform:none}}
+.primary,.small-action,.small-icon,.motion-enter,.choice,.lang-btn,.icon-btn{transition:transform .55s var(--motion-ease),box-shadow .4s var(--motion-ease),border-radius .55s var(--motion-ease),background .3s!important;transform-origin:center}
+.primary:hover,.motion-enter:hover{transform:translateY(-3px) scale(1.015)!important;box-shadow:0 11px 0 #0006,0 16px 30px #0003!important}
+.primary:active,.motion-enter:active{transform:translateY(4px) scale(.965)!important;box-shadow:0 2px 0 #0006!important;border-radius:26px 12px 24px 12px!important}
+.choice:active,.small-icon:active,.small-action:active,.icon-btn:active{transform:scale(.88) rotate(-4deg)!important}
+#stepContinue{animation:heyoButtonBreathe 3.8s ease-in-out infinite}
+@keyframes heyoButtonBreathe{0%,100%{box-shadow:0 7px 0 #0006,0 0 0 0 color-mix(in srgb,var(--heyo-accent) 0%,transparent)}50%{box-shadow:0 7px 0 #0006,0 0 0 7px color-mix(in srgb,var(--heyo-accent) 12%,transparent)}}
+.chat-panel{animation:heyoPanelEnter .75s var(--motion-ease) both}
+@keyframes heyoPanelEnter{0%{opacity:0;transform:translateY(25px) scale(.96);border-radius:42px 14px 42px 14px}100%{opacity:1;transform:none}}
+.message,.bubble,.system-divider{animation:heyoMessageIn .42s var(--motion-ease) both}
+@keyframes heyoMessageIn{from{opacity:0;transform:translateY(12px) scale(.94);border-radius:24px 24px 24px 5px}to{opacity:1;transform:none}}
+.heyo-tap-pop{animation:heyoTapPop .52s var(--motion-ease)}
+@keyframes heyoTapPop{0%{transform:scale(1)}35%{transform:scale(.9) rotate(-2deg)}72%{transform:scale(1.08) rotate(1deg)}100%{transform:scale(1)}}
+.heyo-motion-overlay:not(.hidden){animation:heyoOverlayIn .6s var(--motion-ease) both}
+.motion-copy h2{animation:heyoTypeRise .9s var(--motion-slow) both}
+@keyframes heyoOverlayIn{from{opacity:0;backdrop-filter:blur(0)}to{opacity:1;backdrop-filter:blur(16px)}}
+@keyframes heyoTypeRise{0%{opacity:0;transform:translateY(40px) skewY(5deg);letter-spacing:-.12em;filter:blur(8px)}65%{opacity:1;transform:translateY(-5px) skewY(-1deg);filter:blur(0)}100%{transform:none}}
+@media(max-width:390px){.vibe{height:146px!important;padding:13px!important}.vibe .vibe-title{font-size:15px}.vibe-explainer{min-height:62px;padding:10px 12px}}
+@media(prefers-reduced-motion:reduce){#landing:before,#landing:after,.frequency-title:after,.vibe,.vibe:before,.vibe-art .orbit,.vibe-art .spark,.primary,.chat-panel,.message,.bubble,.system-divider,.heyo-motion-overlay,.motion-copy h2{animation:none!important;transition:none!important}}
+</style>
+
+
+
+
+<style id="heyo-lightweight-mode">
+:root{--heyo-accent:#9b7bff;--heyo-second:#ff80b5;--heyo-third:#d5f542;--heyo-paper:#f5f0e9;--heyo-ink:#141419}
+html,body{font-family:Arial,Helvetica,sans-serif!important}
+main{width:min(100%,960px)!important;max-width:960px!important;padding:16px 5% 28px!important;margin:0 auto!important}
+.topbar{width:min(100%,960px)!important;max-width:960px!important;margin:0 auto!important;padding:0 5%!important;height:62px!important;display:flex!important;align-items:center!important;justify-content:space-between!important}
+.logo{font-size:31px!important;font-weight:900!important;letter-spacing:-2.5px!important}
+.top-actions{display:flex!important;align-items:center!important;gap:8px!important}
+.lang-btn{height:34px!important;min-width:76px!important;padding:3px!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:2px!important;border:1px solid var(--line)!important;border-radius:12px!important;background:var(--surface)!important;box-shadow:none!important}
+.lang-btn span{min-width:31px!important;padding:6px 8px!important;border-radius:8px!important;font-size:11px!important;font-weight:900!important;line-height:1!important;color:var(--muted)!important}
+.lang-btn span.active{background:var(--heyo-accent)!important;color:var(--heyo-ink)!important}
+#themeBtn{width:36px!important;height:34px!important;min-width:36px!important;padding:7px!important;display:grid!important;place-items:center!important;border:1px solid var(--line)!important;border-radius:12px!important;background:var(--surface)!important;box-shadow:none!important}
+#themeBtn svg{width:17px!important;height:17px!important;fill:none!important;stroke:currentColor!important;stroke-width:1.7!important}
+#landing{position:relative!important;isolation:isolate!important;overflow:hidden!important;width:100%!important;max-width:none!important;min-height:0!important;margin:0 auto!important;padding:26px clamp(15px,4vw,32px) 18px!important;border-radius:21px!important;background:var(--heyo-accent)!important;color:var(--heyo-ink)!important;text-align:center!important;display:flex!important;flex-direction:column!important;justify-content:center!important;box-shadow:none!important;transition:background-color .16s ease!important}
+#landing:before{content:""!important;position:absolute!important;inset:0!important;z-index:-2!important;pointer-events:none!important;background:repeating-linear-gradient(0deg,transparent 0 31px,#14141910 32px 33px),repeating-linear-gradient(90deg,transparent 0 31px,#14141910 32px 33px)!important}
+#landing:after{content:""!important;position:absolute!important;z-index:-1!important;pointer-events:none!important;width:clamp(140px,25vw,210px)!important;height:clamp(140px,25vw,210px)!important;right:-48px!important;top:10%!important;background:var(--heyo-second)!important;opacity:.8!important;border-radius:40% 60% 54% 46% / 45% 40% 60% 55%!important;transform:rotate(-12deg)!important;animation:none!important}
+#landing>.eyebrow,#landing>h1,.heyo-panel,#landing>footer{position:relative!important;z-index:1!important}
+#landing>.eyebrow,.step-eyebrow{color:#24212d!important;font-size:10px!important;letter-spacing:1.7px!important;font-weight:900!important}
+#landing>h1{font-family:Arial,Helvetica,sans-serif!important;color:var(--heyo-ink)!important;font-size:clamp(52px,11vw,88px)!important;line-height:.88!important;letter-spacing:-.085em!important;font-weight:900!important;margin:12px auto 16px!important;max-width:9ch!important}
+.heyo-panel{width:min(100%,520px)!important;margin:0 auto!important;padding:0!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;text-align:left!important}
+.field-label{display:block!important;margin:0 0 8px!important;color:#282431!important;font-size:10px!important;letter-spacing:1.3px!important;font-weight:900!important}
+.choice-row{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important;margin-bottom:13px!important}
+.choice{position:relative!important;overflow:hidden!important;height:88px!important;min-width:0!important;padding:10px!important;border:1.5px solid var(--heyo-ink)!important;border-radius:16px!important;background:var(--heyo-paper)!important;color:var(--heyo-ink)!important;text-align:left!important;display:flex!important;align-items:flex-end!important;font-size:clamp(21px,5vw,28px)!important;font-weight:900!important;letter-spacing:-.07em!important;box-shadow:none!important;transition:background-color .14s ease,transform .14s ease!important}
+.choice:before{content:""!important;position:absolute!important;z-index:0!important;width:70px!important;height:70px!important;right:-15px!important;top:-12px!important;border-radius:44% 56% 52% 48%!important;background:var(--heyo-accent)!important;opacity:.9!important;animation:none!important}
+.choice:nth-child(2):before{background:var(--heyo-third)!important}
+.choice .gender-art{position:absolute!important;inset:4px 1px 10px 25%!important;display:grid!important;place-items:center!important;pointer-events:none!important}
+.choice .gender-art svg{width:100%!important;height:100%!important;max-height:72px!important}
+.choice .gender-art .silhouette{fill:var(--heyo-ink)!important;stroke:var(--heyo-ink)!important}
+.choice .gender-art .cutout{stroke:var(--heyo-paper)!important}
+.choice .gender-label{position:relative!important;z-index:1!important;color:var(--heyo-ink)!important;font-size:clamp(21px,5vw,28px)!important;font-weight:900!important;letter-spacing:-.07em!important}
+.choice.active{background:#fffaf3!important;box-shadow:2px 2px 0 var(--heyo-ink)!important}
+.vibes{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;margin:8px 0 13px!important}
+.vibe{position:relative!important;overflow:hidden!important;min-height:68px!important;padding:13px!important;border:1.5px solid var(--heyo-ink)!important;border-radius:14px!important;background:var(--heyo-paper)!important;color:var(--heyo-ink)!important;text-align:left!important;font-size:13px!important;line-height:1.15!important;font-weight:900!important;box-shadow:none!important;transition:background-color .14s ease,transform .14s ease!important}.vibe:after{content:""!important;position:absolute!important;width:38px!important;height:38px!important;right:-10px!important;top:-11px!important;border-radius:45% 55% 48% 52%!important;background:var(--heyo-accent)!important;opacity:.72!important;pointer-events:none!important}
+.vibe.active{background:var(--heyo-third)!important;color:var(--heyo-ink)!important;border-color:var(--heyo-ink)!important;box-shadow:2px 2px 0 var(--heyo-ink)!important;transform:none!important}.vibe.active:after{background:var(--heyo-second)!important}
+
+
+
+
+
+
+.vibe-explainer{display:none!important}
+.age{display:flex!important;align-items:center!important;gap:8px!important;margin:8px 0 13px!important;color:var(--heyo-ink)!important;font-size:12px!important;font-weight:700!important}
+.age input{accent-color:var(--heyo-ink)!important}
+.primary{width:auto!important;min-width:140px!important;padding:12px 20px!important;border:1.5px solid var(--heyo-ink)!important;border-radius:13px!important;background:var(--heyo-ink)!important;color:var(--heyo-paper)!important;font-weight:900!important;font-size:12px!important;box-shadow:none!important;transition:transform .14s ease,opacity .14s ease!important}
+.primary:active{transform:scale(.97)!important}
+#landing>footer{margin:14px 0 0!important;padding:9px 0 0!important;border-top:1px solid #14141945!important;color:#24212d!important;font-size:9px!important;font-weight:800!important;letter-spacing:1.2px!important;text-align:left!important}
+#chat.chat-wrap{width:100%!important;max-width:760px!important;margin:10px auto 0!important;padding:0!important}
+.chat-panel{width:100%!important;height:min(690px,calc(100dvh - 95px))!important;min-height:420px!important;display:flex!important;flex-direction:column!important;overflow:hidden!important;border:1px solid var(--line)!important;border-radius:18px!important;background:var(--surface)!important;box-shadow:none!important}
+.chat-head{min-height:60px!important;height:60px!important;flex:0 0 60px!important;padding:0 14px!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;border-bottom:1px solid var(--line)!important}
+.match-info{min-width:0!important;display:flex!important;align-items:center!important;gap:9px!important}
+.match-name{font-size:13px!important;font-weight:800!important;line-height:1.2!important}
+.online{font-size:10px!important;line-height:1.3!important}
+.chat-actions{display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:5px!important;flex-shrink:0!important}
+.small-icon{width:30px!important;height:30px!important;border-radius:10px!important;box-shadow:none!important}
+.small-action{min-height:30px!important;padding:6px 10px!important;border-radius:10px!important;box-shadow:none!important;font-size:10px!important}
+.messages{flex:1 1 auto!important;min-height:0!important;width:100%!important;padding:18px clamp(12px,3vw,24px)!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:10px!important;overflow-y:auto!important}
+.message{max-width:min(78%,520px)!important;margin:0!important}
+.message.incoming{align-self:flex-start!important}
+.message.outgoing{align-self:flex-end!important}
+.composer-wrap{width:100%!important;flex:0 0 auto!important;padding:10px clamp(10px,2vw,16px) max(10px,env(safe-area-inset-bottom))!important;border-top:1px solid var(--line)!important;background:var(--surface)!important}
+.prompt-strip{width:100%!important;max-width:100%!important;margin:0 0 8px!important;display:flex!important;align-items:center!important;gap:7px!important}
+.prompt-card-btn{flex:1 1 auto!important;min-width:0!important;border-radius:11px!important;box-shadow:none!important;text-align:left!important}
+.prompt-shuffle{flex:0 0 34px!important;width:34px!important;height:34px!important;border-radius:10px!important;box-shadow:none!important}
+.vn-recording-note,.vn-preview{width:100%!important;margin-bottom:8px!important}
+.composer{width:100%!important;min-height:48px!important;display:flex!important;align-items:flex-end!important;gap:7px!important;padding:5px!important;border:1px solid var(--line)!important;border-radius:14px!important;background:var(--bg)!important;box-shadow:none!important}
+.composer textarea{flex:1 1 auto!important;min-width:0!important;max-height:110px!important;resize:none!important;padding:10px 7px!important;line-height:1.4!important}
+.attach-btn,.send-btn{flex:0 0 36px!important;width:36px!important;height:36px!important;border-radius:10px!important;box-shadow:none!important}
+.chat-panel,.chat-head,.messages,.composer-wrap,.composer{box-sizing:border-box!important}
+.heyo-motion-overlay{background:var(--heyo-accent)!important;color:var(--heyo-ink)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.heyo-motion-overlay:before{content:""!important;position:absolute!important;inset:0!important;z-index:-2!important;background:repeating-linear-gradient(0deg,transparent 0 31px,#14141910 32px 33px),repeating-linear-gradient(90deg,transparent 0 31px,#14141910 32px 33px)!important;filter:none!important;animation:none!important}
+.heyo-motion-overlay:after{filter:none!important;animation:none!important}
+.motion-copy h2{color:var(--heyo-ink)!important;font-family:Arial,Helvetica,sans-serif!important;font-weight:900!important;font-size:clamp(50px,11vw,86px)!important;letter-spacing:-.085em!important;line-height:.88!important;filter:none!important}
+.motion-core{background:var(--heyo-ink)!important;box-shadow:none!important}
+.motion-enter{background:var(--heyo-ink)!important;color:var(--heyo-paper)!important;border:1.5px solid var(--heyo-ink)!important;border-radius:13px!important;box-shadow:none!important;font-weight:900!important}
+.heyo-letter,.heyo-stage-wipe{display:none!important}
+*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;filter:none!important;text-shadow:none!important}
+button{transition:transform .14s ease,background-color .14s ease,border-color .14s ease,color .14s ease!important}
+@media(max-width:520px){
+ main{padding:12px 4% 20px!important}
+ #landing{padding:22px 12px 15px!important;border-radius:18px!important}
+ #landing>h1{font-size:clamp(50px,13.5vw,70px)!important}
+ .choice{height:82px!important;padding:8px!important}
+ .choice .gender-art{inset:4px 1px 10px 22%!important}
+ .vibe{min-height:64px!important;padding:10px!important}
+ .vibe-art{width:65px!important;height:49px!important}
+ .vibe-title{font-size:10px!important;margin-top:33px!important}
+ #chat.chat-wrap{margin:8px auto 0!important}
+ .chat-panel{height:calc(100dvh - 88px)!important;min-height:360px!important;border-radius:15px!important}
+ .chat-head{padding:0 8px!important;gap:5px!important}
+ .match-info{gap:6px!important}
+ .avatar{width:32px!important;height:32px!important}
+ .chat-actions{gap:3px!important}
+ .small-icon{width:27px!important;height:27px!important}
+ .small-action{padding:6px 7px!important;font-size:9px!important}
+ .messages{padding:14px 10px!important}
+ .message{max-width:88%!important}
+ .composer-wrap{padding:8px 8px max(8px,env(safe-area-inset-bottom))!important}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important}}
+</style>
+<script id="heyo-single-appearance-switch">
+(()=>{
+ const button=document.getElementById('themeBtn');
+ if(!button)return;
+ const colors=['#9b7bff','#ff5038','#d5f542','#ffb84d','#ff80b5','#69d9d0'];
+ let colorIndex=0;
+ const apply=()=>{
+  const color=colors[colorIndex];
+  document.documentElement.style.setProperty('--heyo-accent',color);
+  document.documentElement.style.setProperty('--heyo-second',colors[(colorIndex+4)%colors.length]);
+  document.documentElement.style.setProperty('--heyo-third',colors[(colorIndex+1)%colors.length]);
+  const landing=document.getElementById('landing');
+  if(landing)landing.style.backgroundColor=color;
+  const meta=document.querySelector('meta[name="theme-color"]');
+  if(meta)meta.setAttribute('content',document.body.classList.contains('dark')?'#141419':color);
+ };
+ button.addEventListener('click',event=>{
+  event.stopImmediatePropagation();
+  document.body.classList.toggle('dark');
+  colorIndex=(colorIndex+1)%colors.length;
+  button.setAttribute('aria-label',document.body.classList.contains('dark')?'switch to light appearance and next color':'switch to dark appearance and next color');
+  apply();
+ },true);
+ button.setAttribute('aria-label','switch appearance and accent color');
+ apply();
+})();
+</script>
+
+
+<!-- heyo editorial motion: lightweight, finite interaction effects -->
+<style id="heyo-editorial-motion">
+#landing>h1,.motion-copy h2{font-weight:900!important;letter-spacing:-.085em!important;text-transform:lowercase!important}
+#landing.is-visible>h1,.motion-copy:not(.hidden) h2{animation:heyo-type-in .48s cubic-bezier(.22,1.3,.36,1) both!important}
+#landing .eyebrow{animation:heyo-caption-in .35s ease-out both!important}
+#landing .choice,#landing .vibe,#landing .primary,.motion-enter,.chat-actions button,.composer button{transition:transform .22s cubic-bezier(.2,1.55,.4,1),background-color .18s ease,border-color .18s ease!important}
+#landing .choice:active,#landing .vibe:active,#landing .primary:active,.motion-enter:active,.chat-actions button:active,.composer button:active{transform:scale(.93)!important}
+#landing .choice.active,#landing .vibe.active{animation:heyo-spring .32s cubic-bezier(.2,1.5,.4,1) both!important}
+.heyo-motion-overlay:not(.hidden) .motion-orbit{animation:heyo-liquid 3s ease-in-out infinite alternate!important}
+.heyo-motion-overlay:not(.hidden) .motion-core{animation:heyo-core 1.8s ease-in-out infinite alternate!important}
+.heyo-motion-overlay .heyo-fx{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.heyo-fx i{position:absolute;left:50%;top:50%;width:7px;height:7px;border-radius:50%;background:var(--heyo-ink);opacity:0}
+#motionMatch:not(.hidden)~.heyo-fx i{animation:heyo-particle .7s ease-out both!important}
+.heyo-motion-overlay.heyo-match-burst .heyo-fx i{animation:heyo-particle .7s ease-out both!important}
+@keyframes heyo-type-in{from{opacity:0;transform:translateY(18px) skewY(3deg) scale(.97)}to{opacity:1;transform:none}}
+@keyframes heyo-caption-in{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+@keyframes heyo-spring{0%{transform:scale(.96)}65%{transform:scale(1.025)}100%{transform:scale(1)}}
+@keyframes heyo-liquid{0%{border-radius:48% 52% 60% 40% / 45% 60% 40% 55%;transform:rotate(-5deg) scale(.97) skewX(-3deg)}100%{border-radius:60% 40% 43% 57% / 58% 40% 60% 42%;transform:rotate(7deg) scale(1.04) skewX(4deg)}}
+@keyframes heyo-core{from{border-radius:42% 58% 60% 40%;transform:scale(.92)}to{border-radius:60% 40% 38% 62%;transform:scale(1.05)}}
+@keyframes heyo-particle{0%{opacity:0;transform:translate(0,0) scale(.4)}15%{opacity:.8}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.3)}}
+@media(prefers-reduced-motion:reduce){#landing *, .heyo-motion-overlay *, .chat-actions button,.composer button{animation:none!important;transition:none!important}.heyo-fx{display:none!important}}
+</style>
+<script id="heyo-motion-fx">
+(()=>{
+ const overlay=document.getElementById('heyoMotionOverlay');
+ const match=document.getElementById('motionMatch');
+ if(!overlay||!match)return;
+ const fx=document.createElement('div');fx.className='heyo-fx';fx.setAttribute('aria-hidden','true');
+ for(let i=0;i<16;i++){const p=document.createElement('i'),a=i*Math.PI/8,d=95+(i%4)*25;p.style.setProperty('--dx',Math.cos(a)*d+'px');p.style.setProperty('--dy',Math.sin(a)*d+'px');fx.appendChild(p)}
+ overlay.appendChild(fx);
+ const sync=()=>{const active=!match.classList.contains('hidden')&&!overlay.classList.contains('hidden');if(overlay.classList.contains('heyo-match-burst')!==active)overlay.classList.toggle('heyo-match-burst',active)};
+ new MutationObserver(sync).observe(match,{attributes:true,attributeFilter:['class']});
+ new MutationObserver(sync).observe(overlay,{attributes:true,attributeFilter:['class']});
+ sync();
+})();
+</script>
+
+
+<style id="heyo-motion-boost">
+.heyo-motion-overlay .motion-copy h2{font-size:clamp(64px,15vw,116px)!important;letter-spacing:-.095em!important;line-height:.82!important;transform-origin:center;animation:heyo-headline-hit .65s cubic-bezier(.16,1.5,.3,1) both!important}
+#landing.is-visible>h1{animation:heyo-headline-hit .6s cubic-bezier(.16,1.5,.3,1) both!important}
+@keyframes heyo-headline-hit{0%{opacity:0;transform:translateY(35px) skewY(7deg) scale(.88)}65%{opacity:1;transform:translateY(-5px) skewY(-2deg) scale(1.04)}100%{opacity:1;transform:none}}
+.heyo-motion-overlay:not(.hidden) .motion-orbit{animation:heyo-morph-strong 3.4s ease-in-out infinite alternate!important;will-change:transform,border-radius}
+.heyo-motion-overlay:not(.hidden) .motion-core{animation:heyo-liquid-strong 2.1s ease-in-out infinite alternate!important;will-change:transform,border-radius}
+@keyframes heyo-morph-strong{0%{border-radius:38% 62% 64% 36% / 55% 36% 64% 45%;transform:rotate(-12deg) scale(.9) skewX(-8deg)}50%{border-radius:62% 38% 35% 65% / 36% 62% 38% 64%;transform:rotate(7deg) scale(1.08) skewX(6deg)}100%{border-radius:42% 58% 70% 30% / 65% 35% 48% 52%;transform:rotate(14deg) scale(.96) skewX(-5deg)}}
+@keyframes heyo-liquid-strong{0%{border-radius:34% 66% 58% 42% / 62% 38% 66% 34%;transform:scale(.83) skew(-10deg,5deg)}50%{border-radius:66% 34% 36% 64% / 38% 66% 34% 62%;transform:scale(1.12) skew(8deg,-4deg)}100%{border-radius:45% 55% 68% 32% / 64% 35% 65% 36%;transform:scale(.96) skew(-5deg,7deg)}}
+#landing .choice,#landing .vibe,#landing .primary,.motion-enter,.chat-actions button,.composer button{transition:transform .32s cubic-bezier(.18,1.7,.35,1),background-color .18s ease,border-color .18s ease!important}
+#landing .choice:active,#landing .vibe:active,#landing .primary:active,.motion-enter:active,.chat-actions button:active,.composer button:active{transform:scale(.87) rotate(-2deg)!important}
+.heyo-motion-overlay.heyo-match-burst .heyo-fx i{animation:heyo-particle .85s cubic-bezier(.15,.7,.3,1) both!important}
+@media(prefers-reduced-motion:reduce){.heyo-motion-overlay .motion-copy h2,#landing.is-visible>h1,.heyo-motion-overlay:not(.hidden) .motion-orbit,.heyo-motion-overlay:not(.hidden) .motion-core,.heyo-motion-overlay.heyo-match-burst .heyo-fx i{animation:none!important;will-change:auto!important}}
+</style>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute;pointer-events:none"><defs><filter id="heyo-wet" x="-25%" y="-25%" width="150%" height="150%"><feTurbulence type="fractalNoise" baseFrequency=".018 .025" numOctaves="1" seed="3" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="22" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg>
+<style>
+.heyo-motion-overlay:not(.hidden) .motion-core{filter:url(#heyo-wet)!important}
+.heyo-motion-overlay .heyo-fx i{width:9px;height:9px}
+@media(prefers-reduced-motion:reduce){.heyo-motion-overlay .motion-core{filter:none!important}}
+</style>
+
+<style id="heyo-all-page-motion">
+/* Motion on each real screen, not just the match overlay. */
+#stepOne:not(.hidden),#stepTwo:not(.hidden){animation:heyo-screen-in .55s cubic-bezier(.18,1.35,.32,1) both!important}
+#landing .choice,#landing .vibe{transition:transform .35s cubic-bezier(.16,1.7,.3,1),background-color .2s,border-color .2s!important}
+#landing .choice.active,#landing .vibe.active{animation:heyo-card-pop .45s cubic-bezier(.16,1.5,.3,1) both!important}
+#landing .choice:not(.active),#landing .vibe:not(.active){animation:heyo-screen-in .45s cubic-bezier(.18,1.25,.32,1) both!important}
+#landing .choice:nth-child(2),#landing .vibe:nth-child(2){animation-delay:.045s!important}
+#landing .vibe:nth-child(3){animation-delay:.09s!important}
+#landing .vibe:nth-child(4){animation-delay:.135s!important}
+#chat.is-visible .chat-head{animation:heyo-head-in .5s cubic-bezier(.16,1.4,.3,1) both!important}
+#chat.is-visible .composer-wrap{animation:heyo-screen-in .55s cubic-bezier(.16,1.4,.3,1) both!important}
+#chat .message.mine,#chat .message.theirs{animation:heyo-bubble-in .3s cubic-bezier(.18,1.35,.32,1) both!important}
+#chat .message.mine{transform-origin:bottom right}
+#chat .message.theirs{transform-origin:bottom left}
+.modal,.photo-viewer-stage{animation:heyo-card-pop .4s cubic-bezier(.16,1.4,.3,1) both}
+@keyframes heyo-screen-in{from{opacity:0;transform:translateY(24px) skewY(2deg) scale(.97)}to{opacity:1;transform:none}}
+@keyframes heyo-head-in{from{opacity:0;transform:translateX(-25px) skewX(-4deg)}to{opacity:1;transform:none}}
+@keyframes heyo-card-pop{0%{transform:scale(.92)}55%{transform:scale(1.045) rotate(-1deg)}100%{transform:scale(1)}}
+@keyframes heyo-bubble-in{from{opacity:0;transform:translateY(10px) scale(.94)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#stepOne,#stepTwo,#landing .choice,#landing .vibe,#chat .chat-head,#chat .composer-wrap,#chat .message,.modal,.photo-viewer-stage{animation:none!important;transition:none!important}}
+</style>
 </body>
 </html>
