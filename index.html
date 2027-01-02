@@ -1660,7 +1660,7 @@ footer{color:#777!important;font-size:10px!important;letter-spacing:1px!importan
 
 <div class="heyo-motion-overlay hidden" id="heyoMotionOverlay" aria-live="polite">
   <div class="motion-copy" id="motionSearching">
-    <div class="eyebrow">finding your people</div><h2>finding your<br>people.</h2>
+    <h2>finding your<br>people.</h2>
     <div class="motion-orbit"><span class="motion-core"></span><i></i><b></b></div>
   </div>
   <div class="motion-copy hidden" id="motionMatch">
@@ -3932,10 +3932,19 @@ button{transition:transform .14s ease,background-color .14s ease,border-color .1
 })();
 </script>
 
-<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute;pointer-events:none"><defs><filter id="heyo-liquid-warp" x="-25%" y="-25%" width="150%" height="150%"><feTurbulence type="fractalNoise" baseFrequency=".012 .018" numOctaves="1" seed="4" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="10" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg>
-<style id="heyo-liquid-detail">
-.heyo-motion-overlay:not(.hidden) .motion-core{filter:url(#heyo-liquid-warp)!important}
-@media(prefers-reduced-motion:reduce){.heyo-motion-overlay .motion-core{filter:none!important}}
+
+<style id="heyo-motion-boost">
+.heyo-motion-overlay .motion-copy h2{font-size:clamp(64px,15vw,116px)!important;letter-spacing:-.095em!important;line-height:.82!important;transform-origin:center;animation:heyo-headline-hit .65s cubic-bezier(.16,1.5,.3,1) both!important}
+#landing.is-visible>h1{animation:heyo-headline-hit .6s cubic-bezier(.16,1.5,.3,1) both!important}
+@keyframes heyo-headline-hit{0%{opacity:0;transform:translateY(35px) skewY(7deg) scale(.88)}65%{opacity:1;transform:translateY(-5px) skewY(-2deg) scale(1.04)}100%{opacity:1;transform:none}}
+.heyo-motion-overlay:not(.hidden) .motion-orbit{animation:heyo-morph-strong 3.4s ease-in-out infinite alternate!important;will-change:transform,border-radius}
+.heyo-motion-overlay:not(.hidden) .motion-core{animation:heyo-liquid-strong 2.1s ease-in-out infinite alternate!important;will-change:transform,border-radius}
+@keyframes heyo-morph-strong{0%{border-radius:38% 62% 64% 36% / 55% 36% 64% 45%;transform:rotate(-12deg) scale(.9) skewX(-8deg)}50%{border-radius:62% 38% 35% 65% / 36% 62% 38% 64%;transform:rotate(7deg) scale(1.08) skewX(6deg)}100%{border-radius:42% 58% 70% 30% / 65% 35% 48% 52%;transform:rotate(14deg) scale(.96) skewX(-5deg)}}
+@keyframes heyo-liquid-strong{0%{border-radius:34% 66% 58% 42% / 62% 38% 66% 34%;transform:scale(.83) skew(-10deg,5deg)}50%{border-radius:66% 34% 36% 64% / 38% 66% 34% 62%;transform:scale(1.12) skew(8deg,-4deg)}100%{border-radius:45% 55% 68% 32% / 64% 35% 65% 36%;transform:scale(.96) skew(-5deg,7deg)}}
+#landing .choice,#landing .vibe,#landing .primary,.motion-enter,.chat-actions button,.composer button{transition:transform .32s cubic-bezier(.18,1.7,.35,1),background-color .18s ease,border-color .18s ease!important}
+#landing .choice:active,#landing .vibe:active,#landing .primary:active,.motion-enter:active,.chat-actions button:active,.composer button:active{transform:scale(.87) rotate(-2deg)!important}
+.heyo-motion-overlay.heyo-match-burst .heyo-fx i{animation:heyo-particle .85s cubic-bezier(.15,.7,.3,1) both!important}
+@media(prefers-reduced-motion:reduce){.heyo-motion-overlay .motion-copy h2,#landing.is-visible>h1,.heyo-motion-overlay:not(.hidden) .motion-orbit,.heyo-motion-overlay:not(.hidden) .motion-core,.heyo-motion-overlay.heyo-match-burst .heyo-fx i{animation:none!important;will-change:auto!important}}
 </style>
 </body>
 </html>
