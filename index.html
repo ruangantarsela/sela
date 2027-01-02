@@ -3841,7 +3841,7 @@ main{width:min(100%,960px)!important;max-width:960px!important;padding:16px 5% 2
 .motion-core{background:var(--heyo-ink)!important;box-shadow:none!important}
 .motion-enter{background:var(--heyo-ink)!important;color:var(--heyo-paper)!important;border:1.5px solid var(--heyo-ink)!important;border-radius:13px!important;box-shadow:none!important;font-weight:900!important}
 .heyo-letter,.heyo-stage-wipe{display:none!important}
-*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;filter:none!important;text-shadow:none!important}
+*,*:before,*:after{scroll-behavior:auto!important;text-shadow:none!important}
 button{transition:transform .14s ease,background-color .14s ease,border-color .14s ease,color .14s ease!important}
 @media(max-width:520px){
  main{padding:12px 4% 20px!important}
@@ -3974,5 +3974,12 @@ button{transition:transform .14s ease,background-color .14s ease,border-color .1
 @keyframes heyo-bubble-in{from{opacity:0;transform:translateY(10px) scale(.94)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){#stepOne,#stepTwo,#landing .choice,#landing .vibe,#chat .chat-head,#chat .composer-wrap,#chat .message,.modal,.photo-viewer-stage{animation:none!important;transition:none!important}}
 </style>
-</body>
+<style id="heyo-visible-motion">
+#landing:after{animation:heyo-hero-liquid 4s ease-in-out infinite alternate!important;transform-origin:center!important}
+@keyframes heyo-hero-liquid{0%{border-radius:35% 65% 60% 40% / 60% 35% 65% 40%;transform:rotate(-20deg) scale(.9) skew(-8deg)}50%{border-radius:65% 35% 32% 68% / 35% 65% 40% 60%;transform:rotate(12deg) scale(1.13) skew(7deg)}100%{border-radius:40% 60% 70% 30% / 65% 40% 60% 35%;transform:rotate(25deg) scale(1.02) skew(-5deg)}}
+#landing .choice:active,#landing .vibe:active,#landing .primary:active,.motion-enter:active{animation:heyo-tap .4s cubic-bezier(.15,1.6,.3,1) both!important}
+@keyframes heyo-tap{0%{transform:scale(1)}35%{transform:scale(.85) rotate(-3deg)}70%{transform:scale(1.07) rotate(1deg)}100%{transform:scale(1)}}
+#landing .choice,#landing .vibe,#landing .primary{transition:transform .3s cubic-bezier(.16,1.6,.3,1),background-color .2s!important}
+@media(prefers-reduced-motion:reduce){#landing:after,#landing .choice,#landing .vibe,#landing .primary,.motion-enter{animation:none!important;transition:none!important}}
+</style></body>
 </html>
