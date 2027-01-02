@@ -3946,5 +3946,11 @@ button{transition:transform .14s ease,background-color .14s ease,border-color .1
 .heyo-motion-overlay.heyo-match-burst .heyo-fx i{animation:heyo-particle .85s cubic-bezier(.15,.7,.3,1) both!important}
 @media(prefers-reduced-motion:reduce){.heyo-motion-overlay .motion-copy h2,#landing.is-visible>h1,.heyo-motion-overlay:not(.hidden) .motion-orbit,.heyo-motion-overlay:not(.hidden) .motion-core,.heyo-motion-overlay.heyo-match-burst .heyo-fx i{animation:none!important;will-change:auto!important}}
 </style>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute;pointer-events:none"><defs><filter id="heyo-wet" x="-25%" y="-25%" width="150%" height="150%"><feTurbulence type="fractalNoise" baseFrequency=".018 .025" numOctaves="1" seed="3" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="22" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg>
+<style>
+.heyo-motion-overlay:not(.hidden) .motion-core{filter:url(#heyo-wet)!important}
+.heyo-motion-overlay .heyo-fx i{width:9px;height:9px}
+@media(prefers-reduced-motion:reduce){.heyo-motion-overlay .motion-core{filter:none!important}}
+</style>
 </body>
 </html>
