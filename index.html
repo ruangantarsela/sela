@@ -3932,5 +3932,10 @@ button{transition:transform .14s ease,background-color .14s ease,border-color .1
 })();
 </script>
 
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute;pointer-events:none"><defs><filter id="heyo-liquid-warp" x="-25%" y="-25%" width="150%" height="150%"><feTurbulence type="fractalNoise" baseFrequency=".012 .018" numOctaves="1" seed="4" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="10" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg>
+<style id="heyo-liquid-detail">
+.heyo-motion-overlay:not(.hidden) .motion-core{filter:url(#heyo-liquid-warp)!important}
+@media(prefers-reduced-motion:reduce){.heyo-motion-overlay .motion-core{filter:none!important}}
+</style>
 </body>
 </html>
