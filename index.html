@@ -3814,5 +3814,37 @@ footer{color:#777!important;font-size:10px!important;letter-spacing:1px!importan
 })();
 </script>
 
+<script id="heyo-motion-language-bridge">
+(()=> {
+ const cards=[...document.querySelectorAll('.vibe[data-vibe]')];
+ const descriptions={
+  late:['Tempat buat menurunkan isi kepala. Mulai pelan, satu kalimat jujur dulu.','For the thoughts you have been carrying. Start softly, one honest sentence at a time.'],
+  intimate:['Untuk koneksi yang lebih personal. Tetap saling menghargai, nyaman, dan atas kemauan bersama.','For a more personal kind of connection. Keep it mutual, respectful and on your terms.'],
+  meet:['Kenalan dengan orang di luar lingkaran lo. Nggak perlu jadi siapa-siapa selain diri sendiri.','Meet someone outside your usual orbit. No pressure to be anything but yourself.'],
+  heavy:['Tanpa skenario. Biar obrolannya menemukan arahnya sendiri.','No fixed script. Let the conversation find its own direction.']
+ };
+ const rebuild=card=>{
+  if(card.querySelector('.vibe-art'))return;
+  const label=card.textContent.trim();
+  const i=cards.indexOf(card)+1;
+  const art=card.dataset.vibe;
+  const svg={
+   late:'<svg viewBox="0 0 220 140" aria-hidden="true"><ellipse class="orbit" cx="110" cy="78" rx="78" ry="42"/><path class="figure" d="M55 128c1-23 10-37 29-42l9-4 8 9 8-9 9 4c18 6 26 20 27 42H55Z"/><circle class="figure" cx="101" cy="47" r="20"/><path class="figure" d="M143 128c1-18 9-29 23-34l7-3 7 7 7-7 7 3c13 5 19 16 20 34h-78Z"/><circle class="figure" cx="180" cy="58" r="16"/></svg>',
+   intimate:'<svg viewBox="0 0 220 140" aria-hidden="true"><ellipse class="orbit" cx="110" cy="75" rx="66" ry="52"/><path class="figure" d="M42 135c2-28 12-42 34-48l12-4 13 11 13-11 11 4c21 7 30 21 32 48H42Z"/><circle class="figure" cx="96" cy="48" r="22"/><path class="figure" d="M111 135c1-24 10-37 28-43l10-4 10 9 10-9 10 4c18 6 27 19 28 43h-96Z"/><circle class="figure" cx="156" cy="51" r="20"/></svg>',
+   meet:'<svg viewBox="0 0 220 140" aria-hidden="true"><ellipse class="orbit" cx="110" cy="79" rx="90" ry="45"/><circle class="figure" cx="72" cy="46" r="18"/><circle class="figure" cx="146" cy="39" r="20"/><circle class="figure" cx="110" cy="67" r="17"/><path class="figure" d="M28 132c2-28 12-42 29-47l8-3 8 7 8-7 8 3c17 5 26 19 28 47H28Z"/><path class="figure" d="M106 132c1-29 12-43 31-49l9-3 9 8 9-8 9 3c19 6 29 20 30 49h-97Z"/></svg>',
+   heavy:'<svg viewBox="0 0 220 140" aria-hidden="true"><path class="orbit" d="M25 72c0-34 35-60 85-60s85 26 85 60-35 60-85 60S25 106 25 72Z"/><path class="figure" d="M72 132c2-25 12-38 31-44l8-3 9 8 9-8 8 3c19 6 29 19 31 44H72Z"/><circle class="figure" cx="120" cy="57" r="22"/></svg>'
+  }[art];
+  card.innerHTML='<span class="vibe-index">0'+i+'</span><span class="vibe-art">'+svg+'</span><span class="vibe-title">'+label+'</span>';
+ };
+ const refresh=()=>{
+  const key=document.querySelector('.vibe.active')?.dataset.vibe||'meet';
+  const p=document.querySelector('#vibeExplainer span');
+  if(p)p.textContent=descriptions[key][document.querySelector('[data-lang-option="id"].active')?0:1];
+ };
+ const observer=new MutationObserver(()=>cards.forEach(rebuild));
+ cards.forEach(card=>observer.observe(card,{childList:true}));
+ document.getElementById('languageBtn')?.addEventListener('click',()=>setTimeout(refresh,0));
+})();
+</script>
 </body>
 </html>
