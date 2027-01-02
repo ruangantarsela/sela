@@ -3846,5 +3846,122 @@ footer{color:#777!important;font-size:10px!important;letter-spacing:1px!importan
  document.getElementById('languageBtn')?.addEventListener('click',()=>setTimeout(refresh,0));
 })();
 </script>
+
+<style id="heyo-art-direction-v3">
+/* Lightweight editorial home: bold shapes, clear hierarchy, no image payloads */
+.choice-row{display:grid!important;grid-template-columns:1fr 1fr!important;gap:12px!important;perspective:900px}
+.choice{height:clamp(142px,39vw,178px)!important;min-width:0!important;display:flex!important;flex-direction:column!important;justify-content:space-between!important;align-items:stretch!important;text-align:left!important;padding:13px 15px!important;isolation:isolate!important;transform-style:preserve-3d!important;border-radius:28px 42px 25px 38px!important}
+.choice:before{content:""!important;position:absolute!important;width:150px!important;height:150px!important;max-width:110%!important;max-height:110%!important;right:-32px!important;top:10px!important;left:auto!important;bottom:auto!important;background:var(--gender-shape,#ff5038)!important;opacity:.95!important;z-index:-1!important;border-radius:62% 38% 48% 52%!important;transform:rotate(-20deg) scale(.82)!important;transition:transform .75s cubic-bezier(.2,1.35,.35,1),border-radius .75s cubic-bezier(.2,1.35,.35,1)!important;animation:genderMorph 8s ease-in-out infinite alternate}
+.choice:nth-child(2):before{background:var(--heyo-third)!important;left:auto!important;right:-30px!important;top:12px!important;bottom:auto!important;animation-delay:-4s}
+@keyframes genderMorph{0%{border-radius:62% 38% 48% 52%;transform:rotate(-20deg) scale(.78) translateY(5px)}100%{border-radius:35% 65% 57% 43%;transform:rotate(24deg) scale(1.08) translateY(-5px)}}
+.choice .gender-index{font-size:10px;font-weight:900;letter-spacing:.16em;opacity:.56;color:#141419!important}
+.choice .gender-art{position:absolute;inset:12px 8px 24px 25%;z-index:0;display:grid;place-items:center;pointer-events:none}
+.choice .gender-art svg{width:100%;height:100%;max-height:124px;overflow:visible;filter:drop-shadow(0 5px 4px #0002)}
+.choice .gender-art .silhouette{fill:#141419;stroke:#141419;stroke-width:1.5;stroke-linejoin:round}
+.choice .gender-art .cutout{fill:none;stroke:#f5f0e9;stroke-width:2.2;stroke-linecap:round;stroke-dasharray:3 5}
+.choice .gender-label{position:relative;z-index:2;align-self:flex-start;font-size:clamp(24px,6vw,34px);font-weight:1000;letter-spacing:-.085em;line-height:.9;color:#141419;text-shadow:none;-webkit-text-stroke:0;transform:translateZ(25px);transition:transform .6s cubic-bezier(.2,1.35,.35,1)}
+.choice.active{border:2px solid var(--heyo-accent)!important;border-radius:44px 22px 40px 24px!important;transform:translateY(-4px) rotate(-1deg) scale(1.015)!important;box-shadow:0 12px 30px #0005!important}
+.choice.active:before{transform:rotate(28deg) scale(1.16)!important;border-radius:40% 60% 65% 35%!important}
+.choice.active .gender-label{transform:translate3d(0,-3px,35px) scale(1.04)}
+.choice:active{transform:scale(.95) rotate(1deg)!important;border-radius:22px 45px 20px 42px!important}
+.vibes{gap:10px!important}
+.vibe{height:clamp(138px,36vw,170px)!important;min-height:0!important}
+.vibe .vibe-art{inset:0 0 31px!important}
+.vibe-art .figure{fill:#141419!important;stroke:#141419!important}
+.vibe-art .detail{stroke:#f5f0e9!important}
+.vibe-explainer{border-radius:16px 25px 16px 25px!important;background:#f5f0e90b!important}
+.vibe-explainer:before{background:var(--heyo-accent)!important}
+.vibe-explainer .vibe-counter{font-size:9px!important}
+.landing .eyebrow,.step-eyebrow{letter-spacing:.2em!important}
+.landing>h1,.frequency-title{font-family:Arial,sans-serif!important;font-weight:1000!important;letter-spacing:-.095em!important}
+.landing>h1{max-width:7ch!important;font-size:clamp(64px,15vw,104px)!important;line-height:.78!important;text-transform:lowercase!important}
+.frequency-title{font-size:clamp(48px,12vw,78px)!important;line-height:.84!important}
+@media(max-width:520px){.choice{height:145px!important;padding:12px!important}.choice .gender-art{inset:12px 3px 26px 22%}.choice .gender-label{font-size:27px}.landing>h1{font-size:clamp(62px,17vw,82px)!important}}
+/* Chat room: restore calm structure and mobile-safe controls */
+.chat-wrap{width:min(100%,780px)!important;max-width:780px!important;margin:12px auto 0!important;padding:0!important}
+.chat-panel{height:calc(100dvh - 118px)!important;max-height:780px!important;min-height:390px!important;border-radius:24px!important;background:#1d1d24!important;border:1px solid #ffffff24!important;box-shadow:0 18px 50px #0005!important;display:flex!important;flex-direction:column!important;overflow:hidden!important}
+.chat-head{height:auto!important;min-height:66px!important;flex:0 0 auto!important;display:flex!important;align-items:center!important;gap:10px!important;padding:10px 14px!important;background:#19191f!important;border-bottom:1px solid #ffffff1b!important}
+.match-info{min-width:0!important;flex:1 1 auto!important;gap:10px!important}
+.match-info>div:last-child{min-width:0!important}
+.match-name{font-size:16px!important;line-height:1.1!important;letter-spacing:-.045em!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;animation:none!important}
+.online{font-size:10px!important;margin-top:4px!important;letter-spacing:.04em!important}
+.chat-actions{flex:0 0 auto!important;display:flex!important;align-items:center!important;gap:6px!important;white-space:nowrap!important}
+.small-icon,.small-action{height:36px!important;min-width:36px!important;width:auto!important;padding:0 10px!important;border-radius:12px!important;font-size:11px!important}
+#endBtn{order:0!important}
+#nextBtn{order:0!important}
+.messages{flex:1 1 auto!important;min-height:0!important;overflow-y:auto!important;overscroll-behavior:contain!important;padding:18px clamp(12px,4vw,24px)!important;gap:12px!important;scrollbar-width:thin!important;scrollbar-color:#ffffff25 transparent!important}
+.message{max-width:min(78%,440px)!important;min-width:0!important}
+.bubble{max-width:100%!important;overflow-wrap:anywhere!important;word-break:break-word!important;padding:11px 14px!important;border-radius:17px 17px 17px 5px!important;font-size:14px!important;line-height:1.48!important;box-shadow:none!important}
+.mine .bubble{border-radius:17px 17px 5px 17px!important}
+.timestamp{font-size:9px!important;opacity:.6!important}
+.composer-wrap{flex:0 0 auto!important;min-width:0!important;padding:8px 10px max(10px,env(safe-area-inset-bottom))!important;border-top:1px solid #ffffff1c!important;background:#19191f!important}
+.prompt-strip{display:flex!important;align-items:center!important;gap:8px!important;margin:0 2px 8px!important;min-width:0!important}
+.prompt-card-btn{min-width:0!important;flex:1 1 auto!important;text-align:left!important;border-radius:12px!important;padding:8px 11px!important;font-size:11px!important;line-height:1.3!important}
+.prompt-shuffle{flex:0 0 34px!important;width:34px!important;height:34px!important;border-radius:11px!important}
+.composer{display:flex!important;align-items:flex-end!important;gap:7px!important;padding:6px!important;border-radius:17px!important;background:#ffffff0a!important;border:1px solid #ffffff28!important;min-width:0!important}
+.attach-btn{flex:0 0 36px!important;width:36px!important;height:38px!important;border-radius:12px!important}
+#messageInput{flex:1 1 0!important;min-width:0!important;width:0!important;max-height:104px!important;min-height:38px!important;padding:9px 7px!important;line-height:1.4!important}
+.send-btn{flex:0 0 38px!important;width:38px!important;height:38px!important;border-radius:12px!important}
+.vn-preview{flex-wrap:wrap!important;min-width:0!important;padding:0 2px!important}
+.vn-preview-actions{display:flex!important;gap:5px!important;flex-wrap:wrap!important}
+.vn-preview-actions .small-action{height:32px!important;min-width:0!important;padding:0 9px!important}
+.heyo-motion-overlay:not(.hidden){z-index:1000!important}
+@media(max-width:520px){
+ main{padding:12px 12px max(16px,env(safe-area-inset-bottom))!important}
+ .chat-wrap{margin:0!important}
+ .chat-panel{height:calc(100dvh - 82px)!important;min-height:340px!important;border-radius:18px!important}
+ .chat-head{min-height:60px!important;padding:8px 9px!important;gap:6px!important}
+ .avatar{width:32px!important;height:32px!important;flex:0 0 32px!important}
+ .match-name{font-size:14px!important}
+ .chat-actions{gap:4px!important}
+ .small-icon{width:32px!important;min-width:32px!important;height:32px!important;padding:0!important;border-radius:10px!important}
+ .small-action{height:32px!important;min-width:0!important;padding:0 8px!important;border-radius:10px!important;font-size:10px!important}
+ .messages{padding:14px 10px!important;gap:10px!important}
+ .message{max-width:84%!important}
+ .bubble{font-size:13px!important;padding:10px 12px!important}
+ .composer-wrap{padding:7px 8px max(8px,env(safe-area-inset-bottom))!important}
+ .prompt-strip{margin-bottom:6px!important}
+ .prompt-card-btn{font-size:10px!important}
+}
+@media(prefers-reduced-motion:reduce){.choice,.choice:before,.choice .gender-label,.vibe,.vibe:before,.vibe-art .orbit,.vibe-art .spark,.chat-panel,.message,.bubble{animation:none!important;transition:none!important}}
+</style>
+<script id="heyo-art-direction-v3-js">
+(()=> {
+ const genderArt={
+  pria:'<svg viewBox="0 0 150 130" aria-hidden="true"><path class="silhouette" d="M47 122c1-22 8-34 23-40l8-4 8 7 8-7 8 4c15 6 22 18 23 40H47Z"/><path class="silhouette" d="M60 53c-3-23 8-38 27-38 18 0 29 14 26 36-2 16-12 27-26 27S62 68 60 53Z"/><path class="cutout" d="M73 51q13 8 27 0"/></svg>',
+  wanita:'<svg viewBox="0 0 150 130" aria-hidden="true"><path class="silhouette" d="M42 122c4-26 14-38 33-43l12-3 12 8 12-8 12 3c19 5 29 17 33 43H42Z"/><path class="silhouette" d="M60 53c-2-24 9-39 28-39s30 15 28 39c-2 17-13 28-28 28S62 70 60 53Z"/><path class="silhouette" d="M58 51c-7-27 7-43 30-43 25 0 39 18 31 44l-9-15c-12 7-28 7-43 1l-9 13Z"/><path class="cutout" d="M74 54q14 8 28 0"/></svg>'
+ };
+ const vibeArt={
+  late:'<svg viewBox="0 0 220 140" aria-hidden="true"><path class="figure" d="M60 134c2-26 12-40 31-46l9-3 10 9 10-9 9 3c19 6 29 20 31 46H60Z"/><circle class="figure" cx="110" cy="51" r="24"/><path class="detail" d="M137 23q25-14 38 4m-30 8q18-8 27 5"/><path class="spark" d="m173 62 5 11 11 5-11 5-5 11-5-11-11-5 11-5Z"/></svg>',
+  intimate:'<svg viewBox="0 0 220 140" aria-hidden="true"><path class="figure" d="M58 132c2-27 13-42 32-47l9-3 10 8 10-8 9 3c19 5 29 20 31 47H58Z"/><path class="figure" d="M79 56c-2-22 9-36 27-36s29 14 27 36c-2 16-12 26-27 26S81 72 79 56Z"/><path class="detail" d="M94 57q12 10 24 0"/><path class="spark" d="m159 27 4 9 9 4-9 4-4 9-4-9-9-4 9-4Z"/></svg>',
+  meet:'<svg viewBox="0 0 220 140" aria-hidden="true"><circle class="figure" cx="110" cy="30" r="17"/><circle class="figure" cx="66" cy="54" r="14"/><circle class="figure" cx="155" cy="54" r="14"/><path class="figure" d="M84 134c1-25 9-38 26-43l8-3 8 7 8-7 8 3c17 5 25 18 26 43H84Z"/><path class="figure" d="M15 134c2-20 9-31 23-35l7-3 7 6 7-6 7 3c14 4 21 15 23 35H15Z"/><path class="figure" d="M131 134c2-20 9-31 23-35l7-3 7 6 7-6 7 3c14 4 21 15 23 35H131Z"/></svg>',
+  heavy:'<svg viewBox="0 0 220 140" aria-hidden="true"><path class="figure" d="M80 134c2-27 13-41 31-47l9-3 10 8 10-8 9 3c18 6 28 20 30 47H80Z"/><circle class="figure" cx="130" cy="51" r="24"/><path class="detail" d="M29 39q18-20 36 0t36 0m-72 23q18-20 36 0"/><path class="spark" d="m49 91 5 12 12 5-12 5-5 12-5-12-12-5 12-5Z"/></svg>'
+ };
+ const setupGender=btn=>{
+  if(btn.querySelector('.gender-art'))return;
+  const key=btn.dataset.gender;
+  const label=btn.textContent.trim();
+  btn.innerHTML='<span class="gender-index">'+(key==='pria'?'01 / IDENTITY':'02 / IDENTITY')+'</span><span class="gender-art">'+genderArt[key]+'</span><span class="gender-label">'+label+'</span>';
+ };
+ const setupVibe=btn=>{
+  const art=btn.querySelector('.vibe-art');
+  if(!art)return;
+  const key=btn.dataset.vibe;
+  const title=btn.querySelector('.vibe-title');
+  if(title)title.textContent=btn.getAttribute('data-i18n')?({late:'someone to talk to',intimate:'something intimate',meet:'make new friends',heavy:'open to anything'}[key]):title.textContent;
+  art.innerHTML=vibeArt[key];
+ };
+ const genders=[...document.querySelectorAll('[data-gender]')];
+ const vibes=[...document.querySelectorAll('.vibe[data-vibe]')];
+ genders.forEach(setupGender);
+ vibes.forEach(setupVibe);
+ const rehydrate=()=>{genders.forEach(setupGender);vibes.forEach(setupVibe);};
+ const mo=new MutationObserver(()=>rehydrate());
+ genders.forEach(b=>mo.observe(b,{childList:true,characterData:true,subtree:true}));
+ vibes.forEach(b=>mo.observe(b,{childList:true,characterData:true,subtree:true}));
+ document.getElementById('languageBtn')?.addEventListener('click',()=>setTimeout(rehydrate,0));
+})();
+</script>
+
 </body>
 </html>
