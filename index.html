@@ -3948,8 +3948,8 @@ footer{color:#777!important;font-size:10px!important;letter-spacing:1px!importan
   if(!art)return;
   const key=btn.dataset.vibe;
   const title=btn.querySelector('.vibe-title');
-  if(title)title.textContent=btn.getAttribute('data-i18n')?({late:'someone to talk to',intimate:'something intimate',meet:'make new friends',heavy:'open to anything'}[key]):title.textContent;
-  art.innerHTML=vibeArt[key];
+  if(title){const next=({late:'someone to talk to',intimate:'something intimate',meet:'make new friends',heavy:'open to anything'}[key]);if(title.textContent!==next)title.textContent=next;}
+  if(art.dataset.artVersion!=='v3'){art.innerHTML=vibeArt[key];art.dataset.artVersion='v3';}
  };
  const genders=[...document.querySelectorAll('[data-gender]')];
  const vibes=[...document.querySelectorAll('.vibe[data-vibe]')];
